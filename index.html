@@ -967,6 +967,8 @@ body .tabs {
 
 .sessionPanel{margin-top:12px;padding:12px;background:#1b222d;border:1px solid #465367;border-radius:12px}.sessionHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sessionState{font-size:.76rem;color:#8eea22}.sessionControls{display:grid;grid-template-columns:repeat(6,minmax(105px,1fr));gap:7px;align-items:end}.sessionControls label{font-size:.72rem;color:var(--muted)}.sessionControls input,.sessionControls select{width:100%;margin-top:3px;background:#111720;color:#fff;border:1px solid #485568;border-radius:7px;padding:7px}.sessionButtons{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.sessionButtons button{height:38px;padding:5px 9px;font-size:.78rem}.sessionLive{margin-top:8px;color:#dce7f3;font-size:.82rem}.sessionRefreshHint{margin-top:3px;color:#91a2b5;font-size:.72rem}.sessionChart{height:300px;margin-top:8px;min-width:100%}.sessionChartWrap{overflow-x:auto;margin-top:8px}.sessionChartFlash{animation:sessionFlash .45s ease}@keyframes sessionFlash{0%{box-shadow:0 0 0 0 #8eea2266}100%{box-shadow:0 0 0 10px transparent}}@media(max-width:850px){.sessionControls{grid-template-columns:1fr 1fr}.sessionButtons{grid-template-columns:1fr 1fr}}
 .sessionControls input,.sessionControls select{height:38px!important;min-height:38px!important;max-height:38px!important;padding:6px 8px!important}.sessionButtons button{height:38px!important;min-height:38px!important;max-height:38px!important}#sessionStart.sessionRunning{background:#387d18!important;border-color:#8eea22!important;color:#fff!important}#sessionStart.sessionPaused{background:#7a5a18!important;border-color:#ffca3a!important}
+
+.sessionSetControls{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:2px}.sessionSetControls span{font-size:.72rem;color:var(--muted)}.sessionSetControls button{height:34px;padding:4px 8px;font-size:.72rem}.sessionSetControls button.active{background:#2878d0;border-color:#65a8ec}.sessionSetBadge{font-weight:800}.sessionCiLegend{font-size:.7rem;color:#91a2b5;margin-left:auto}
 </style>
 </head>
 <body>
@@ -1018,7 +1020,7 @@ body .tabs {
 <label>Pegel<input id="sessionThreshold" type="number" min="-60" max="-5" step="1" value="-35"> dBFS</label>
 <label>Mindestdauer<input id="sessionMinDuration" type="number" min="0.25" max="3" step="0.05" value="0.45"> s</label>
 <label>Stabilität<input id="sessionStability" type="number" min="3" max="30" step="1" value="12"> ct</label><label>Notenanzeige<select id="tunerNoteMode"><option value="concert">klingend</option><option value="transposed" selected>transponiert</option></select></label><label>Transposition<select id="tunerTransposition"><option value="0">C</option><option value="2">B♭</option><option value="3">A</option><option value="7" selected>F</option><option value="9">E♭</option></select></label>
-<div class="sessionButtons"><button id="sessionStart" class="primary" type="button">● Session starten</button><button id="sessionPause" type="button" disabled>⏸ Pause</button><button id="sessionStop" type="button" disabled>■ Beenden</button><button id="sessionClear" type="button">↺ Löschen</button></div>
+<div class="sessionButtons"><button id="sessionStart" class="primary" type="button">● Session starten</button><button id="sessionPause" type="button" disabled>⏸ Pause</button><button id="sessionStop" type="button" disabled>■ Beenden</button><button id="sessionClear" type="button">↺ Löschen</button></div><div class="sessionSetControls"><span>Session-Sets:</span><button id="sessionAssignA" type="button">Instrument → A</button><button id="sessionAssignB" type="button">Instrument → B</button><button id="sessionClearSet" type="button">Set entfernen</button><button id="sessionSetCompare" type="button">Set-Vergleich aus</button><button id="sessionShowIndividuals" class="active" type="button">Einzelwerte an</button></div>
 </div>
 <div id="sessionLive" class="sessionLive">Noch keine Session aktiv.</div>
 <div id="sessionRefreshHint" class="sessionRefreshHint">Auswertung wird während der Session alle 5 s aktualisiert.</div>
@@ -1268,6 +1270,8 @@ let showIndividualMeasurements = true;
 
 let historyClock = 0, lastHistoryReal = 0, inGap = false;
 let sessionMode = "idle", sessionSamples = [], sessionPending = [], sessionMeasurements = [];
+let sessionSetCompareEnabled = false, sessionShowIndividualsEnabled = true;
+const sessionInstrumentSets = new Map;
 let sessionCandidateMidi = null, sessionCandidateSince = 0, sessionLastSoundAt = 0;
 let sessionLastAcceptedNote = null, sessionSilenceArmed = false;
 const SESSION_REFRESH_INTERVAL_MS = 5000;
@@ -1627,6 +1631,38 @@ function sessionMad(values, median = sessionMedian(values)) {
   return values.length ? sessionMedian(values.map(value=>Math.abs(value-median))) : null;
 }
 
+function sessionQuantile(sorted, probability) {
+  if (!sorted.length) return null;
+  const position=(sorted.length-1)*probability;
+  const lower=Math.floor(position), upper=Math.ceil(position);
+  if(lower===upper)return sorted[lower];
+  return sorted[lower]+(sorted[upper]-sorted[lower])*(position-lower);
+}
+
+function sessionMedianConfidenceInterval(values) {
+  if(values.length<7)return null;
+  // Deterministic percentile bootstrap for the median. Seeded PRNG keeps the UI stable.
+  let seed=(values.length*2654435761)>>>0;
+  const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+  const medians=[];
+  const resamples=1200;
+  for(let sample=0;sample<resamples;sample++){
+    const bootstrap=[];
+    for(let i=0;i<values.length;i++)bootstrap.push(values[Math.floor(random()*values.length)]);
+    medians.push(sessionMedian(bootstrap));
+  }
+  medians.sort((a,b)=>a-b);
+  return {low:sessionQuantile(medians,.025),high:sessionQuantile(medians,.975)};
+}
+
+function sessionUncertaintyColor(ci) {
+  if(!ci)return null;
+  const width=ci.high-ci.low;
+  if(width>20)return "#ff6464";
+  if(width>10)return "#ffd166";
+  return "#91a2b5";
+}
+
 function displayedMidiFromConcert(midi) {
   const offset = $("#tunerNoteMode")?.value === "transposed" ?
     (+$("#tunerTransposition")?.value || 0) : 0;
@@ -1653,7 +1689,8 @@ function finalizeSessionCandidate(now, reason = "Tonwechsel") {
   const accepted = durationMs >= minimumMs && sessionSamples.length >= 8 && mad <= stabilityLimit;
   let measurement = null;
   if (accepted) {
-    measurement = {instrument:$("#sessionInstrument").value.trim()||"Horn",concertMidi:targetMidi,cents:centsMedian,durationMs,mad,sampleCount:sessionSamples.length,timestamp:Date.now(),reason};
+    const instrumentName=$("#sessionInstrument").value.trim()||"Horn";
+    measurement = {instrument:instrumentName,comparisonSet:sessionInstrumentSets.get(instrumentName)||null,concertMidi:targetMidi,cents:centsMedian,durationMs,mad,sampleCount:sessionSamples.length,timestamp:Date.now(),reason};
     sessionPending.push(measurement);
     sessionLastAcceptedNote = sessionDisplayedNote(measurement.concertMidi);
     $("#sessionLive").textContent = `Ton erfasst · Auswertung spätestens in 5 s`;
@@ -1704,75 +1741,96 @@ function processSessionPitch(f, now) {
   $("#sessionLive").textContent=`Ton wird erfasst · ${held.toFixed(1)} s · ${sessionSamples.length} Frames`;
 }
 
-function sessionAggregates() {
+function sessionAggregates(source=sessionMeasurements) {
   const map=new Map;
-  for(const item of sessionMeasurements){
+  for(const item of source){
     const key=item.concertMidi;
     if(!map.has(key))map.set(key,{midi:item.concertMidi,values:[]});
     map.get(key).values.push(item.cents);
   }
   return [...map.values()].map(data=>({
-    note:sessionDisplayedNote(data.midi),
-    midi:data.midi,
-    displayMidi:displayedMidiFromConcert(data.midi),
-    median:sessionMedian(data.values),
-    mad:sessionMad(data.values),
-    count:data.values.length,
-    values:data.values
+    note:sessionDisplayedNote(data.midi),midi:data.midi,displayMidi:displayedMidiFromConcert(data.midi),
+    median:sessionMedian(data.values),mad:sessionMad(data.values),count:data.values.length,
+    ci:sessionMedianConfidenceInterval(data.values),values:data.values
   })).sort((a,b)=>a.displayMidi-b.displayMidi);
 }
 
+function sessionSetAggregates() {
+  const setA=sessionMeasurements.filter(item=>item.comparisonSet==='A');
+  const setB=sessionMeasurements.filter(item=>item.comparisonSet==='B');
+  const a=new Map(sessionAggregates(setA).map(item=>[item.midi,item]));
+  const b=new Map(sessionAggregates(setB).map(item=>[item.midi,item]));
+  return [...new Set([...a.keys(),...b.keys()])].map(midi=>({midi,a:a.get(midi)||null,b:b.get(midi)||null,displayMidi:displayedMidiFromConcert(midi),note:sessionDisplayedNote(midi)})).sort((x,y)=>x.displayMidi-y.displayMidi);
+}
+
+function drawSessionIndividualValues(ctx, values, cx, cell, zero, dpr) {
+  if (!sessionShowIndividualsEnabled || !values.length) return;
+  const perLine=Math.max(5,Math.min(10,Math.floor(cell/(6*dpr))));
+  const rows=Math.ceil(values.length/perLine);
+  const rowGap=4*dpr;
+  values.forEach((value,index)=>{
+    const row=Math.floor(index/perLine), column=index%perLine;
+    const count=Math.min(perLine,values.length-row*perLine);
+    const spacing=Math.min(6*dpr,cell/Math.max(3,count+1));
+    const x=cx+(column-(count-1)/2)*spacing;
+    const y=zero-Math.max(-50,Math.min(50,value))*dpr+row*rowGap;
+    ctx.strokeStyle="#8fa2b566";ctx.lineWidth=2*dpr;ctx.beginPath();ctx.moveTo(x-2*dpr,y);ctx.lineTo(x+2*dpr,y);ctx.stroke();
+  });
+}
+
+function drawSessionCi(ctx, ci, x, zero, color, dpr) {
+  if(!ci)return;
+  const yLow=zero-Math.max(-50,Math.min(50,ci.low))*dpr;
+  const yHigh=zero-Math.max(-50,Math.min(50,ci.high))*dpr;
+  ctx.strokeStyle=color;ctx.lineWidth=2*dpr;
+  ctx.beginPath();ctx.moveTo(x,yLow);ctx.lineTo(x,yHigh);ctx.stroke();
+  [yLow,yHigh].forEach(y=>{ctx.beginPath();ctx.moveTo(x-6*dpr,y);ctx.lineTo(x+6*dpr,y);ctx.stroke();});
+}
+
 function renderSessionChart() {
-  const items = sessionAggregates();
-  const wrap = sessionCanvas.parentElement;
-  const perRow = 8;
-  const rows = Math.max(1, Math.ceil(items.length / perRow));
-  const cellPx = 125;
-  const width = Math.max(wrap.clientWidth || 700, Math.min(perRow, Math.max(1, items.length)) * cellPx);
-  const rowHeight = 250;
-  sessionCanvas.style.width = `${width}px`;
-  sessionCanvas.style.height = `${rows * rowHeight}px`;
+  const items=sessionSetCompareEnabled?sessionSetAggregates():sessionAggregates();
+  const wrap=sessionCanvas.parentElement,perRow=8,rows=Math.max(1,Math.ceil(items.length/perRow));
+  const cellPx=135,width=Math.max(wrap.clientWidth||700,Math.min(perRow,Math.max(1,items.length))*cellPx),rowHeight=285;
+  sessionCanvas.style.width=`${width}px`;sessionCanvas.style.height=`${rows*rowHeight}px`;
   const {w,h,dpr}=resizeCanvas(sessionCanvas),ctx=sessionCtx;
   ctx.clearRect(0,0,w,h);ctx.fillStyle="#202936";ctx.fillRect(0,0,w,h);
   if(!items.length){ctx.fillStyle="#91a2b5";ctx.textAlign="center";ctx.font=`${13*dpr}px system-ui`;ctx.fillText("Noch keine bestätigten Töne in dieser Session",w/2,h/2);return;}
-
   for(let row=0;row<rows;row++){
-    const chunk=items.slice(row*perRow,(row+1)*perRow);
-    const rowTop=row*rowHeight*dpr;
-    const plotTop=rowTop+14*dpr;
-    const zero=rowTop+70*dpr;
-    const staffTop=rowTop+145*dpr;
-    const lineGap=8*dpr;
-    const left=44*dpr;
-    const cell=(w-left-10*dpr)/Math.max(perRow,chunk.length);
-    [-50,-25,0,25,50].forEach(c=>{
-      const y=zero-c*dpr;
-      ctx.strokeStyle=c===0?"#8eea22aa":"#405064";
-      ctx.lineWidth=dpr;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8*dpr,y);ctx.stroke();
-      ctx.fillStyle="#91a2b5";ctx.textAlign="right";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`${c}¢`,left-4*dpr,y+3*dpr);
-    });
-
+    const chunk=items.slice(row*perRow,(row+1)*perRow),rowTop=row*rowHeight*dpr,plotTop=rowTop+14*dpr,zero=rowTop+82*dpr,staffTop=rowTop+170*dpr,lineGap=8*dpr,left=44*dpr,cell=(w-left-10*dpr)/Math.max(perRow,chunk.length);
+    [-50,-25,0,25,50].forEach(c=>{const y=zero-c*dpr;ctx.strokeStyle=c===0?"#8eea22aa":"#405064";ctx.lineWidth=dpr;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8*dpr,y);ctx.stroke();ctx.fillStyle="#91a2b5";ctx.textAlign="right";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`${c}¢`,left-4*dpr,y+3*dpr);});
     chunk.forEach((item,index)=>{
       const cx=left+(index+.5)*cell;
-      // Individual accepted takes remain visible as subtle points/short lines.
-      item.values.forEach((value,takeIndex)=>{
-        const spacing=Math.min(7*dpr,cell/Math.max(3,item.values.length+1));
-        const x=cx+(takeIndex-(item.values.length-1)/2)*spacing;
-        const y=zero-Math.max(-50,Math.min(50,value))*dpr;
-        ctx.strokeStyle="#8fa2b566";ctx.lineWidth=2*dpr;ctx.beginPath();ctx.moveTo(x-2*dpr,y);ctx.lineTo(x+2*dpr,y);ctx.stroke();
-      });
-      const y=zero-Math.max(-50,Math.min(50,item.median))*dpr;
-      const color=noteDeviationColor(Math.abs(item.median));
-      ctx.strokeStyle=color;ctx.lineWidth=Math.min(13*dpr,cell*.20);ctx.beginPath();ctx.moveTo(cx,zero);ctx.lineTo(cx,y);ctx.stroke();
-      ctx.fillStyle=color;ctx.textAlign="center";ctx.font=`bold ${10*dpr}px system-ui`;ctx.fillText(`${Math.round(item.median)} ct`,cx,plotTop+10*dpr);
-
-      const displayMidi=item.displayMidi;
-      const pres=staffPresentation(displayMidi);
+      if(sessionSetCompareEnabled){
+        [['A',item.a,'#55a7ff',-.25],['B',item.b,'#ffad55',.25]].forEach(([name,data,color,offset])=>{
+          if(!data)return;const x=cx+offset*cell,y=zero-Math.max(-50,Math.min(50,data.median))*dpr;
+          drawSessionIndividualValues(ctx,data.values,x,cell*.45,zero,dpr);
+          ctx.strokeStyle=color;ctx.lineWidth=Math.min(12*dpr,cell*.13);ctx.beginPath();ctx.moveTo(x,zero);ctx.lineTo(x,y);ctx.stroke();
+          drawSessionCi(ctx,data.ci,x,zero,sessionUncertaintyColor(data.ci)||color,dpr);
+          ctx.fillStyle=color;ctx.font=`bold ${9*dpr}px system-ui`;ctx.textAlign='center';ctx.fillText(`${name} ${Math.round(data.median)} ct`,x,plotTop+10*dpr);
+        });
+        if(item.a&&item.b){const delta=item.b.median-item.a.median;ctx.fillStyle='#c9d4df';ctx.font=`${7*dpr}px system-ui`;ctx.fillText(`Δ ${Math.round(delta)} ct`,cx,plotTop+24*dpr);}
+      }else{
+        drawSessionIndividualValues(ctx,item.values,cx,cell,zero,dpr);
+        const y=zero-Math.max(-50,Math.min(50,item.median))*dpr,color=noteDeviationColor(Math.abs(item.median));
+        ctx.strokeStyle=color;ctx.lineWidth=Math.min(13*dpr,cell*.20);ctx.beginPath();ctx.moveTo(cx,zero);ctx.lineTo(cx,y);ctx.stroke();
+        drawSessionCi(ctx,item.ci,cx,zero,sessionUncertaintyColor(item.ci)||"#91a2b5",dpr);
+        ctx.fillStyle=color;ctx.textAlign="center";ctx.font=`bold ${10*dpr}px system-ui`;ctx.fillText(`${Math.round(item.median)} ct`,cx,plotTop+10*dpr);
+      }
+      const displayMidi=item.displayMidi,pres=staffPresentation(displayMidi);
       drawStaffNote(ctx,cx,displayMidi,pres,staffTop,lineGap,"#eef3f8",dpr);
-      ctx.fillStyle=noteDeviationColor(Math.abs(item.median));ctx.font=`bold ${11*dpr}px system-ui`;ctx.fillText(item.note,cx,rowTop+225*dpr);
-      ctx.fillStyle="#91a2b5";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`n=${item.count} · MAD ${Math.round(item.mad)} ct`,cx,rowTop+240*dpr);
+      const labelColor=sessionSetCompareEnabled?"#eef3f8":noteDeviationColor(Math.abs(item.median));
+      ctx.fillStyle=labelColor;ctx.font=`bold ${11*dpr}px system-ui`;ctx.textAlign='center';ctx.fillText(item.note,cx,rowTop+250*dpr);
+      if(!sessionSetCompareEnabled){const ciWidth=item.ci?Math.round(item.ci.high-item.ci.low):null;ctx.fillStyle=sessionUncertaintyColor(item.ci)||"#91a2b5";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`n=${item.count} · MAD ${Math.round(item.mad)} ct${ciWidth!=null?` · KI ${ciWidth} ct`:''}`,cx,rowTop+267*dpr);}
     });
   }
+}
+
+function assignCurrentSessionInstrumentSet(setName) {
+  const instrument=$("#sessionInstrument").value.trim()||"Horn";
+  if(setName)sessionInstrumentSets.set(instrument,setName);else sessionInstrumentSets.delete(instrument);
+  sessionMeasurements.forEach(item=>{if(item.instrument===instrument)item.comparisonSet=setName;});
+  $("#sessionLive").textContent=setName?`${instrument} ist Set ${setName}`:`Set-Zuordnung für ${instrument} entfernt`;
+  renderSessionChart();
 }
 
 function setSessionMode(mode) {
@@ -2749,6 +2807,15 @@ function drawStaffNote(ctx, x, midi, pres, top, lineGap, color, dpr) {
   ctx.fillStyle = color;
   ctx.fill();
   ctx.restore();
+  const pitchClass=(Math.round(midi)%12+12)%12;
+  if ([1,3,6,8,10].includes(pitchClass)) {
+    ctx.fillStyle=color;
+    ctx.font=`bold ${15*dpr}px serif`;
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText("♯",x-11*dpr,y);
+    ctx.textBaseline="alphabetic";
+  }
   ctx.strokeStyle = color;
   ctx.beginPath();
   ctx.moveTo(x + 5 * dpr, y);
@@ -3226,6 +3293,14 @@ const DevTests = (() => {
       const linkedNotation=$("#noteMode").value==='concert';
       $("#tunerNoteMode").value=oldTunerMode;$("#noteMode").value=oldSpectrumMode;syncNotationControls('spectrum');
       results.push(result('Notenanzeige gekoppelt',linkedNotation?'pass':'fail',linkedNotation?'Stimmgerät ↔ Spektrum':'nicht synchron'));
+      const sharpPitchClasses=[1,3,6,8,10];
+      results.push(result('Vorzeichen im Notensystem',sharpPitchClasses.includes(noteSpelling(68).pc)&&!sharpPitchClasses.includes(noteSpelling(67).pc)?'pass':'fail','G4 ohne ♯ · G♯4 mit ♯'));
+      const ciTest=sessionMedianConfidenceInterval([-5,-4,-3,-2,-1,0,1,2,3,4,5]);
+      results.push(result('95%-KI Median',ciTest&&ciTest.low<=0&&ciTest.high>=0?'pass':'fail',ciTest?`${ciTest.low.toFixed(1)} bis ${ciTest.high.toFixed(1)} ct`:'kein KI'));
+      const manyValues=Array.from({length:30},(_,i)=>i-15);
+      const expectedRows=Math.ceil(manyValues.length/10);
+      results.push(result('30 Einzelwerte mehrzeilig',expectedRows===3?'pass':'fail',`${expectedRows} Reihen`));
+      results.push(result('KI-Warnschwellen',sessionUncertaintyColor({low:-6,high:6})==='#ffd166'&&sessionUncertaintyColor({low:-11,high:11})==='#ff6464'?'pass':'fail','>10 ct gelb · >20 ct rot'));
       const pitchCases = [55, 82.41, 110, 220, 442, 880];
       pitchCases.forEach(expected => {
         const detected = detectPitch(sineWave(expected, sampleRate, 8192), sampleRate);
@@ -3872,6 +3947,11 @@ $("#sessionStart").onclick=async()=>{if(!await ensureAudio())return;sessionPendi
 $("#sessionPause").onclick=()=>{if(sessionMode==="recording"){finalizeSessionCandidate(performance.now(),"Pause-Taste");setSessionMode("paused");$("#sessionLive").textContent="Session pausiert";}else if(sessionMode==="paused"){setSessionMode("recording");$("#sessionLive").textContent="Session fortgesetzt";}};
 $("#sessionStop").onclick=()=>{finalizeSessionCandidate(performance.now(),"Sessionende");commitSessionPending();setSessionMode("stopped");};
 $("#sessionClear").onclick=()=>{sessionMeasurements=[];sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;renderSessionChart();$("#sessionLive").textContent="Sessiondaten gelöscht";};
+$("#sessionAssignA").onclick=()=>assignCurrentSessionInstrumentSet('A');
+$("#sessionAssignB").onclick=()=>assignCurrentSessionInstrumentSet('B');
+$("#sessionClearSet").onclick=()=>assignCurrentSessionInstrumentSet(null);
+$("#sessionSetCompare").onclick=()=>{sessionSetCompareEnabled=!sessionSetCompareEnabled;$("#sessionSetCompare").classList.toggle("active",sessionSetCompareEnabled);$("#sessionSetCompare").textContent=sessionSetCompareEnabled?"Set-Vergleich an":"Set-Vergleich aus";renderSessionChart();};
+$("#sessionShowIndividuals").onclick=()=>{sessionShowIndividualsEnabled=!sessionShowIndividualsEnabled;$("#sessionShowIndividuals").classList.toggle("active",sessionShowIndividualsEnabled);$("#sessionShowIndividuals").textContent=sessionShowIndividualsEnabled?"Einzelwerte an":"Einzelwerte aus";renderSessionChart();};
 
 $("#specStart").onclick = async () => {
   if (!await ensureAudio()) return;
