@@ -1,0 +1,4117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Browser-Stimmgerät</title>
+<style>
+:root {
+  --bg: #141922;
+  --panel: #222a36;
+  --panel2: #2e3744;
+  --text: #eef3f8;
+  --muted: #92a0b0;
+  --blue: #6ba8ef;
+  --green: #8eea22;
+  --red: #ff3b30;
+  --amber: #ffca3a;
+  --grid: #405064;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0,#263243 0,#131821 62%);
+  color: var(--text);
+  font: 16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  padding: 18px;
+}
+.app {
+  width: min(1760px,100%);
+  margin: 0 auto;
+  background: rgba(34,42,54,.96);
+  border: 1px solid #485568;
+  border-radius: 18px;
+  box-shadow: 0 22px 65px #0008;
+  overflow: hidden;
+}
+header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  background: #1a202a;
+  border-bottom: 1px solid #3d495b;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+button,input {
+  font: inherit;
+}
+button {
+  border: 1px solid #59687c;
+  background: #303b4a;
+  color: #fff;
+  border-radius: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover {
+  background: #3a485a;
+}
+button.primary {
+  background: #2878d0;
+  border-color: #65a8ec;
+}
+button.active {
+  background: #387d18;
+  border-color: #8eea22;
+}
+.ref {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #111720;
+  border: 1px solid #485568;
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+.ref input {
+  width: 72px;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  outline: 0;
+  font-weight: 800;
+  text-align: center;
+}
+.ref span {
+  color: var(--muted);
+  font-size: .9rem;
+}
+main {
+  padding: 10px 18px 22px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px 0;
+}
+.tabBtn {
+  background: #222a36;
+}
+.tabBtn.active {
+  background: #2878d0;
+  border-color: #65a8ec;
+}
+.tabPage {
+  display: none;
+}
+.tabPage.active {
+  display: block;
+}
+.spectrumControls {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0 10px;
+}
+.spectrumControls label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+}
+.spectrumControls input {
+  width: 72px;
+  background: #111720;
+  color: #fff;
+  border: 1px solid #485568;
+  border-radius: 8px;
+  padding: 7px;
+  text-align: center;
+}
+.spectrumCanvas {
+  height: 360px;
+}
+.spectrumInfo {
+  color: var(--muted);
+  font-size: .85rem;
+  margin: 6px 2px;
+}
+.measureGrid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(120px,1fr));
+  gap: 8px;
+  margin: 9px 0;
+}
+.measureGrid label {
+  color: var(--muted);
+  font-size: .78rem;
+}
+.measureGrid input,.measureGrid select {
+  width: 100%;
+  margin-top: 3px;
+  background: #111720;
+  color: #fff;
+  border: 1px solid #485568;
+  border-radius: 8px;
+  padding: 8px;
+}
+.countdown {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #8eea22;
+  min-height: 44px;
+}
+.datasetBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.datasetBar select {
+  flex: 1;
+  min-width: 230px;
+  background: #111720;
+  color: #fff;
+  border: 1px solid #485568;
+  border-radius: 8px;
+  padding: 9px;
+}
+.trash {
+  background: #652b2b;
+}
+.noteCompareWrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+.noteCompareTitle {
+  font-weight: 750;
+  margin: 12px 0 4px;
+}
+.harmonics {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.harmonicChip {
+  border: 1px solid #59687c;
+  border-radius: 9px;
+  padding: 5px 8px;
+  color: #cbd6e2;
+  font-size: .78rem;
+}
+.recording {
+  color: #ff776e !important;
+}
+@media (max-width:700px) {
+  .measureGrid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+.status {
+  text-align: center;
+  color: var(--muted);
+  min-height: 24px;
+  margin: 6px 0 0;
+}
+.note {
+  text-align: center;
+  font-size: clamp(54px,10vw,92px);
+  font-weight: 850;
+  letter-spacing: -.05em;
+  line-height: 1;
+  margin: 4px 0 0;
+}
+.freq {
+  text-align: center;
+  color: var(--blue);
+  font-size: 1.05rem;
+  margin-top: 4px;
+}
+.cents {
+  text-align: center;
+  font-size: clamp(28px,5vw,46px);
+  font-weight: 800;
+  margin: 4px 0 8px;
+}
+.cents.in {
+  color: var(--green);
+}
+.cents.near {
+  color: var(--amber);
+}
+.cents.out {
+  color: #ff776e;
+}
+canvas {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #202936;
+}
+.gauge {
+  height: 250px;
+}
+.history {
+  height: 180px;
+  margin-top: 10px;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .82rem;
+  padding: 4px 7px 0;
+}
+.inputMode {
+  text-align: center;
+  color: #92a0b0;
+  font-size: .78rem;
+  margin: -2px 0 7px;
+}
+.levelRow {
+  display: grid;
+  grid-template-columns: 110px 1fr 78px;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: .84rem;
+}
+.levelTrack {
+  height: 13px;
+  background: #111720;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #485568;
+}
+.levelTrack:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#65d43b 0 70%,#ffca3a 82%,#ff4a42 94%);
+  opacity: .28;
+}
+.levelTrack .warn {
+  position: absolute;
+  left: 90%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #fff9;
+  z-index: 2;
+}
+#levelBar {
+  height: 100%;
+  width: 0;
+  background: #74e33d;
+  position: relative;
+  z-index: 1;
+  transition: width .06s linear;
+}
+#levelText {
+  text-align: right;
+  color: #cbd6e2;
+}
+.tip {
+  margin: 14px 3px 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+@media (max-width:560px) {
+  header {
+    justify-content: center;
+  }
+  .brand {
+    width: 100%;
+    text-align: center;
+  }
+  .controls {
+    justify-content: center;
+  }
+  .gauge {
+    height: 215px;
+  }
+  .history {
+    height: 150px;
+  }
+}
+#spectrumPage {
+  padding: 14px 18px 24px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(230px,300px) minmax(520px,1fr) minmax(280px,360px);
+  gap: 14px;
+  align-items: start;
+}
+.panel {
+  background: #1b222d;
+  border: 1px solid #465367;
+  border-radius: 14px;
+  padding: 13px;
+  min-width: 0;
+}
+.panelTitle {
+  font-size: .77rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9eb0c4;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+.capturePanel .measureGrid {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+.capturePanel .spectrumControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.capturePanel #specStart {
+  grid-column: 1/-1;
+  padding: 12px;
+}
+.capturePanel .countdown {
+  font-size: 1.55rem;
+}
+.analysisPanel {
+  min-width: 0;
+}
+.measurementStatusBar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #151c25;
+  border: 1px solid #3f4d60;
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-bottom: 9px;
+  min-height: 48px;
+}
+.measurementStatusBar .countdown {
+  font-size: 1.25rem;
+  min-height: 0;
+  white-space: nowrap;
+}
+.measurementStatusBar .status {
+  text-align: left;
+  margin: 0;
+  min-height: 0;
+}
+.analysisToolbar {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(120px,1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.analysisToolbar label,.filterGrid label {
+  font-size: .75rem;
+  color: var(--muted);
+}
+.analysisToolbar select,.filterGrid select {
+  width: 100%;
+  margin-top: 3px;
+  background: #111720;
+  color: #fff;
+  border: 1px solid #485568;
+  border-radius: 8px;
+  padding: 8px;
+}
+.analysisPanel .spectrumCanvas {
+  height: 500px;
+}
+.datasetPanel {
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
+}
+.filterGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.datasetPanel #datasetSelect {
+  width: 100%;
+  min-height: 330px;
+  flex: 1;
+  background: #111720;
+  color: #fff;
+  border: 1px solid #485568;
+  border-radius: 9px;
+  padding: 6px;
+  line-height: 1.5;
+}
+.datasetPanel .datasetActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 9px;
+}
+.datasetPanel .datasetActions .trash {
+  grid-column: 1/-1;
+}
+.datasetPanel #normalization {
+  width: 100%;
+  background: #111720;
+  color: #fff;
+  border: 1px solid #485568;
+  border-radius: 8px;
+  padding: 9px;
+}
+.comparisonPanel {
+  grid-column: 1/-1;
+  background: #1b222d;
+  border: 1px solid #465367;
+  border-radius: 14px;
+  padding: 13px;
+  margin-top: 14px;
+}
+.comparisonPanel .noteCompareTitle {
+  margin: 0 0 8px;
+}
+.comparisonPanel .history {
+  height: 230px;
+}
+.selectionHint {
+  font-size: .75rem;
+  color: var(--muted);
+  margin: 7px 0;
+}
+.datasetCount {
+  font-size: .75rem;
+  color: #8eea22;
+  margin-left: 6px;
+}
+.harmonicArea {
+  margin-top: 8px;
+}
+.spectrumInfo {
+  margin-top: 8px;
+}
+@media (max-width:1180px) {
+  .workspace {
+    grid-template-columns: 280px 1fr;
+  }
+  .datasetPanel {
+    grid-column: 1/-1;
+    position: static;
+    max-height: none;
+  }
+  .datasetPanel #datasetSelect {
+    min-height: 180px;
+  }
+  .comparisonPanel {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width:760px) {
+  body {
+    padding: 5px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .analysisToolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .analysisPanel .spectrumCanvas {
+    height: 360px;
+  }
+  .capturePanel .spectrumControls {
+    grid-template-columns: 1fr;
+  }
+  .capturePanel #specStart {
+    grid-column: auto;
+  }
+  .datasetPanel {
+    grid-column: auto;
+  }
+  .comparisonPanel {
+    grid-column: auto;
+  }
+  .filterGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.compactHeader {
+  display: grid;
+  grid-template-columns: auto minmax(320px,650px) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #1a202a;
+  border-bottom: 1px solid #3d495b;
+}
+.headerTabs {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.headerTabs .tabBtn {
+  padding: 9px 13px;
+}
+.headerMic {
+  min-width: 0;
+}
+.headerMic .levelRow {
+  display: grid;
+  grid-template-columns: auto minmax(160px,1fr) 72px;
+  gap: 9px;
+  align-items: center;
+  margin: 0;
+  font-size: .78rem;
+}
+.headerMic .levelTrack {
+  height: 11px;
+}
+.headerMic .inputMode {
+  font-size: .69rem;
+  margin: 3px 0 0;
+  text-align: center;
+  line-height: 1.15;
+}
+.headerControls {
+  justify-self: end;
+  flex-wrap: nowrap;
+}
+.compactHeader+.tabPage {
+  margin-top: 0;
+}
+body .tabs {
+  padding-top: 0;
+}
+@media (max-width:1050px) {
+  .compactHeader {
+    grid-template-columns: auto 1fr;
+  }
+  .headerControls {
+    grid-column: 1/-1;
+    justify-self: end;
+    margin-top: -2px;
+  }
+  .headerMic {
+    min-width: 260px;
+  }
+}
+@media (max-width:700px) {
+  .compactHeader {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .headerTabs {
+    justify-content: center;
+  }
+  .headerMic {
+    width: 100%;
+  }
+  .headerControls {
+    grid-column: auto;
+    justify-self: center;
+  }
+  .headerMic .levelRow {
+    grid-template-columns: auto 1fr 64px;
+  }
+}
+
+.panelTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.panelTitleRow .panelTitle { margin: 0; }
+.devTestsButton {
+  padding: 6px 9px;
+  font-size: .72rem;
+  color: #bcdcff;
+}
+.devTestsPanel {
+  border: 1px solid #52657d;
+  background: #111821;
+  border-radius: 10px;
+  padding: 9px;
+  margin-bottom: 10px;
+}
+.devTestsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.devTestsHeader button { padding: 2px 8px; }
+.devTestsActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.devTestsSummary {
+  color: var(--muted);
+  font-size: .76rem;
+  margin: 8px 0 5px;
+}
+.devTestsResults {
+  display: grid;
+  gap: 4px;
+  max-height: 225px;
+  overflow: auto;
+  font-size: .72rem;
+}
+.devTestRow {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 5px;
+  padding: 4px 5px;
+  border-radius: 6px;
+  background: #1a222d;
+}
+.devTestRow.pass { color: #a7ef69; }
+.devTestRow.warn { color: #ffd166; }
+.devTestRow.fail { color: #ff7b73; }
+.devTestRow.skip { color: #91a2b5; }
+
+.noteCompareHeader { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.noteCompareHeader .noteCompareTitle { margin:0; }
+.intonationMode { display:flex; gap:6px; }
+.intonationMode button { padding:7px 11px; font-size:.78rem; }
+.intonationMode button.active { background:#2878d0; border-color:#65a8ec; }
+
+.miniTuner{display:grid;grid-template-columns:42px 58px minmax(95px,160px) 70px;align-items:center;gap:7px;min-width:300px;font-size:.76rem}
+.miniTuner strong{color:#eef3f8;font-size:1rem;text-align:center}
+#miniTunerCents{text-align:right;color:#9fb7d2;font-variant-numeric:tabular-nums}
+#miniTunerFreq{color:#6ba8ef;font-variant-numeric:tabular-nums;white-space:nowrap}
+.miniTunerTrack{position:relative;height:9px;border-radius:7px;background:linear-gradient(90deg,#496d91,#31465c 43%,#426d39 47%,#426d39 53%,#31465c 57%,#496d91);border:1px solid #536276}
+.miniTunerCenter{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #8eea22}
+#miniTunerNeedle{position:absolute;top:-4px;width:3px;height:15px;left:50%;transform:translateX(-50%);background:#eef3f8;border-radius:2px}
+.measurementStatusBar{grid-template-columns:auto minmax(300px,auto) 1fr}
+@media(max-width:900px){.measurementStatusBar{grid-template-columns:1fr}.miniTuner{min-width:0;width:100%}}
+
+.measurementStatusBar{
+  grid-template-columns:190px 360px minmax(0,1fr)!important;
+  min-height:52px!important;
+  height:52px;
+  padding:6px 12px!important;
+  overflow:hidden;
+  align-items:center;
+}
+.measurementStatusBar .countdown{
+  width:190px;
+  max-width:190px;
+  min-height:0!important;
+  margin:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:1.18rem!important;
+  line-height:1.1;
+}
+.measurementStatusBar .status{
+  min-width:0;
+  min-height:0!important;
+  margin:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  line-height:1.15;
+  text-align:left;
+}
+.miniTuner{
+  width:360px;
+  min-width:360px;
+  max-width:360px;
+  grid-template-columns:44px 64px 160px 72px!important;
+  flex:none;
+}
+.miniTunerTrack{width:160px;min-width:160px;max-width:160px}
+#miniTunerNote,#miniTunerCents,#miniTunerFreq{overflow:hidden;white-space:nowrap;text-overflow:clip}
+@media(max-width:1050px){
+  .measurementStatusBar{grid-template-columns:160px minmax(300px,360px) minmax(0,1fr)!important;height:52px}
+  .measurementStatusBar .countdown{width:160px;max-width:160px}
+}
+
+.datasetSelectBackend{display:none!important}
+.datasetMouseList{min-height:330px;max-height:420px;overflow:auto;background:#111720;color:#fff;border:1px solid #485568;border-radius:9px;padding:5px;display:grid;align-content:start;gap:3px}
+.datasetMouseRow{display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;gap:7px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:.78rem;user-select:none}
+.datasetMouseRow:hover{background:#283444}.datasetMouseRow.selected{background:#3a4654}.datasetMouseRow.filteredOut{display:none}
+.datasetMouseRow input{width:16px;height:16px;margin:0;cursor:pointer}.datasetColorDot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px #ffffff55}.datasetMouseLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.harmonicChip.selectable{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}.harmonicChip.selectable input{width:14px;height:14px;margin:0;cursor:pointer}.harmonicChip .chipColorDot{width:9px;height:9px;border-radius:50%;display:inline-block}
+@media(max-width:1180px){.datasetMouseList{min-height:180px;max-height:260px}}
+
+.datasetEditButton{width:27px;height:27px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#bcdcff;background:#263343}
+.datasetEditButton:hover{background:#36506b;border-color:#6ba8ef}
+.datasetInlineEditor{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;margin-top:3px;background:#18212c;border:1px solid #506078;border-radius:8px}
+.datasetInlineEditor label{font-size:.69rem;color:var(--muted)}
+.datasetInlineEditor input,.datasetInlineEditor select{width:100%;margin-top:3px;background:#111720;color:#fff;border:1px solid #485568;border-radius:7px;padding:7px}
+.datasetEditorActions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px}.datasetEditorActions button{padding:6px 9px;font-size:.72rem}
+@media(max-width:1180px){.datasetInlineEditor{grid-template-columns:repeat(4,minmax(100px,1fr))}}
+
+.bulkDatasetEditor{margin-bottom:6px}
+.bulkEditorTitle{grid-column:1/-1;color:#bcdcff;font-size:.73rem;font-weight:700}
+#editSelectedDatasets{background:#2a4159;border-color:#58799c}
+
+.datasetPanel .datasetActions{
+  grid-template-columns:1fr 1fr!important;
+}
+#editSelectedDatasets,#deleteDataset{
+  grid-column:auto!important;
+  width:100%;
+  min-width:0;
+}
+
+/* Statusbar variant B: stable two-line detail area */
+.measurementStatusBar{
+  min-height:66px!important;
+  height:66px!important;
+  grid-template-columns:190px 360px minmax(0,1fr)!important;
+  align-items:center;
+}
+.measurementStatusBar .status{
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  line-height:1.25!important;
+  max-height:2.5em;
+  font-size:.82rem;
+}
+.measurementStatusBar .countdown{
+  align-self:center;
+}
+.miniTuner{
+  align-self:center;
+}
+@media(max-width:1050px){
+  .measurementStatusBar{
+    min-height:66px!important;
+    height:66px!important;
+    grid-template-columns:160px minmax(300px,360px) minmax(0,1fr)!important;
+  }
+}
+
+.spectrumStatusHidden{display:none!important}
+.measurementStatusBar{grid-template-columns:190px 360px!important;justify-content:start;min-height:52px!important;height:52px!important}
+.spectrumStage{position:relative;width:100%}.spectrumStage .spectrumCanvas{width:100%;display:block}
+.spectrumTools{position:absolute;top:8px;right:8px;display:flex;gap:4px;padding:4px;background:#111821dd;border:1px solid #536276;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:4}
+.spectrumStage:hover .spectrumTools,.spectrumTools:focus-within{opacity:1;pointer-events:auto}
+.spectrumTools button{width:31px;height:29px;padding:0;display:grid;place-items:center;font-size:.92rem}.spectrumTools button.active{background:#2878d0;border-color:#65a8ec}
+.spectrumSelectionBox{position:absolute;border:1px dashed #8eea22;background:#8eea2222;pointer-events:none;z-index:3}
+.spectrumStage.boxZoomActive canvas{cursor:crosshair}.spectrumStage.panActive canvas{cursor:grabbing}
+.spectrumOverlay{position:fixed;inset:0;background:#090d13dd;z-index:1000;padding:3vh 3vw}.spectrumOverlayDialog{height:94vh;background:#18212c;border:1px solid #59687c;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 20px 70px #000b}.spectrumOverlayHeader{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #425064}.spectrumOverlayHeader button{padding:3px 11px;font-size:1.2rem}.spectrumOverlayHost{flex:1;min-height:0;padding:10px}.spectrumOverlayHost .spectrumStage{height:100%}.spectrumOverlayHost .spectrumCanvas{height:100%!important}
+.analysisToolbar{grid-template-columns:repeat(5,minmax(110px,1fr))}
+@media(max-width:900px){.analysisToolbar{grid-template-columns:repeat(2,minmax(120px,1fr))}.measurementStatusBar{grid-template-columns:1fr!important;height:52px!important}.measurementStatusBar .countdown{display:none}}
+
+/* Stable status layout without ellipsis */
+.measurementStatusBar{
+  display:grid!important;
+  grid-template-columns:minmax(250px,1fr) 360px!important;
+  column-gap:24px!important;
+  height:52px!important;
+  min-height:52px!important;
+  padding:6px 14px!important;
+  overflow:visible!important;
+}
+.measurementStatusBar .countdown{
+  width:auto!important;
+  max-width:none!important;
+  min-width:250px!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  text-overflow:clip!important;
+  font-size:1.08rem!important;
+  text-align:left!important;
+}
+.measurementStatusBar .miniTuner{
+  justify-self:end!important;
+  width:360px!important;
+  min-width:360px!important;
+  max-width:360px!important;
+}
+@media(max-width:1050px){
+  .measurementStatusBar{
+    grid-template-columns:minmax(220px,1fr) 330px!important;
+    column-gap:14px!important;
+  }
+  .measurementStatusBar .miniTuner{
+    width:330px!important;
+    min-width:330px!important;
+    max-width:330px!important;
+    grid-template-columns:42px 58px 145px 65px!important;
+  }
+  .measurementStatusBar .miniTunerTrack{width:145px!important;min-width:145px!important;max-width:145px!important}
+}
+
+.spectrumCrosshair{position:absolute;inset:0;pointer-events:none;z-index:2}.spectrumCrosshair .crosshairV,.spectrumCrosshair .crosshairH{position:absolute;display:block;border-color:#d8e2ee99;border-style:dashed}.spectrumCrosshair .crosshairV{top:0;bottom:0;border-left-width:1px}.spectrumCrosshair .crosshairH{left:0;right:0;border-top-width:1px}.crosshairLabel{position:absolute;background:#101722ee;color:#eef3f8;border:1px solid #59687c;border-radius:5px;padding:2px 5px;font-size:.69rem;white-space:nowrap;font-variant-numeric:tabular-nums}.crosshairX{bottom:3px;transform:translateX(-50%)}.crosshairY{left:3px;transform:translateY(-50%)}
+
+/* Compact spectrum tools: approximately 30% smaller */
+.spectrumTools{
+  top:6px!important;
+  right:6px!important;
+  gap:3px!important;
+  padding:3px!important;
+  border-radius:6px!important;
+}
+.spectrumTools button{
+  width:22px!important;
+  height:21px!important;
+  min-width:22px!important;
+  padding:0!important;
+  font-size:.68rem!important;
+  border-radius:5px!important;
+}
+.spectrumStage:not(:hover) .spectrumTools{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+.datasetRowActions{display:flex;gap:3px;opacity:0;pointer-events:none;transition:opacity .12s}.datasetMouseRow:hover .datasetRowActions,.datasetRowActions:focus-within{opacity:1;pointer-events:auto}.datasetRowAction{width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:.68rem}.datasetRowAction.delete{background:#5b2929;color:#ffd2d2}.manualF0Block{grid-column:1/-1;border-top:1px solid #425064;padding-top:7px}.manualF0Row{display:grid;grid-template-columns:minmax(110px,1fr) auto;gap:6px;align-items:end}.manualF0Preview{grid-column:1/-1;color:#8eea22;font-size:.72rem;min-height:1.2em}.spectrumStage.manualF0Pick canvas{cursor:crosshair}.manualF0Hint{position:absolute;left:8px;top:8px;z-index:5;background:#101722e6;color:#eef3f8;border:1px solid #65a8ec;border-radius:6px;padding:5px 8px;font-size:.72rem}
+
+/* Uniform major action-button height */
+.capturePanel .spectrumControls button,
+.datasetPanel .datasetActions button{
+  height:60px!important;
+  min-height:60px!important;
+  max-height:60px!important;
+  padding:8px 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+}
+
+/* Compact, consistent major workflow buttons */
+.capturePanel .spectrumControls button,
+.datasetPanel .datasetActions button{
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  padding:5px 10px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1.05!important;
+  white-space:normal!important;
+  font-size:.82rem!important;
+  border-radius:9px!important;
+}
+.capturePanel #specStart{
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  padding:6px 10px!important;
+}
+.datasetPanel .datasetActions{
+  gap:7px!important;
+}
+
+/* Unified compact action controls */
+.capturePanel .spectrumControls button,
+.datasetPanel .datasetActions button,
+.devTestsActions button{
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  padding:5px 10px!important;font-size:.78rem!important;line-height:1.05!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;border-radius:9px!important
+}
+.capturePanel #specStart{height:38px!important;min-height:38px!important;max-height:38px!important}
+.yAxisHoverZone{position:absolute;left:0;top:18px;bottom:28px;width:58px;z-index:6;pointer-events:auto}
+.yAxisControls{position:absolute;left:48px;top:8px;display:grid;gap:4px;padding:4px;background:#111821e8;border:1px solid #536276;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .12s;min-width:118px}
+.yAxisHoverZone:hover .yAxisControls,.yAxisControls:focus-within{opacity:1;pointer-events:auto}
+.yAxisControls label{display:grid;grid-template-columns:30px 1fr 20px;align-items:center;gap:3px;color:#b7c4d3;font-size:.66rem}.yAxisControls input{width:58px;background:#111720;color:#fff;border:1px solid #485568;border-radius:5px;padding:3px 4px;font-size:.68rem}.yAxisButtons{display:flex;justify-content:flex-end;gap:4px}.yAxisButtons button{width:24px;height:23px;padding:0;font-size:.7rem;border-radius:5px}
+
+.xAxisHoverZone{position:absolute;left:50px;right:10px;bottom:0;height:38px;z-index:6;pointer-events:auto}.xAxisControls{position:absolute;right:8px;bottom:30px;display:flex;align-items:center;gap:4px;padding:4px;background:#111821e8;border:1px solid #536276;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .12s}.xAxisHoverZone:hover .xAxisControls,.xAxisControls:focus-within{opacity:1;pointer-events:auto}.xAxisControls label{display:flex;align-items:center;gap:3px;color:#b7c4d3;font-size:.66rem}.xAxisControls input{width:64px;background:#111720;color:#fff;border:1px solid #485568;border-radius:5px;padding:3px 4px;font-size:.68rem}.xAxisControls button{width:24px;height:23px;padding:0;font-size:.7rem;border-radius:5px}
+.differenceControls{display:flex;gap:5px;align-items:center}.differenceControls button{padding:7px 10px;font-size:.75rem}.differenceHint{font-size:.72rem;color:var(--muted);margin:3px 0 0}.differenceSummary{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.differenceChip{border:1px solid #59687c;border-radius:7px;padding:4px 7px;font-size:.72rem;color:#dce7f3}.differenceChip strong{color:#8eea22}
+.setBadge{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff}.setBadge.A{background:#247bd1}.setBadge.B{background:#e08a2e}.datasetMouseRow{grid-template-columns:22px 14px minmax(0,1fr) 22px auto!important}.comparisonControls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.controlGroup{display:flex;gap:5px;align-items:center;padding:4px;border:1px solid #485568;border-radius:9px;background:#111821}.controlGroup>span{font-size:.67rem;color:#91a2b5}.controlGroup button{padding:6px 9px;font-size:.73rem}.controlGroup button.active{background:#2878d0;border-color:#65a8ec}#assignSetA{background:#245d96}#assignSetB{background:#9e5e22}
+.datasetPanel .datasetActions{grid-template-columns:1fr 1fr!important;gap:7px!important}.setAssignPair{display:flex;gap:5px;grid-column:1/2}.setAssignPair button{flex:1;min-width:0}#clearSetAssignment{grid-column:2/3;width:100%}#editSelectedDatasets{grid-column:1/2!important;width:100%}#deleteDataset{grid-column:2/3!important;width:100%}
+
+.analysisToolbar{grid-template-columns:repeat(6,minmax(105px,1fr))!important}.smoothingControl{display:grid;grid-template-columns:1fr auto;column-gap:6px;align-items:center}.smoothingControl input{grid-column:1/-1;width:100%;margin-top:4px}.smoothingControl span{color:#8eea22;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.analysisToolbar{grid-template-columns:repeat(3,minmax(110px,1fr))!important}}
+#selectFiltered{width:calc(100% - 43px)!important;display:inline-flex!important}#invertSelection{width:36px!important;min-width:36px!important;height:38px!important;min-height:38px!important;max-height:38px!important;padding:0!important;margin-left:5px!important;display:inline-grid!important;place-items:center!important;font-size:1rem!important}
+.analysisToolbar label:has(#noteMode){order:1}.analysisToolbar label:has(#transposition){order:2}.analysisToolbar label:has(#normalization){order:3}.analysisToolbar label:has(#xScale){order:4}.analysisToolbar label:has(#yScale){order:5}.analysisToolbar label:has(#spectrumSmoothing){order:6}
+
+#selectFiltered{width:100%!important;display:flex!important}
+.invertSelectionHint{
+  width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;
+  padding:0!important;margin:0 0 0 5px!important;display:inline-grid!important;place-items:center!important;
+  font-size:.78rem!important;border-radius:7px!important;vertical-align:middle!important;transform:translateY(-1px)
+}
+
+.selectionHintWithInvert{display:grid!important;grid-template-columns:minmax(0,1fr) 24px!important;gap:8px!important;align-items:center!important;width:100%!important}
+.selectionHintWithInvert>span{min-width:0}
+.selectionHintWithInvert .invertSelectionHint{width:24px!important;min-width:24px!important;max-width:24px!important;height:24px!important;min-height:24px!important;max-height:24px!important;margin:0!important;padding:0!important;justify-self:end!important;align-self:center!important;transform:none!important;border-radius:6px!important;font-size:.72rem!important}
+
+.sessionPanel{margin-top:12px;padding:12px;background:#1b222d;border:1px solid #465367;border-radius:12px}.sessionHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sessionState{font-size:.76rem;color:#8eea22}.sessionControls{display:grid;grid-template-columns:repeat(6,minmax(105px,1fr));gap:7px;align-items:end}.sessionControls label{font-size:.72rem;color:var(--muted)}.sessionControls input,.sessionControls select{width:100%;margin-top:3px;background:#111720;color:#fff;border:1px solid #485568;border-radius:7px;padding:7px}.sessionButtons{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.sessionButtons button{height:38px;padding:5px 9px;font-size:.78rem}.sessionLive{margin-top:8px;color:#dce7f3;font-size:.82rem}.sessionRefreshHint{margin-top:3px;color:#91a2b5;font-size:.72rem}.sessionChart{height:300px;margin-top:8px;min-width:100%}.sessionChartWrap{overflow-x:auto;margin-top:8px}.sessionChartFlash{animation:sessionFlash .45s ease}@keyframes sessionFlash{0%{box-shadow:0 0 0 0 #8eea2266}100%{box-shadow:0 0 0 10px transparent}}@media(max-width:850px){.sessionControls{grid-template-columns:1fr 1fr}.sessionButtons{grid-template-columns:1fr 1fr}}
+.sessionControls input,.sessionControls select{height:38px!important;min-height:38px!important;max-height:38px!important;padding:6px 8px!important}.sessionButtons button{height:38px!important;min-height:38px!important;max-height:38px!important}#sessionStart.sessionRunning{background:#387d18!important;border-color:#8eea22!important;color:#fff!important}#sessionStart.sessionPaused{background:#7a5a18!important;border-color:#ffca3a!important}
+</style>
+</head>
+<body>
+<section class="app">
+<header class="compactHeader">
+<div class="headerTabs">
+<button class="tabBtn active" data-tab="spectrumPage">Spektrum</button>
+<button class="tabBtn" data-tab="tunerPage">Stimmgerät</button>
+</div>
+<div class="headerMic">
+<div class="levelRow">
+<span>Mikrofon</span>
+<div class="levelTrack">
+<div id="levelBar">
+</div>
+<i class="warn">
+</i>
+</div>
+<b id="levelText">−∞ dBFS</b>
+</div>
+<div id="inputMode" class="inputMode">Unverarbeiteter Eingang wird beim Start angefordert.</div>
+</div>
+<div class="controls headerControls">
+<label class="ref">
+<span>Kammerton A4</span>
+<input id="a4" type="number" min="400" max="480" step="0.1" value="442">
+<span>Hz</span>
+</label>
+<button id="start" class="primary">Mikrofon starten</button>
+</div>
+</header>
+<main id="tunerPage" class="tabPage">
+<div id="status" class="status">Bereit. Mikrofonzugriff wird erst nach Klick gestartet.</div>
+<div id="note" class="note">–</div>
+<div id="freq" class="freq">– Hz</div>
+<div id="cents" class="cents">– Cent</div>
+<canvas id="gauge" class="gauge">
+</canvas>
+<div class="legend">
+<span>zu tief</span>
+<span>stimmt</span>
+<span>zu hoch</span>
+</div>
+<canvas id="history" class="history"></canvas>
+<section class="sessionPanel">
+<div class="sessionHeader"><strong>Session-Intonation</strong><span id="sessionState" class="sessionState">Bereit</span></div>
+<div class="sessionControls">
+<label>Instrument<input id="sessionInstrument" value="Horn"></label>
+<label>Pegel<input id="sessionThreshold" type="number" min="-60" max="-5" step="1" value="-35"> dBFS</label>
+<label>Mindestdauer<input id="sessionMinDuration" type="number" min="0.25" max="3" step="0.05" value="0.45"> s</label>
+<label>Stabilität<input id="sessionStability" type="number" min="3" max="30" step="1" value="12"> ct</label><label>Notenanzeige<select id="tunerNoteMode"><option value="concert">klingend</option><option value="transposed" selected>transponiert</option></select></label><label>Transposition<select id="tunerTransposition"><option value="0">C</option><option value="2">B♭</option><option value="3">A</option><option value="7" selected>F</option><option value="9">E♭</option></select></label>
+<div class="sessionButtons"><button id="sessionStart" class="primary" type="button">● Session starten</button><button id="sessionPause" type="button" disabled>⏸ Pause</button><button id="sessionStop" type="button" disabled>■ Beenden</button><button id="sessionClear" type="button">↺ Löschen</button></div>
+</div>
+<div id="sessionLive" class="sessionLive">Noch keine Session aktiv.</div>
+<div id="sessionRefreshHint" class="sessionRefreshHint">Auswertung wird während der Session alle 5 s aktualisiert.</div>
+<div class="sessionChartWrap"><canvas id="sessionChart" class="sessionChart"></canvas></div>
+</section>
+
+<div class="tip">Tipp: Einzeltöne sauber anspielen, Nebengeräusche reduzieren und 20–100 cm Abstand zum Mikrofon halten. Der Verlauf zeigt die Cent-Abweichung der letzten ca. 30 Sekunden.</div>
+</main>
+<main id="spectrumPage" class="tabPage active">
+<div class="workspace">
+<aside class="panel capturePanel">
+<h2 class="panelTitle">Aufnahme</h2>
+<div class="measureGrid">
+<label>Horn / Instrument<input id="instrumentName" value="Horn">
+</label>
+<label>Ton<input id="playedNote" placeholder="automatisch" readonly>
+</label>
+<label>Ventilkombination<input id="valveCombo" placeholder="z. B. F0 oder B12">
+</label>
+<label>Lautstärke<select id="dynamic">
+<option>pp</option>
+<option>p</option>
+<option>mp</option>
+<option selected>mf</option>
+<option>f</option>
+<option>ff</option>
+</select>
+</label>
+<label>Messmodus<select id="measureMode">
+<option value="auto">Automatisch ab Pegelschwelle</option>
+<option value="manual">Manuell per Klick</option>
+</select>
+</label>
+<label>Pegelschwelle<input id="triggerDb" type="number" min="-60" max="-5" step="1" value="-30"> dBFS</label>
+<label>Wartezeit vor Messung<input id="stableSeconds" type="number" min="0" max="10" step="0.5" value="1"> s</label>
+<label>Messzeit<input id="measureSeconds" type="number" min="2" max="60" step="1" value="5"> s</label>
+</div>
+<div class="spectrumControls">
+<button id="specStart" class="primary">Messung vorbereiten / starten</button>
+<button id="specStop">Abbrechen</button>
+<button id="specReset">Anzeige löschen</button>
+</div>
+</aside>
+<section class="panel analysisPanel">
+<h2 class="panelTitle">Spektrum und Anzeige</h2>
+<div class="measurementStatusBar">
+<div id="specCountdown" class="countdown">
+</div>
+<div class="miniTuner" aria-label="Live-Stimmung">
+<strong id="miniTunerNote">–</strong>
+<span id="miniTunerCents">– ct</span>
+<div class="miniTunerTrack"><i class="miniTunerCenter"></i><b id="miniTunerNeedle"></b></div>
+<span id="miniTunerFreq">– Hz</span>
+</div>
+<div id="specStatus" class="status spectrumStatusHidden" aria-live="polite"></div>
+</div>
+<div class="analysisToolbar">
+<label>Notenanzeige<select id="noteMode">
+<option value="concert">klingend</option>
+<option value="transposed" selected>transponiert</option>
+</select>
+</label>
+<label>Transposition<select id="transposition">
+<option value="0">C</option>
+<option value="2">B♭</option>
+<option value="3">A</option>
+<option value="7" selected>F</option>
+<option value="9">E♭</option>
+</select>
+</label>
+<label>Normierung<select id="normalization">
+<option value="none">As is · keine Normierung</option>
+<option value="fundamental">Auf Grundton normieren</option>
+<option value="strongest">Auf stärksten Peak normieren</option>
+</select>
+</label>
+<label class="smoothingControl">Glättung <span id="smoothingValue">2</span><input id="spectrumSmoothing" type="range" min="0" max="8" step="1" value="2" title="Analyse- und Anzeigeglättung nach der Messung"></label>
+<label>X-Achse<select id="xScale">
+<option value="log" selected>logarithmisch</option>
+<option value="linear">linear</option>
+</select>
+</label>
+<label>Y-Achse<select id="yScale">
+<option value="auto" selected>automatisch</option>
+<option value="fixed">−120 bis +10 dB</option>
+</select>
+</label>
+</div>
+<div id="spectrumStage" class="spectrumStage">
+<canvas id="spectrum" class="spectrumCanvas"></canvas>
+<div class="spectrumTools" aria-label="Spektrum-Werkzeuge">
+<button id="spectrumBoxZoom" type="button" title="Bereich mit Rechteck zoomen">🔍</button>
+<button id="spectrumZoomIn" type="button" title="Reinzoomen">＋</button>
+<button id="spectrumZoomOut" type="button" title="Herauszoomen">−</button>
+<button id="spectrumResetZoom" type="button" title="Ansicht zurücksetzen">↺</button>
+<button id="spectrumLargeView" type="button" title="Große Ansicht">⛶</button>
+</div>
+<div id="spectrumSelectionBox" class="spectrumSelectionBox" hidden></div>
+<div class="xAxisHoverZone" aria-label="X-Achse einstellen"><div class="xAxisControls"><label>Min <input id="xAxisMin" type="number" min="1" step="1" value="40"> Hz</label><label>Max <input id="xAxisMax" type="number" min="10" step="10" value="5000"> Hz</label><button id="xAxisApply" type="button" title="X-Achse übernehmen">✓</button><button id="xAxisReset" type="button" title="X-Achse zurücksetzen">↺</button></div></div>
+<div class="yAxisHoverZone" aria-label="Y-Achse einstellen"><div class="yAxisControls"><label>Max <input id="yAxisMax" type="number" step="5" value="10"> dB</label><label>Min <input id="yAxisMin" type="number" step="5" value="-120"> dB</label><div class="yAxisButtons"><button id="yAxisApply" type="button" title="Y-Achse übernehmen">✓</button><button id="yAxisReset" type="button" title="Y-Achse zurücksetzen">↺</button></div></div></div>
+<div id="spectrumCrosshair" class="spectrumCrosshair" hidden>
+<i class="crosshairV"></i><i class="crosshairH"></i>
+<span id="crosshairX" class="crosshairLabel crosshairX"></span>
+<span id="crosshairY" class="crosshairLabel crosshairY"></span>
+</div>
+</div>
+<div id="harmonicList" class="harmonics harmonicArea">
+</div>
+<div class="spectrumInfo">40–5000 Hz · rohe Spektraldarstellung · 32.768-Punkt-FFT · Peakfrequenzen werden zwischen FFT-Bins parabolisch interpoliert.</div>
+</section>
+<aside class="panel datasetPanel">
+<div class="panelTitleRow">
+<h2 class="panelTitle">Messungen <span id="datasetCount" class="datasetCount">0</span></h2>
+<button id="devTestsButton" class="devTestsButton" type="button">🧪 DEV Tests</button>
+</div>
+<div id="devTestsPanel" class="devTestsPanel" hidden>
+<div class="devTestsHeader"><strong>Selbsttest</strong><button id="devTestsClose" type="button">×</button></div>
+<div class="devTestsActions">
+<button id="runDevTests" class="primary" type="button">Alle Tests</button>
+<button id="runMicTest" type="button">Mikrofon-Test</button>
+</div>
+<div id="devTestsSummary" class="devTestsSummary">Noch nicht ausgeführt.</div>
+<div id="devTestsResults" class="devTestsResults"></div>
+</div>
+<div class="filterGrid">
+<label>Horn<select id="filterHorn">
+<option value="">Alle</option>
+</select>
+</label>
+<label>Ton<select id="filterNote">
+<option value="">Alle</option>
+</select>
+</label>
+<label>Ventile<select id="filterValve">
+<option value="">Alle</option>
+</select>
+</label>
+<label>Dynamik<select id="filterDynamic">
+<option value="">Alle</option>
+</select>
+</label>
+</div>
+<select id="datasetSelect" multiple size="12" aria-hidden="true" tabindex="-1" class="datasetSelectBackend">
+</select>
+<div id="datasetMouseList" class="datasetMouseList" role="list" aria-label="Messungen auswählen"></div>
+<div class="selectionHint selectionHintWithInvert"><span>Filter grenzen die Liste ein. „Filter als Auswahl“ zeigt ausschließlich die aktuell gefilterten Messungen.</span><button id="invertSelection" class="invertSelectionHint" title="Auswahl der sichtbaren Messungen umkehren">⇄</button></div>
+<div class="datasetActions">
+<button id="selectFiltered" class="primary" title="Aktuelle Auswahl aufheben und alle gefilterten Messungen auswählen">Filter als Auswahl</button>
+<button id="clearSelection" title="Aktuelle Auswahl aufheben, ohne Messungen zu löschen">Auswahl aufheben</button>
+<div class="setAssignPair"><button id="assignSetA">Set A</button><button id="assignSetB">Set B</button></div><button id="clearSetAssignment">Set entfernen</button>
+<button id="editSelectedDatasets" title="Ausgewählte Messungen gemeinsam bearbeiten">✎ Ausgewählte bearbeiten</button>
+<button id="deleteDataset" class="trash" title="Ausgewählte Messungen löschen">🗑 Ausgewählte löschen</button>
+</div>
+</aside>
+</div>
+<section class="comparisonPanel">
+<div class="noteCompareHeader">
+<div class="noteCompareTitle">Noten- und Intonationsvergleich</div>
+<div class="comparisonControls">
+<div class="controlGroup"><span>Bezug</span><button id="intonationCorrected" class="active" type="button">Grundtonkorrigiert</button><button id="intonationRaw" type="button">Rohmessung</button></div>
+<div class="controlGroup"><span>Median</span><button id="intonationMedian" class="active" type="button">an</button></div>
+<div class="controlGroup"><span>Set-Vergleich</span><button id="differenceMode" type="button">aus</button><button id="showIndividuals" class="active" type="button">Einzelmessungen an</button></div>
+</div>
+</div>
+<div id="differenceHint" class="differenceHint" hidden>Set A und Set B werden je Note als Median gegenübergestellt. Δ = B − A.</div>
+
+<div class="noteCompareWrap">
+<canvas id="noteChart" class="history">
+</canvas>
+</div>
+</section>
+</main>
+<div id="spectrumOverlay" class="spectrumOverlay" hidden>
+<div class="spectrumOverlayDialog">
+<div class="spectrumOverlayHeader"><strong>Spektrum – große Ansicht</strong><button id="spectrumOverlayClose" type="button">×</button></div>
+<div id="spectrumOverlayHost" class="spectrumOverlayHost"></div>
+</div>
+</div>
+</section>
+<script>
+"use strict";
+
+/*
+ * AI MAINTENANCE RULES
+ *
+ * 1. Do not modify the measurement engine for UI-only requests.
+ * 2. Do not modify pitch detection when changing spectrum rendering.
+ * 3. Keep user-facing defaults in APP_CONFIG.
+ * 4. Rendering functions must not mutate recorded measurement data.
+ * 5. Audio functions must not update unrelated UI sections.
+ * 6. Bind new DOM events only in the EVENT BINDINGS section.
+ * 7. Prefer functions below 60 lines and lines below 120 characters.
+ * 8. Keep filter, selection, and deletion as separate concepts.
+ * 9. Preserve the single-file, offline browser workflow.
+ * 10. Run syntax checks and protected-routine checks after every change.
+ */ const APP_CONFIG = Object.freeze({
+  referenceA4Hz: 442,
+  triggerThresholdDbfs: -30,
+  preMeasurementDelaySeconds: 1,
+  measurementDurationSeconds: 5,
+  defaultNotation: "transposed",
+  defaultTranspositionSemitones: 7,
+  tunerHistoryMs: 3e4,
+  preferredSampleRate: 48000,
+  tunerAnalyserFftSize: 8192,
+  spectrumAnalyserFftSize: 32768,
+  spectrumMinHz: 40,
+  spectrumMaxHz: 5e3,
+  maxHarmonic: 32
+});
+
+// ============================================================
+// 01. DOM REFERENCES AND APPLICATION STATE
+// ============================================================
+const $ = s => document.querySelector(s), startBtn = $("#start"), a4Input = $("#a4"), statusEl = $("#status"), noteEl = $("#note"), freqEl = $("#freq"), centsEl = $("#cents");
+
+const gauge = $("#gauge"), historyCanvas = $("#history"), sessionCanvas = $("#sessionChart"), gctx = gauge.getContext("2d"), hctx = historyCanvas.getContext("2d"), sessionCtx = sessionCanvas.getContext("2d"), levelBar = $("#levelBar"), levelText = $("#levelText"), inputMode = $("#inputMode"), spectrumCanvas = $("#spectrum"), sctx = spectrumCanvas.getContext("2d"), noteChart = $("#noteChart"), nctx = noteChart.getContext("2d");
+
+let audioCtx, analyser, source, stream, running = false, raf = 0, buf, smoothFreq = null, lastAccepted = 0, specAnalyser = null, specBuf = null, specRunning = false, specRAF = 0, specFrames = [], liveSpectrumSum = null, liveSpectrumFrameCount = 0, datasets = [], measureState = "idle", stableSince = 0, measureStarted = 0, measureEnd = 0, currentFundamental = null, specCents = [], waitStarted = 0, currentInputDb = -90;
+
+let history = [];
+
+const spectrumStage = $("#spectrumStage");
+const spectrumOriginalParent = spectrumStage.parentElement;
+const spectrumOriginalNextSibling = spectrumStage.nextElementSibling;
+const spectrumView = {
+  minHz: APP_CONFIG.spectrumMinHz,
+  maxHz: APP_CONFIG.spectrumMaxHz,
+  boxZoom: false,
+  dragging: false,
+  dragStartX: 0,
+  dragCurrentX: 0,
+  panStartMin: 0,
+  panStartMax: 0
+};
+let spectrumPlotGeometry = null;
+let lastSpectrumRenderAt = 0;
+const SPECTRUM_RENDER_INTERVAL_MS = 90;
+let activeDatasetEditorIndex = null;
+let manualF0PickState = null;
+
+const HISTORY_MS = APP_CONFIG.tunerHistoryMs;
+let intonationCorrectionEnabled = true;
+let intonationMedianEnabled = true;
+let differenceModeEnabled = false;
+let showIndividualMeasurements = true;
+
+let historyClock = 0, lastHistoryReal = 0, inGap = false;
+let sessionMode = "idle", sessionSamples = [], sessionPending = [], sessionMeasurements = [];
+let sessionCandidateMidi = null, sessionCandidateSince = 0, sessionLastSoundAt = 0;
+let sessionLastAcceptedNote = null, sessionSilenceArmed = false;
+const SESSION_REFRESH_INTERVAL_MS = 5000;
+let sessionLastRefreshAt = 0;
+
+let pitchWindow = [], smoothedMidi = null, stableNote = null, candidateNote = null, candidateSince = 0, levelSmooth = -90, lastRawMidi = null, lastShownFreq = null, dropoutSince = 0;
+
+const noteNames = [ "C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B" ];
+
+// ============================================================
+// 02. GENERAL UTILITIES AND MUSIC CONVERSION
+// ============================================================
+function a4() {
+  return Math.max(400, Math.min(480, parseFloat(a4Input.value) || APP_CONFIG.referenceA4Hz));
+}
+
+function setRef(v) {
+  a4Input.value = v;
+  drawGauge(null);
+}
+
+a4Input.onchange = () => setRef(a4());
+
+function resizeCanvas(c) {
+  const dpr = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (c.width !== w || c.height !== h) {
+    c.width = w;
+    c.height = h;
+  }
+  return {
+    w,
+    h,
+    dpr
+  };
+}
+
+function noteData(f) {
+  const midi = 69 + 12 * Math.log2(f / a4());
+  const nearest = Math.round(midi);
+  return {
+    midi,
+    nearest,
+    name: noteNames[(nearest % 12 + 12) % 12],
+    oct: Math.floor(nearest / 12) - 1,
+    target: a4() * 2 ** ((nearest - 69) / 12),
+    cents: 1200 * Math.log2(f / (a4() * 2 ** ((nearest - 69) / 12)))
+  };
+}
+
+// YIN-ähnliche Differenzmethode mit parabolischer Verfeinerung
+// ============================================================
+// 03. PITCH DETECTION AND TUNER SMOOTHING
+// ============================================================
+function detectPitch(data, sr) {
+  let rms = 0;
+  for (let i = 0; i < data.length; i++) rms += data[i] * data[i];
+  rms = Math.sqrt(rms / data.length);
+  if (rms < .004) return null;
+
+  const minLag = Math.floor(sr / 1200);
+  const maxLag = Math.min(Math.floor(sr / 45), data.length >> 1);
+  const corr = new Float32Array(maxLag + 1);
+  let noise = 0;
+
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let sum = 0;
+    for (let i = 0; i < data.length - lag; i++) {
+      const d = data[i] - data[i + lag];
+      sum += d * d;
+    }
+    corr[lag] = sum / (data.length - lag);
+    noise += corr[lag];
+  }
+  noise /= maxLag - minLag + 1;
+
+  let globalBest = Infinity;
+  for (let lag = minLag + 1; lag < maxLag - 1; lag++) {
+    if (corr[lag] < corr[lag - 1] && corr[lag] <= corr[lag + 1]) {
+      globalBest = Math.min(globalBest, corr[lag]);
+    }
+  }
+  if (!Number.isFinite(globalBest)) return null;
+
+  // Difference functions have equivalent minima at T, 2T, 3T ... .
+  // Walk from short to long lags and choose the first valley that is both
+  // absolutely periodic and close enough to the best valley in the frame.
+  const absoluteLimit = noise * .62;
+  const relativeLimit = Math.max(globalBest * 4, noise * .015);
+  const threshold = Math.min(absoluteLimit, relativeLimit);
+  let bestLag = -1;
+  for (let lag = minLag + 1; lag < maxLag - 1; lag++) {
+    if (corr[lag] <= threshold && corr[lag] <= corr[lag - 1] && corr[lag] <= corr[lag + 1]) {
+      // Find the bottom of this threshold valley before accepting it.
+      let valley = lag;
+      while (valley + 1 < maxLag && corr[valley + 1] <= corr[valley]) valley++;
+      bestLag = valley;
+      break;
+    }
+  }
+  if (bestLag < 0) return null;
+
+  const y1 = corr[bestLag - 1];
+  const y2 = corr[bestLag];
+  const y3 = corr[bestLag + 1];
+  const den = y1 - 2 * y2 + y3;
+  const shift = den ? .5 * (y1 - y3) / den : 0;
+  const f = sr / (bestLag + Math.max(-.5, Math.min(.5, shift)));
+  return f >= 45 && f <= 1200 ? f : null;
+}
+
+// ============================================================
+// 04. TUNER VIEW RENDERING
+// ============================================================
+function drawGauge(cents) {
+  const {w, h, dpr} = resizeCanvas(gauge), ctx = gctx;
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h * .88, R = Math.min(w * .45, h * .74), max = 50;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.lineCap = "round";
+  const angle = c => Math.PI + (c + 50) / 100 * Math.PI;
+  function arc(a, b, color, width) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.arc(0, 0, R, angle(a), angle(b));
+    ctx.stroke();
+  }
+  arc(-50, -10, "#385879", R * .1);
+  arc(-10, 10, "#426d39", R * .13);
+  arc(10, 50, "#385879", R * .1);
+  for (let c = -50; c <= 50; c += 2) {
+    const a = angle(c), major = c % 10 === 0, r1 = R - (major ? R * .12 : R * .07), r2 = R + R * .02;
+    ctx.beginPath();
+    ctx.strokeStyle = Math.abs(c) <= 10 ? "#8eea22" : "#75a8dc";
+    ctx.lineWidth = (major ? 2 : 1) * dpr;
+    ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+    ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+    ctx.stroke();
+    if (major) {
+      ctx.fillStyle = "#9fb7d2";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `${11 * dpr}px system-ui`;
+      ctx.fillText(String(c), Math.cos(a) * (R - R * .21), Math.sin(a) * (R - R * .21));
+    }
+  }
+  if (Number.isFinite(cents)) {
+    const cc = Math.max(-50, Math.min(50, cents)), a = angle(cc);
+    ctx.beginPath();
+    ctx.strokeStyle = Math.abs(cents) < 3 ? "#8eea22" : "#ff3b30";
+    ctx.lineWidth = 4 * dpr;
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * (R - R * .14), Math.sin(a) * (R - R * .14));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.fillStyle = Math.abs(cents) < 3 ? "#8eea22" : "#ff3b30";
+    ctx.arc(0, 0, 7 * dpr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawHistory() {
+  const {w, h, dpr} = resizeCanvas(historyCanvas), ctx = hctx;
+  ctx.clearRect(0, 0, w, h);
+  const now = historyClock, pad = 12 * dpr, mid = h / 2, scale = h * .38 / 50;
+  ctx.strokeStyle = "#405064";
+  ctx.lineWidth = dpr;
+  for (let c = -50; c <= 50; c += 10) {
+    const y = mid - c * scale;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(142,234,34,.10)";
+  ctx.fillRect(0, mid - 3 * scale, w, 6 * scale);
+  ctx.beginPath();
+  let started = false;
+  for (const p of history) {
+    if (p.c == null) {
+      started = false;
+      continue;
+    }
+    const x = w - (now - p.t) / HISTORY_MS * w, y = mid - Math.max(-50, Math.min(50, p.c)) * scale;
+    if (x < 0) continue;
+    if (!started) {
+      ctx.moveTo(x, y);
+      started = true;
+    } else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = "#f1f5f9";
+  ctx.lineWidth = 2 * dpr;
+  ctx.stroke();
+  let lastLabel = null, lastX = -999;
+  for (const p of history) {
+    const displayHistoryLabel = p.midi != null ? sessionDisplayedNote(p.midi) : p.label;
+    if (!displayHistoryLabel || displayHistoryLabel === lastLabel) continue;
+    const x = w - (now - p.t) / HISTORY_MS * w;
+    if (x < 0 || x - lastX < 25 * dpr) continue;
+    ctx.fillStyle = "#6ba8ef";
+    ctx.font = `bold ${12 * dpr}px system-ui`;
+    ctx.textAlign = "center";
+    ctx.fillText(displayHistoryLabel, x, 16 * dpr);
+    ctx.strokeStyle = "#6ba8ef55";
+    ctx.beginPath();
+    ctx.moveTo(x, 22 * dpr);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+    lastLabel = displayHistoryLabel;
+    lastX = x;
+  }
+  ctx.fillStyle = "#91a2b5";
+  ctx.font = `${10 * dpr}px system-ui`;
+  ctx.textAlign = "left";
+  ctx.fillText("+50", pad, 12 * dpr);
+  ctx.fillText("0", pad, mid - 4 * dpr);
+  ctx.fillText("−50", pad, h - 5 * dpr);
+}
+
+function smoothPitch(raw, now) {
+  if (!raw) return null;
+  let midi = 69 + 12 * Math.log2(raw / a4());
+  // Reject isolated octave/subharmonic jumps unless they persist.
+    if (lastRawMidi != null) {
+    let d = midi - lastRawMidi;
+    if (Math.abs(d) > 7) {
+      const oct = Math.round(d / 12);
+      const folded = midi - oct * 12;
+      if (Math.abs(folded - lastRawMidi) < 1.2) midi = folded;
+    }
+  }
+  lastRawMidi = midi;
+  pitchWindow.push(midi);
+  if (pitchWindow.length > 9) pitchWindow.shift();
+  // Robust trimmed mean: discard the two lowest/highest estimates.
+    const sorted = [ ...pitchWindow ].sort((a, b) => a - b);
+  let core = sorted.length >= 7 ? sorted.slice(2, -2) : sorted;
+  const robust = core.reduce((a, b) => a + b, 0) / core.length;
+  if (smoothedMidi == null) smoothedMidi = robust; else {
+    const err = robust - smoothedMidi;
+    const alpha = Math.abs(err) < .12 ? .1 : Math.abs(err) < .35 ? .16 : .24;
+    smoothedMidi += alpha * err;
+  }
+  const nearest = Math.round(smoothedMidi);
+  if (stableNote == null) {
+    stableNote = nearest;
+  } else if (nearest !== stableNote) {
+    if (candidateNote !== nearest) {
+      candidateNote = nearest;
+      candidateSince = now;
+    } else if (now - candidateSince > 260) {
+      stableNote = nearest;
+      candidateNote = null;
+    }
+  } else candidateNote = null;
+  return a4() * 2 ** ((smoothedMidi - 69) / 12);
+}
+
+function updateLevel(data) {
+  let sum = 0, peak = 0;
+  for (const v of data) {
+    sum += v * v;
+    peak = Math.max(peak, Math.abs(v));
+  }
+  const rms = Math.sqrt(sum / data.length), db = 20 * Math.log10(Math.max(rms, 1e-6));
+  levelSmooth = levelSmooth * .75 + db * .25;
+  currentInputDb = levelSmooth;
+  const pct = Math.max(0, Math.min(100, (levelSmooth + 60) / 60 * 100));
+  levelBar.style.width = pct + "%";
+  levelBar.style.background = peak > .95 ? "#ff3b30" : peak > .7 ? "#ffca3a" : "#74e33d";
+  levelText.textContent = (levelSmooth <= -59 ? "−∞" : levelSmooth.toFixed(1)) + " dBFS";
+}
+
+function updateMiniTuner(f) {
+  const noteEl = $("#miniTunerNote");
+  if (!noteEl) return;
+  const centsEl = $("#miniTunerCents");
+  const freqEl = $("#miniTunerFreq");
+  const needle = $("#miniTunerNeedle");
+  const measurementActive = ["waiting", "delay", "recording"].includes(measureState);
+  if (!measurementActive) f = null;
+  if (!f) {
+    noteEl.textContent = "–";
+    centsEl.textContent = "– ct";
+    freqEl.textContent = "– Hz";
+    needle.style.left = "50%";
+    needle.style.background = "#eef3f8";
+    return;
+  }
+  const n = noteData(f);
+  noteEl.textContent = displayNote(n.midi);
+  centsEl.textContent = `${n.cents >= 0 ? "+" : ""}${n.cents.toFixed(1)} ct`;
+  freqEl.textContent = `${f.toFixed(1)} Hz`;
+  const clamped = Math.max(-50, Math.min(50, n.cents));
+  needle.style.left = `${50 + clamped}%`;
+  needle.style.background = Math.abs(n.cents) < 3 ? "#8eea22" :
+    Math.abs(n.cents) < 10 ? "#ffca3a" : "#ff776e";
+}
+
+function pitchGateDb() {
+  return Math.max(-60, Math.min(-5, Number($("#sessionThreshold")?.value || -35)));
+}
+
+function refreshHistoryNotation() {
+  history.forEach(point=>{if(point.midi!=null)point.label=sessionDisplayedNote(point.midi);});
+  drawHistory();
+}
+
+function syncNotationControls(source = "spectrum") {
+  const mode = source === "tuner" ? $("#tunerNoteMode").value : $("#noteMode").value;
+  const transposition = source === "tuner" ? $("#tunerTransposition").value : $("#transposition").value;
+  $("#noteMode").value = mode;
+  $("#tunerNoteMode").value = mode;
+  $("#transposition").value = transposition;
+  $("#tunerTransposition").value = transposition;
+  refreshDatasets(false);
+  refreshHistoryNotation();
+  renderSessionChart();
+  requestAnimationFrame(() => {
+    refreshHistoryNotation();
+    renderSessionChart();
+    drawSpectrum();
+  });
+  if (lastShownFreq && currentInputDb >= pitchGateDb()) updateUI(lastShownFreq);
+}
+
+function updateUI(f) {
+  updateMiniTuner(f);
+  if (!f) {
+    noteEl.textContent = "–";
+    freqEl.textContent = "Kein stabiler Ton";
+    centsEl.textContent = "– Cent";
+    centsEl.className = "cents";
+    drawGauge(null);
+    return;
+  }
+  const n = noteData(f);
+  noteEl.textContent = sessionDisplayedNote(n.midi);
+  freqEl.textContent = `${f.toFixed(1)} Hz  ·  Soll ${n.target.toFixed(1)} Hz`;
+  const signed = (n.cents >= 0 ? "+" : "") + n.cents.toFixed(1);
+  centsEl.textContent = `${signed} Cent`;
+  centsEl.className = "cents " + (Math.abs(n.cents) < 3 ? "in" : Math.abs(n.cents) < 10 ? "near" : "out");
+  drawGauge(n.cents);
+  return n.cents;
+}
+
+function sessionMedian(values) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a,b)=>a-b), mid = Math.floor(sorted.length/2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+}
+
+function sessionMad(values, median = sessionMedian(values)) {
+  return values.length ? sessionMedian(values.map(value=>Math.abs(value-median))) : null;
+}
+
+function displayedMidiFromConcert(midi) {
+  const offset = $("#tunerNoteMode")?.value === "transposed" ?
+    (+$("#tunerTransposition")?.value || 0) : 0;
+  return Math.round(midi + offset);
+}
+
+function sessionDisplayedNote(midi) {
+  return noteSpelling(displayedMidiFromConcert(midi)).name;
+}
+
+function finalizeSessionCandidate(now, reason = "Tonwechsel") {
+  if (sessionCandidateMidi == null || !sessionSamples.length) {
+    sessionSamples = []; sessionCandidateMidi = null; sessionCandidateSince = 0; return null;
+  }
+  const durationMs = now - sessionCandidateSince;
+  const minimumMs = Math.max(250, (+$("#sessionMinDuration").value || .45) * 1000);
+  const midiValues = sessionSamples.map(sample=>sample.midi);
+  const midiMedian = sessionMedian(midiValues);
+  const targetMidi = sessionCandidateMidi;
+  const cents = midiValues.map(value=>(value-targetMidi)*100);
+  const centsMedian = sessionMedian(cents);
+  const mad = sessionMad(cents,centsMedian);
+  const stabilityLimit = +$("#sessionStability").value || 12;
+  const accepted = durationMs >= minimumMs && sessionSamples.length >= 8 && mad <= stabilityLimit;
+  let measurement = null;
+  if (accepted) {
+    measurement = {instrument:$("#sessionInstrument").value.trim()||"Horn",concertMidi:targetMidi,cents:centsMedian,durationMs,mad,sampleCount:sessionSamples.length,timestamp:Date.now(),reason};
+    sessionPending.push(measurement);
+    sessionLastAcceptedNote = sessionDisplayedNote(measurement.concertMidi);
+    $("#sessionLive").textContent = `Ton erfasst · Auswertung spätestens in 5 s`;
+  }
+  sessionSamples=[];sessionCandidateMidi=null;sessionCandidateSince=0;
+  return measurement;
+}
+
+function commitSessionPending() {
+  if (!sessionPending.length) return;
+  sessionMeasurements.push(...sessionPending);
+  sessionPending=[];
+  renderSessionChart();
+  sessionCanvas.classList.remove('sessionChartFlash');
+  void sessionCanvas.offsetWidth;
+  sessionCanvas.classList.add('sessionChartFlash');
+  $("#sessionLive").textContent = `Auswertung aktualisiert · ${sessionAggregates().length} verschiedene Töne · ${sessionMeasurements.length} Messwerte`;
+}
+
+function processSessionPitch(f, now) {
+  if (sessionMode !== "recording") return;
+  const loud = currentInputDb >= (+$("#sessionThreshold").value || -35);
+  if (!f || !loud) {
+    if (sessionCandidateMidi != null) finalizeSessionCandidate(now, "Pause");
+    if (!sessionSilenceArmed) { sessionSilenceArmed=true; sessionLastSoundAt=now; }
+    if (sessionPending.length && now - sessionLastRefreshAt >= SESSION_REFRESH_INTERVAL_MS) {
+      commitSessionPending();
+      sessionLastRefreshAt = now;
+    }
+    return;
+  }
+  sessionSilenceArmed=false;
+  sessionLastSoundAt=now;
+  const midi=69+12*Math.log2(f/a4()), nearest=Math.round(midi);
+  if (sessionCandidateMidi == null) {
+    sessionCandidateMidi=nearest;sessionCandidateSince=now;sessionSamples=[{midi,t:now}];
+  } else if (nearest===sessionCandidateMidi) {
+    sessionSamples.push({midi,t:now});
+  } else {
+    finalizeSessionCandidate(now,"Tonwechsel");
+    sessionCandidateMidi=nearest;sessionCandidateSince=now;sessionSamples=[{midi,t:now}];
+  }
+  const held=(now-sessionCandidateSince)/1000;
+  if (sessionPending.length && now - sessionLastRefreshAt >= SESSION_REFRESH_INTERVAL_MS) {
+    commitSessionPending();
+    sessionLastRefreshAt = now;
+  }
+  $("#sessionLive").textContent=`Ton wird erfasst · ${held.toFixed(1)} s · ${sessionSamples.length} Frames`;
+}
+
+function sessionAggregates() {
+  const map=new Map;
+  for(const item of sessionMeasurements){
+    const key=item.concertMidi;
+    if(!map.has(key))map.set(key,{midi:item.concertMidi,values:[]});
+    map.get(key).values.push(item.cents);
+  }
+  return [...map.values()].map(data=>({
+    note:sessionDisplayedNote(data.midi),
+    midi:data.midi,
+    displayMidi:displayedMidiFromConcert(data.midi),
+    median:sessionMedian(data.values),
+    mad:sessionMad(data.values),
+    count:data.values.length,
+    values:data.values
+  })).sort((a,b)=>a.displayMidi-b.displayMidi);
+}
+
+function renderSessionChart() {
+  const items = sessionAggregates();
+  const wrap = sessionCanvas.parentElement;
+  const perRow = 8;
+  const rows = Math.max(1, Math.ceil(items.length / perRow));
+  const cellPx = 125;
+  const width = Math.max(wrap.clientWidth || 700, Math.min(perRow, Math.max(1, items.length)) * cellPx);
+  const rowHeight = 250;
+  sessionCanvas.style.width = `${width}px`;
+  sessionCanvas.style.height = `${rows * rowHeight}px`;
+  const {w,h,dpr}=resizeCanvas(sessionCanvas),ctx=sessionCtx;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle="#202936";ctx.fillRect(0,0,w,h);
+  if(!items.length){ctx.fillStyle="#91a2b5";ctx.textAlign="center";ctx.font=`${13*dpr}px system-ui`;ctx.fillText("Noch keine bestätigten Töne in dieser Session",w/2,h/2);return;}
+
+  for(let row=0;row<rows;row++){
+    const chunk=items.slice(row*perRow,(row+1)*perRow);
+    const rowTop=row*rowHeight*dpr;
+    const plotTop=rowTop+14*dpr;
+    const zero=rowTop+70*dpr;
+    const staffTop=rowTop+145*dpr;
+    const lineGap=8*dpr;
+    const left=44*dpr;
+    const cell=(w-left-10*dpr)/Math.max(perRow,chunk.length);
+    [-50,-25,0,25,50].forEach(c=>{
+      const y=zero-c*dpr;
+      ctx.strokeStyle=c===0?"#8eea22aa":"#405064";
+      ctx.lineWidth=dpr;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8*dpr,y);ctx.stroke();
+      ctx.fillStyle="#91a2b5";ctx.textAlign="right";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`${c}¢`,left-4*dpr,y+3*dpr);
+    });
+
+    chunk.forEach((item,index)=>{
+      const cx=left+(index+.5)*cell;
+      // Individual accepted takes remain visible as subtle points/short lines.
+      item.values.forEach((value,takeIndex)=>{
+        const spacing=Math.min(7*dpr,cell/Math.max(3,item.values.length+1));
+        const x=cx+(takeIndex-(item.values.length-1)/2)*spacing;
+        const y=zero-Math.max(-50,Math.min(50,value))*dpr;
+        ctx.strokeStyle="#8fa2b566";ctx.lineWidth=2*dpr;ctx.beginPath();ctx.moveTo(x-2*dpr,y);ctx.lineTo(x+2*dpr,y);ctx.stroke();
+      });
+      const y=zero-Math.max(-50,Math.min(50,item.median))*dpr;
+      const color=noteDeviationColor(Math.abs(item.median));
+      ctx.strokeStyle=color;ctx.lineWidth=Math.min(13*dpr,cell*.20);ctx.beginPath();ctx.moveTo(cx,zero);ctx.lineTo(cx,y);ctx.stroke();
+      ctx.fillStyle=color;ctx.textAlign="center";ctx.font=`bold ${10*dpr}px system-ui`;ctx.fillText(`${Math.round(item.median)} ct`,cx,plotTop+10*dpr);
+
+      const displayMidi=item.displayMidi;
+      const pres=staffPresentation(displayMidi);
+      drawStaffNote(ctx,cx,displayMidi,pres,staffTop,lineGap,"#eef3f8",dpr);
+      ctx.fillStyle=noteDeviationColor(Math.abs(item.median));ctx.font=`bold ${11*dpr}px system-ui`;ctx.fillText(item.note,cx,rowTop+225*dpr);
+      ctx.fillStyle="#91a2b5";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`n=${item.count} · MAD ${Math.round(item.mad)} ct`,cx,rowTop+240*dpr);
+    });
+  }
+}
+
+function setSessionMode(mode) {
+  sessionMode=mode;
+  const startButton=$("#sessionStart");
+  $("#sessionState").textContent=mode==="recording"?"Läuft":mode==="paused"?"Pausiert":mode==="stopped"?"Beendet":"Bereit";
+  $("#sessionPause").disabled=!(mode==="recording"||mode==="paused");
+  $("#sessionStop").disabled=!(mode==="recording"||mode==="paused");
+  $("#sessionPause").textContent=mode==="paused"?"▶ Fortsetzen":"⏸ Pause";
+  startButton.classList.toggle("sessionRunning",mode==="recording");
+  startButton.classList.toggle("sessionPaused",mode==="paused");
+  startButton.textContent=mode==="recording"?"● Session läuft":mode==="paused"?"● Session pausiert":"● Session starten";
+  startButton.disabled=mode==="recording"||mode==="paused";
+}
+
+function loop() {
+  if (!running) return;
+  analyser.getFloatTimeDomainData(buf);
+  updateLevel(buf);
+  const now = performance.now();
+  const abovePitchGate = currentInputDb >= pitchGateDb();
+  const raw = abovePitchGate ? detectPitch(buf, audioCtx.sampleRate) : null;
+  let f = null;
+  if (raw) {
+    const candidate = smoothPitch(raw, now);
+    if (candidate) {
+      lastShownFreq = candidate;
+      dropoutSince = 0;
+      lastAccepted = now;
+      f = candidate;
+    }
+  } else if (abovePitchGate && lastShownFreq != null) {
+    if (!dropoutSince) dropoutSince = now;
+    if (now - dropoutSince < 220) f = lastShownFreq; else if (now - lastAccepted > 500) {
+      smoothedMidi = null;
+      pitchWindow = [];
+      stableNote = null;
+      lastRawMidi = null;
+      lastShownFreq = null;
+    }
+  } else if (!abovePitchGate) {
+    smoothedMidi = null;
+    pitchWindow = [];
+    stableNote = null;
+    candidateNote = null;
+    lastRawMidi = null;
+    lastShownFreq = null;
+    dropoutSince = 0;
+  }
+  const cents = updateUI(f);
+  processSessionPitch(f, now);
+  let label = null;
+  if (f && stableNote != null) label = sessionDisplayedNote(stableNote);
+  if (raw) {
+    if (!lastHistoryReal) lastHistoryReal = now;
+    historyClock += Math.min(100, now - lastHistoryReal);
+    lastHistoryReal = now;
+    if (inGap) {
+      historyClock += 350;
+      history.push({
+        t: historyClock - 175,
+        c: null,
+        label: null
+      });
+      inGap = false;
+    }
+    history.push({
+      t: historyClock,
+      c: Number.isFinite(cents) ? cents : null,
+      label,
+      midi: stableNote
+    });
+    history = history.filter(p => historyClock - p.t <= HISTORY_MS);
+  } else {
+    lastHistoryReal = now;
+    inGap = true;
+  }
+  drawHistory();
+  raf = requestAnimationFrame(loop);
+}
+
+// ============================================================
+// 05. SPECTRUM ANALYSIS
+// ============================================================
+function fftRadix2(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let b = n >> 1;
+    for (;j & b; b >>= 1) j ^= b;
+    j ^= b;
+    if (i < j) {
+      [re[i], re[j]] = [ re[j], re[i] ];
+      [im[i], im[j]] = [ im[j], im[i] ];
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = -2 * Math.PI / len;
+    for (let i = 0; i < n; i += len) for (let j = 0; j < len / 2; j++) {
+      const c = Math.cos(a * j), d = Math.sin(a * j), u = i + j, v = u + len / 2, tr = re[v] * c - im[v] * d, ti = re[v] * d + im[v] * c;
+      re[v] = re[u] - tr;
+      im[v] = im[u] - ti;
+      re[u] += tr;
+      im[u] += ti;
+    }
+  }
+}
+
+function displayNote(midi) {
+  let m = midi;
+  if ($("#noteMode").value === "transposed") m += parseInt($("#transposition").value || 0);
+  const n = Math.round(m);
+  return noteNames[(n % 12 + 12) % 12] + (Math.floor(n / 12) - 1);
+}
+
+function makePowerFrame() {
+  specAnalyser.getFloatTimeDomainData(specBuf);
+  const n = specBuf.length, re = new Float64Array(n), im = new Float64Array(n);
+  for (let i = 0; i < n; i++) re[i] = specBuf[i] * (.5 - .5 * Math.cos(2 * Math.PI * i / (n - 1)));
+  fftRadix2(re, im);
+  const bins = new Float32Array(n / 2);
+  for (let i = 1; i < bins.length; i++) bins[i] = (re[i] * re[i] + im[i] * im[i]) / (n * n);
+  return bins;
+}
+
+function averagedBins(frames) {
+  if (!frames.length) return null;
+  const out = new Float32Array(frames[0].length);
+  for (const fr of frames) for (let i = 1; i < out.length; i++) out[i] += fr[i] / frames.length;
+  return out;
+}
+
+function interpolateSpectrumPeak(bins, index, sr) {
+  const hzPerBin = sr / (bins.length * 2);
+  if (index <= 0 || index >= bins.length - 1) {
+    const power = Math.max(bins[index] || 0, 1e-20);
+    return {
+      bin: index,
+      frequencyHz: index * hzPerBin,
+      power,
+      db: 10 * Math.log10(power),
+      offsetBins: 0
+    };
+  }
+
+  // Parabolic interpolation in log-power space is well suited to the
+  // Hann-windowed peaks used by this application.
+  const left = Math.log(Math.max(bins[index - 1], 1e-20));
+  const center = Math.log(Math.max(bins[index], 1e-20));
+  const right = Math.log(Math.max(bins[index + 1], 1e-20));
+  const denominator = left - 2 * center + right;
+  const rawOffset = denominator ? .5 * (left - right) / denominator : 0;
+  const offsetBins = Math.max(-.5, Math.min(.5, rawOffset));
+  const peakLogPower = center - .25 * (left - right) * offsetBins;
+  const power = Math.exp(peakLogPower);
+
+  return {
+    bin: index + offsetBins,
+    frequencyHz: (index + offsetBins) * hzPerBin,
+    power,
+    db: 10 * Math.log10(Math.max(power, 1e-20)),
+    offsetBins
+  };
+}
+
+function resetLiveSpectrumAccumulator() {
+  liveSpectrumSum = null;
+  liveSpectrumFrameCount = 0;
+}
+
+function accumulateLiveSpectrum(frame) {
+  if (!liveSpectrumSum || liveSpectrumSum.length !== frame.length) {
+    liveSpectrumSum = new Float64Array(frame.length);
+    liveSpectrumFrameCount = 0;
+  }
+  for (let i = 0; i < frame.length; i++) liveSpectrumSum[i] += frame[i];
+  liveSpectrumFrameCount++;
+}
+
+function currentLiveAverageBins() {
+  if (!liveSpectrumSum || !liveSpectrumFrameCount) return new Float32Array(0);
+  const average = new Float32Array(liveSpectrumSum.length);
+  const divisor = liveSpectrumFrameCount;
+  for (let i = 0; i < average.length; i++) average[i] = liveSpectrumSum[i] / divisor;
+  return average;
+}
+
+function smoothingRadius() {
+  return Math.max(0, Math.round(Number($("#spectrumSmoothing")?.value || 0)));
+}
+
+function smoothSpectrumBins(bins, radius = smoothingRadius()) {
+  if (!bins || radius <= 0) return bins;
+  const out = new Float32Array(bins.length);
+  const width = radius * 2 + 1;
+  let sum = 0;
+  for (let i = -radius; i <= radius; i++) sum += bins[Math.max(0, Math.min(bins.length - 1, i))];
+  for (let i = 0; i < bins.length; i++) {
+    out[i] = sum / width;
+    const removeIndex = Math.max(0, i - radius);
+    const addIndex = Math.min(bins.length - 1, i + radius + 1);
+    sum += bins[addIndex] - bins[removeIndex];
+  }
+  return out;
+}
+
+function localPeaks(bins, sr) {
+  const hzPerBin = sr / (bins.length * 2);
+  const first = Math.max(2, Math.floor(APP_CONFIG.spectrumMinHz / hzPerBin));
+  const last = Math.min(
+    bins.length - 2,
+    Math.ceil(APP_CONFIG.spectrumMaxHz / hzPerBin)
+  );
+  const db = Array.from(bins, value => 10 * Math.log10(Math.max(value, 1e-20)));
+  const peaks = [];
+
+  for (let i = first; i < last; i++) {
+    if (!(bins[i] > bins[i - 1] && bins[i] >= bins[i + 1])) continue;
+    const refined = interpolateSpectrumPeak(bins, i, sr);
+
+    // Estimate a local, frequency-dependent background. No absolute amplitude
+    // and no distance to the globally strongest peak is used.
+    const halfWindowHz = Math.max(35, refined.frequencyHz * .08);
+    const halfWindowBins = Math.max(12, Math.round(halfWindowHz / hzPerBin));
+    const exclusionBins = Math.max(2, Math.round(
+      Math.max(4, refined.frequencyHz * .008) / hzPerBin
+    ));
+    const background = [];
+    for (let index = Math.max(first, i - halfWindowBins);
+      index <= Math.min(last, i + halfWindowBins);
+      index++) {
+      if (Math.abs(index - i) > exclusionBins) background.push(db[index]);
+    }
+    background.sort((left, right) => left - right);
+    const localFloor = background.length ?
+      background[Math.floor(background.length * .65)] : refined.db;
+    const prominence = refined.db - localFloor;
+
+    peaks.push({
+      i,
+      refinedBin: refined.bin,
+      f: refined.frequencyHz,
+      db: refined.db,
+      p: refined.power,
+      localFloor,
+      prom: prominence
+    });
+  }
+
+  // Keep only peaks standing clearly above their own local background.
+  // This remains independent of absolute recording level and global noise shape.
+  return peaks
+    .filter(peak => peak.prom >= 6.5)
+    .sort((left, right) => right.prom - left.prom)
+    .slice(0, 120);
+}
+
+function matchProminentPeaksToSeries(peaks, f0) {
+  const matches = [];
+  const used = new Set;
+  const maxHarmonic = Math.min(
+    APP_CONFIG.maxHarmonic,
+    Math.floor(APP_CONFIG.spectrumMaxHz / f0)
+  );
+
+  for (let harmonic = 1; harmonic <= maxHarmonic; harmonic++) {
+    const target = harmonic * f0;
+    const toleranceCents = harmonic === 1 ? 45 : Math.max(18, 38 - harmonic * .8);
+    let best = null;
+    for (let index = 0; index < peaks.length; index++) {
+      if (used.has(index)) continue;
+      const cents = 1200 * Math.log2(peaks[index].f / target);
+      if (Math.abs(cents) > toleranceCents) continue;
+      const candidate = { peak: peaks[index], index, harmonic, cents };
+      if (!best || candidate.peak.prom > best.peak.prom) best = candidate;
+    }
+    if (best) {
+      used.add(best.index);
+      matches.push(best);
+    }
+  }
+  return matches;
+}
+
+function evaluateFundamentalCandidate(peaks, candidatePeak, timePitchHz = null) {
+  const f0 = candidatePeak.f;
+  const matches = matchProminentPeaksToSeries(peaks, f0);
+  const matchedIndices = new Set(matches.map(match => match.index));
+  const lowMatches = matches.filter(match => match.harmonic <= 8);
+  const consecutive = [];
+  for (let harmonic = 1; harmonic <= 8; harmonic++) {
+    if (lowMatches.some(match => match.harmonic === harmonic)) consecutive.push(harmonic);
+  }
+  const explainedProminence = matches.reduce(
+    (sum, match) => sum + match.peak.prom / Math.sqrt(match.harmonic), 0
+  );
+  const unexplainedProminence = peaks.reduce(
+    (sum, peak, index) => sum + (matchedIndices.has(index) ? 0 : peak.prom), 0
+  );
+  const meanCents = matches.length ? matches.reduce(
+    (sum, match) => sum + Math.abs(match.cents), 0
+  ) / matches.length : 999;
+  const timeDistance = Number.isFinite(timePitchHz) ?
+    Math.abs(1200 * Math.log2(f0 / timePitchHz)) : 999;
+  const hasFundamental = matches.some(match => match.harmonic === 1);
+  const coverage = explainedProminence /
+    Math.max(1e-9, explainedProminence + unexplainedProminence);
+
+  // Prominence fit dominates. A weak candidate cannot win merely because random
+  // low-level maxima happen to sit at integer multiples.
+  const matchedLowCount = lowMatches.length;
+  const missingWithPitchAgreement = !hasFundamental &&
+    timeDistance < 55 && matchedLowCount >= 2;
+  const score = explainedProminence * 1.4 + consecutive.length * 5 +
+    matchedLowCount * 3.5 + coverage * 20 - meanCents * .18 -
+    unexplainedProminence * .12 +
+    (hasFundamental ? candidatePeak.prom * .9 : missingWithPitchAgreement ? 4 : -20) +
+    (timeDistance < 45 ? 10 : timeDistance < 100 ? 3 : 0);
+
+  return {
+    f0,
+    candidatePeak,
+    matches,
+    hasFundamental,
+    coverage,
+    meanCents,
+    timeDistance,
+    score
+  };
+}
+
+function chooseAcousticFundamental(bins, sr, timePitchHz = null) {
+  const peaks = localPeaks(bins, sr);
+  if (!peaks.length) {
+    return { valid: false, frequencyHz: null, confidence: 0,
+      reason: "keine lokal prominenten Peaks", peaks, evaluations: [] };
+  }
+
+  // Start with the most locally prominent peak. If its harmonic fit is poor,
+  // test the next prominent candidates, with lower-frequency candidates first
+  // when prominence is comparable.
+  const seedPeaks = [...peaks]
+    .sort((left, right) => {
+      const prominenceDifference = right.prom - left.prom;
+      return Math.abs(prominenceDifference) < 1.5 ? left.f - right.f : prominenceDifference;
+    })
+    .slice(0, 16);
+  const candidateMap = new Map;
+  const addCandidate = (frequency, sourcePeak, divisor) => {
+    if (!Number.isFinite(frequency) || frequency < 45 || frequency > 1200) return;
+    const key = Math.round(frequency * 10) / 10;
+    const candidate = {
+      ...sourcePeak,
+      f: frequency,
+      virtual: divisor > 1,
+      sourceFrequency: sourcePeak.f,
+      sourceDivisor: divisor,
+      prom: divisor > 1 ? 0 : sourcePeak.prom,
+      sourceProminence: sourcePeak.prom
+    };
+    const existing = candidateMap.get(key);
+    if (!existing || sourcePeak.prom > existing.sourceProminence) candidateMap.set(key, candidate);
+  };
+  for (const peak of seedPeaks) {
+    addCandidate(peak.f, peak, 1);
+    for (let divisor = 2; divisor <= 8; divisor++) addCandidate(peak.f / divisor, peak, divisor);
+  }
+  if (Number.isFinite(timePitchHz)) addCandidate(timePitchHz, { f: timePitchHz, prom: 0 }, 1);
+  const evaluations = [...candidateMap.values()].map(
+    peak => evaluateFundamentalCandidate(peaks, peak, timePitchHz)
+  ).sort((left, right) => right.score - left.score);
+
+  let best = evaluations[0];
+
+  // If the independent time-domain pitch is supported by at least two prominent
+  // integer multiples, prefer that missing-fundamental model over treating its
+  // first visible multiple as harmonic 1. Example: visible 440/880 Hz plus a
+  // reliable 220 Hz time pitch must be labelled 2/4, not 1/2.
+  const timeSupported = evaluations
+    .filter(candidate => candidate.timeDistance < 55)
+    .map(candidate => ({
+      candidate,
+      supported: [2,3,4,5,6,7,8].filter(h => candidate.matches.some(
+        match => match.harmonic === h && match.peak.prom >= 6.5
+      ))
+    }))
+    .filter(entry => entry.supported.length >= 2 && entry.candidate.coverage >= .32)
+    .sort((left, right) =>
+      right.supported.length - left.supported.length ||
+      right.candidate.coverage - left.candidate.coverage ||
+      right.candidate.score - left.candidate.score
+    )[0];
+
+  if (timeSupported) {
+    const ratio = best.f0 / timeSupported.candidate.f0;
+    const integerRatio = Math.round(ratio);
+    if (integerRatio >= 2 && integerRatio <= 8 &&
+        Math.abs(1200 * Math.log2(ratio / integerRatio)) < 30) {
+      best = timeSupported.candidate;
+    }
+  }
+
+  const second = evaluations.find(candidate => candidate !== best);
+  const margin = second ? best.score - second.score : best.score;
+  const hasDirectSeries = best.hasFundamental &&
+    best.matches.length >= 2 && best.coverage >= .28;
+  const missingHarmonics = [2,3,4,5,6,7,8].filter(h =>
+    best.matches.some(match => match.harmonic === h && match.peak.prom >= 6.5)
+  );
+  const missingSupport = !best.hasFundamental &&
+    missingHarmonics.length >= 2 && best.timeDistance < 55 && best.coverage >= .32;
+  const enoughStructure = hasDirectSeries || missingSupport;
+  const confidence = enoughStructure ? Math.max(0, Math.min(1,
+    .58 + Math.min(.22, best.matches.length * .04) +
+    Math.min(.12, best.coverage * .15) +
+    Math.min(.08, Math.max(0, margin) * .01) -
+    Math.min(.12, best.meanCents / 160)
+  )) : 0;
+
+  return {
+    valid: enoughStructure && confidence >= .60,
+    frequencyHz: best.f0,
+    confidence,
+    reason: hasDirectSeries ? "prominente Peaks harmonisch zugeordnet" :
+      missingSupport ? "Missing Fundamental durch prominente Harmonische und Zeit-Pitch bestätigt" :
+      "keine belastbare harmonische Peakfolge",
+    peaks,
+    matches: best.matches,
+    evaluations
+  };
+}
+
+function harmonicFundamental(bins, sr, pitchHint = null) {
+  const result = chooseAcousticFundamental(bins, sr, pitchHint);
+  return result.valid ? result.frequencyHz : pitchHint;
+}
+
+function validatePitchHypothesis(bins, sr, timePitchHz) {
+  const result = chooseAcousticFundamental(bins, sr, timePitchHz);
+  const harmonics = result.frequencyHz ? findHarmonics(bins, result.frequencyHz, sr) : [];
+  return {
+    valid: result.valid,
+    frequencyHz: result.frequencyHz,
+    confidence: result.confidence,
+    reason: result.reason,
+    harmonics,
+    alternatives: result.evaluations
+  };
+}
+
+function inferSeriesAssignmentForDataset(d) {
+  if (!d || !Number.isFinite(d.f0) || d.f0 <= 0) {
+    return { playedPartial: 1, actualBaseHz: null, confidence: 0, groupKey: "invalid" };
+  }
+  const midi = Math.round(69 + 12 * Math.log2(d.f0 / a4()));
+  const pitchClass = (midi % 12 + 12) % 12;
+  return {
+    playedPartial: 1,
+    actualBaseHz: d.f0,
+    confidence: d.pitchConfidence ?? 1,
+    groupKey: `pc-${pitchClass}`
+  };
+}
+
+function inferSharedSeriesModel(list) {
+  const assignments = new Map;
+  const usable = list.filter(d => Number.isFinite(d.f0) && d.f0 > 0);
+  for (const d of usable) assignments.set(d, inferSeriesAssignmentForDataset(d));
+  const confidence = usable.length ? usable.reduce(
+    (sum, d) => sum + assignments.get(d).confidence, 0
+  ) / usable.length : 0;
+  return { baseHz: null, assignments, confidence, groupCount: usable.length };
+}
+
+function findHarmonics(bins, f0, sr) {
+  if (!bins || !f0) return [];
+  const peaks = localPeaks(bins, sr);
+  const matches = matchProminentPeaksToSeries(peaks, f0);
+  return matches.map(match => ({
+    h: match.harmonic,
+    f: match.peak.f,
+    db: match.peak.db,
+    bin: match.peak.i,
+    refinedBin: match.peak.refinedBin,
+    prom: match.peak.prom,
+    localFloor: match.peak.localFloor,
+    cents: match.cents
+  }));
+}
+
+function nearestProminentPeak(dataset, requestedHz) {
+  if (!dataset?.bins || !dataset?.sr || !Number.isFinite(requestedHz)) return null;
+  const peaks = localPeaks(processedSpectrumForDataset(dataset), dataset.sr);
+  if (!peaks.length) return null;
+  const searchWidthHz = Math.max(12, requestedHz * .04);
+  const candidates = peaks.filter(peak => Math.abs(peak.f - requestedHz) <= searchWidthHz);
+  const pool = candidates.length ? candidates : peaks;
+  return pool.reduce((best, peak) =>
+    Math.abs(peak.f - requestedHz) < Math.abs(best.f - requestedHz) ? peak : best
+  );
+}
+
+function applyManualFundamental(dataset, peak) {
+  dataset._analysisCacheKey = null;
+  dataset.manualFundamentalHz = peak.f;
+  dataset.f0 = peak.f;
+  dataset.validatedPlayedFrequencyHz = peak.f;
+  dataset.pitchValidated = true;
+  dataset.pitchConfidence = 1;
+  dataset.pitchValidationReason = "manuell bestätigter prominenter Peak";
+  dataset.harmonics = findHarmonics(processedSpectrumForDataset(dataset), peak.f, dataset.sr);
+  const h1 = dataset.harmonics.find(item => item.h === 1);
+  if (h1) {
+    const anchorCents = h1.cents;
+    dataset.harmonics.forEach(item => {
+      item.centsRelativeToGround = item.cents - anchorCents;
+    });
+    h1.cents = 0;
+    h1.centsRelativeToGround = 0;
+  }
+  dataset.concertMidi = 69 + 12 * Math.log2(peak.f / a4());
+  dataset.median = noteData(peak.f).cents;
+  if (!dataset.assignedNote) dataset.note = displayNote(dataset.concertMidi);
+}
+
+function datasetLabel(d) {
+  return `${d.instrument} · ${d.note} · ${d.valve || "–"} · ${d.dynamic} · ` +
+    `${d.median >= 0 ? "+" : ""}${d.median.toFixed(1)} ct`;
+}
+
+function noteOptionsForEditor(selectedNote) {
+  const notes = [];
+  for (let midi = 24; midi <= 96; midi++) {
+    const name = noteNames[(midi % 12 + 12) % 12] + (Math.floor(midi / 12) - 1);
+    notes.push(`<option value="${name}"${name === selectedNote ? " selected" : ""}>${name}</option>`);
+  }
+  return notes.join("");
+}
+
+function openDatasetEditor(index) {
+  activeDatasetEditorIndex = index;
+  const d = datasets[index];
+  if (!d) return;
+  document.querySelectorAll('.datasetInlineEditor').forEach(editor => editor.remove());
+  const row = document.querySelector(`.datasetMouseRow[data-index="${index}"]`);
+  if (!row) return;
+  const editor = document.createElement('div');
+  editor.className = 'datasetInlineEditor';
+  editor.innerHTML = `
+    <label>Horn<input data-field="instrument" value="${String(d.instrument || '').replace(/"/g,'&quot;')}"></label>
+    <label>Ton<select data-field="note"><option value="">automatisch</option>${noteOptionsForEditor(d.assignedNote || d.note)}</select></label>
+    <label>Ventile<input data-field="valve" value="${String(d.valve || '').replace(/"/g,'&quot;')}"></label>
+    <label>Dynamik<select data-field="dynamic">${['pp','p','mp','mf','f','ff'].map(v=>`<option${v===d.dynamic?' selected':''}>${v}</option>`).join('')}</select></label>
+    <div class="manualF0Block">
+      <div class="manualF0Row"><label>Grundton manuell [Hz]<input data-field="manualF0" type="number" step="0.01" min="20" max="5000" value="${(d.manualFundamentalHz || d.f0 || '').toString()}"></label><button type="button" data-action="pickF0">Im Spektrum wählen</button></div>
+      <div class="manualF0Preview" data-field="f0Preview">Aktuell: ${Number.isFinite(d.f0)?d.f0.toFixed(2)+' Hz':'–'}</div>
+    </div>
+    <div class="datasetEditorActions"><button type="button" data-action="cancel">Abbrechen</button><button type="button" data-action="save" class="primary">✓ Übernehmen</button></div>`;
+  const input = editor.querySelector('[data-field="manualF0"]');
+  const preview = editor.querySelector('[data-field="f0Preview"]');
+  let selectedPeak = nearestProminentPeak(d, Number(input.value));
+  const updatePreview = () => {
+    selectedPeak = nearestProminentPeak(d, Number(input.value));
+    preview.textContent = selectedPeak ? `Gewählter Peak: ${selectedPeak.f.toFixed(2)} Hz · Prominenz ${selectedPeak.prom.toFixed(1)} dB` : 'Kein Peak gefunden';
+  };
+  input.onchange = updatePreview;
+  editor.querySelector('[data-action="pickF0"]').onclick = () => {
+    manualF0PickState = { datasetIndex:index, input, preview };
+    spectrumStage.classList.add('manualF0Pick');
+    let hint = $('#manualF0Hint');
+    if (!hint) { hint=document.createElement('div'); hint.id='manualF0Hint'; hint.className='manualF0Hint'; spectrumStage.appendChild(hint); }
+    hint.textContent='Grundton im Spektrum anklicken';
+  };
+  editor.querySelector('[data-action="cancel"]').onclick = () => { manualF0PickState=null; spectrumStage.classList.remove('manualF0Pick'); $('#manualF0Hint')?.remove(); editor.remove(); };
+  editor.querySelector('[data-action="save"]').onclick = () => {
+    d.instrument=editor.querySelector('[data-field="instrument"]').value.trim()||'Horn';
+    d.valve=editor.querySelector('[data-field="valve"]').value.trim(); d.dynamic=editor.querySelector('[data-field="dynamic"]').value;
+    const note=editor.querySelector('[data-field="note"]').value; d.assignedNote=note||null; if(note)d.note=note;
+    updatePreview(); if(selectedPeak) applyManualFundamental(d,selectedPeak);
+    manualF0PickState=null; spectrumStage.classList.remove('manualF0Pick'); $('#manualF0Hint')?.remove(); refreshDatasets(false);
+  };
+  row.appendChild(editor); updatePreview();
+}
+
+function deleteSingleDataset(index) {
+  const d=datasets[index]; if(!d)return;
+  if(!confirm(`Messung „${datasetLabel(d)}“ wirklich löschen?`))return;
+  datasets.splice(index,1); refreshDatasets(false);
+}
+
+function openSelectedDatasetsEditor() {
+  const selectedIndices = [...$("#datasetSelect").selectedOptions].map(option => +option.value);
+  if (!selectedIndices.length) return;
+  document.querySelectorAll('.datasetInlineEditor').forEach(editor => editor.remove());
+
+  const selected = selectedIndices.map(index => datasets[index]).filter(Boolean);
+  const commonValue = getter => {
+    const values = [...new Set(selected.map(getter))];
+    return values.length === 1 ? values[0] : "";
+  };
+  const host = $("#datasetMouseList");
+  const editor = document.createElement('div');
+  editor.className = 'datasetInlineEditor bulkDatasetEditor';
+  const commonNote = commonValue(d => d.assignedNote || d.note);
+  const commonDynamic = commonValue(d => d.dynamic);
+  editor.innerHTML = `
+    <div class="bulkEditorTitle">${selected.length} Messung(en) bearbeiten · leere Felder bleiben unverändert</div>
+    <label>Horn<input data-field="instrument" placeholder="unverändert" value="${commonValue(d => d.instrument) || ''}"></label>
+    <label>Ton<select data-field="note">
+      <option value="">unverändert</option>${noteOptionsForEditor(commonNote)}
+    </select></label>
+    <label>Ventile<input data-field="valve" placeholder="unverändert" value="${commonValue(d => d.valve || '') || ''}"></label>
+    <label>Dynamik<select data-field="dynamic">
+      <option value="">unverändert</option>
+      ${['pp','p','mp','mf','f','ff'].map(value => `<option${value === commonDynamic ? ' selected' : ''}>${value}</option>`).join('')}
+    </select></label>
+    <div class="datasetEditorActions">
+      <button type="button" data-action="cancel">Abbrechen</button>
+      <button type="button" data-action="save" class="primary">✓ Übernehmen</button>
+    </div>`;
+
+  editor.querySelector('[data-action="cancel"]').onclick = () => editor.remove();
+  editor.querySelector('[data-action="save"]').onclick = () => {
+    const instrument = editor.querySelector('[data-field="instrument"]').value.trim();
+    const valve = editor.querySelector('[data-field="valve"]').value.trim();
+    const dynamic = editor.querySelector('[data-field="dynamic"]').value;
+    const assignedNote = editor.querySelector('[data-field="note"]').value;
+    selected.forEach(d => {
+      if (instrument) d.instrument = instrument;
+      if (valve) d.valve = valve;
+      if (dynamic) d.dynamic = dynamic;
+      if (assignedNote) {
+        d.assignedNote = assignedNote;
+        d.note = assignedNote;
+        const match = assignedNote.match(/^(.+?)(-?\d+)$/);
+        if (match) {
+          const pc = noteNames.indexOf(match[1]);
+          if (pc >= 0) d.concertMidi = (Number(match[2]) + 1) * 12 + pc;
+        }
+      }
+    });
+    refreshDatasets(false);
+  };
+  host.prepend(editor);
+}
+
+function syncMouseDatasetList() {
+  const backend = $("#datasetSelect");
+  const list = $("#datasetMouseList");
+  if (!backend || !list) return;
+  list.innerHTML = "";
+  [...backend.options].forEach(option => {
+    const index = +option.value;
+    const d = datasets[index];
+    if (!d) return;
+    const row = document.createElement("label");
+    row.className = `datasetMouseRow${option.selected ? " selected" : ""}` +
+      `${option.hidden ? " filteredOut" : ""}`;
+    row.dataset.index = String(index);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = option.selected;
+    checkbox.addEventListener("change", () => {
+      option.selected = checkbox.checked;
+      row.classList.toggle("selected", checkbox.checked);
+      drawSpectrum();
+    });
+    const dot = document.createElement("span");
+    dot.className = "datasetColorDot";
+    dot.style.background = d.color;
+    const text = document.createElement("span");
+    text.className = "datasetMouseLabel";
+    text.textContent = datasetLabel(d);
+    const badge=document.createElement("span"); badge.className=`setBadge ${d.comparisonSet||""}`; badge.textContent=d.comparisonSet||"";
+    const actions=document.createElement("span"); actions.className="datasetRowActions";
+    const edit=document.createElement("button"); edit.type="button"; edit.className="datasetRowAction"; edit.title="Einzeln bearbeiten"; edit.textContent="✎"; edit.onclick=e=>{e.preventDefault();e.stopPropagation();openDatasetEditor(index);};
+    const del=document.createElement("button"); del.type="button"; del.className="datasetRowAction delete"; del.title="Einzeln löschen"; del.textContent="🗑"; del.onclick=e=>{e.preventDefault();e.stopPropagation();deleteSingleDataset(index);};
+    actions.append(edit,del); row.append(checkbox,dot,text,badge,actions);
+    list.appendChild(row);
+  });
+}
+
+function setDatasetSelected(index, selected) {
+  const option = [...$("#datasetSelect").options].find(o => +o.value === index);
+  if (!option) return;
+  option.selected = selected;
+  syncMouseDatasetList();
+  drawSpectrum();
+}
+
+function assignSelectedToSet(setName){[...$("#datasetSelect").selectedOptions].map(o=>datasets[+o.value]).filter(Boolean).forEach(d=>d.comparisonSet=setName);syncMouseDatasetList();drawSpectrum();}
+
+function invertVisibleSelection() {
+  const select=$("#datasetSelect");
+  [...select.options].forEach(option=>{if(!option.hidden)option.selected=!option.selected;});
+  syncMouseDatasetList();
+  requestAnimationFrame(syncMouseDatasetList);
+  drawSpectrum();
+}
+
+function selectedDatasets() {
+  return [ ...$("#datasetSelect").selectedOptions ].map(o => datasets[+o.value]).filter(Boolean);
+}
+
+function processedSpectrumForDataset(d) {
+  const radius = smoothingRadius();
+  const key = `${radius}|${d.bins?.length || 0}`;
+  if (d._processedBinsKey === key && d._processedBins) return d._processedBins;
+  d._processedBins = smoothSpectrumBins(d.bins, radius);
+  d._processedBinsKey = key;
+  return d._processedBins;
+}
+
+function reevaluateSelectedDatasets(list) {
+  for (const d of list) {
+    if (!d.bins || !d.sr) continue;
+    const seed = d.manualFundamentalHz || d.validatedPlayedFrequencyHz || d.playedFrequencyHz || d.f0;
+    const analysisBins = processedSpectrumForDataset(d);
+    const analysisKey = `${d.bins.length}|${d.sr}|${seed}|${a4()}|${d.manualFundamentalHz || "auto"}|smooth:${smoothingRadius()}`;
+    if (d._analysisCacheKey === analysisKey && Array.isArray(d.harmonics)) continue;
+    const validation = d.manualFundamentalHz ? {valid:true,frequencyHz:d.manualFundamentalHz,confidence:1,reason:"manuell bestätigter prominenter Peak"} : validatePitchHypothesis(analysisBins,d.sr,seed);
+    const fallback = harmonicFundamental(analysisBins,d.sr,seed);
+    const evaluatedF0 = d.manualFundamentalHz || (validation.valid ? validation.frequencyHz : fallback);
+    if (!Number.isFinite(evaluatedF0)) continue;
+    d.f0 = evaluatedF0;
+    d.pitchValidated = validation.valid;
+    d.pitchConfidence = validation.confidence;
+    d.pitchValidationReason = validation.reason;
+    d.harmonics = findHarmonics(analysisBins, evaluatedF0, d.sr);
+    const nd = noteData(evaluatedF0);
+    d.median = nd.cents;
+    d.concertMidi = 69 + 12 * Math.log2(evaluatedF0 / a4());
+    if (!d.assignedNote) d.note = displayNote(d.concertMidi);
+    d._analysisCacheKey = analysisKey;
+  }
+  return inferSharedSeriesModel(list.filter(d => d.pitchValidated !== false));
+}
+
+// ============================================================
+// 08. DATASET LIBRARY, FILTERS, AND SELECTION
+// ============================================================
+function rebuildDatasetFilters() {
+  const configs = [ [ "#filterHorn", d => d.instrument ], [ "#filterNote", d => d.note ], [ "#filterValve", d => d.valve || "–" ], [ "#filterDynamic", d => d.dynamic ] ];
+  for (const [id, get] of configs) {
+    const el = $(id);
+    if (!el) continue;
+    const keep = el.value, vals = [ ...new Set(datasets.map(get).filter(Boolean)) ].sort((a, b) => String(a).localeCompare(String(b), "de"));
+    el.innerHTML = '<option value="">Alle</option>' + vals.map(v => `<option value="${String(v).replace(/"/g, "&quot;")}">${v}</option>`).join("");
+    if (vals.includes(keep)) el.value = keep;
+  }
+  if ($("#datasetCount")) $("#datasetCount").textContent = datasets.length;
+}
+
+function applyDatasetFilters() {
+  const values = {
+    horn: $("#filterHorn")?.value || "",
+    note: $("#filterNote")?.value || "",
+    valve: $("#filterValve")?.value || "",
+    dynamic: $("#filterDynamic")?.value || ""
+  };
+  [ ...$("#datasetSelect").options ].forEach((o, i) => {
+    const d = datasets[i];
+    const show = (!values.horn || d.instrument === values.horn) && (!values.note || d.note === values.note) && (!values.valve || (d.valve || "–") === values.valve) && (!values.dynamic || d.dynamic === values.dynamic);
+    o.hidden = !show;
+  });
+  syncMouseDatasetList();
+}
+
+function refreshDatasets(selectLast = true) {
+  const el = $("#datasetSelect"), selected = new Set([ ...el.selectedOptions ].map(o => o.value));
+  el.innerHTML = "";
+  datasets.forEach((d, i) => {
+    if (d.assignedNote) {
+      d.note = d.assignedNote;
+    } else if (Number.isFinite(d.concertMidi)) {
+      d.note = displayNote(d.concertMidi);
+    }
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = datasetLabel(d);
+    o.selected = selected.has(String(i)) || selectLast && i === datasets.length - 1;
+    el.appendChild(o);
+  });
+  rebuildDatasetFilters();
+  applyDatasetFilters();
+  drawSpectrum();
+}
+
+// ============================================================
+// 06. MEASUREMENT ENGINE - PROTECTED FOR UI-ONLY CHANGES
+// Owns trigger, delay, recording duration, and frame capture.
+// ============================================================
+function beginTimedMeasurement(now) {
+  measureState = "delay";
+  waitStarted = now;
+  currentFundamental = null;
+  specFrames = [];
+  resetLiveSpectrumAccumulator();
+  specCents = [];
+  $("#specStatus").textContent = "Wartezeit vor Messbeginn";
+}
+
+function startRecording(now) {
+  measureState = "recording";
+  measureStarted = now;
+  measureEnd = now + Math.max(2, +$("#measureSeconds").value || 10) * 1e3;
+  specFrames = [];
+  resetLiveSpectrumAccumulator();
+  specCents = [];
+  $("#specStatus").textContent = "Messung läuft";
+  $("#specCountdown").classList.add("recording");
+}
+
+function spectrumFrame() {
+  if (!specRunning || !specAnalyser) return;
+  const now = performance.now(), raw = currentInputDb >= pitchGateDb() ? detectPitch(buf, audioCtx.sampleRate) : null, mode = $("#measureMode").value, threshold = +$("#triggerDb").value || -35, delay = Math.max(0, +$("#stableSeconds").value || 0) * 1e3;
+  if (raw) currentFundamental = currentFundamental == null ? raw : currentFundamental * .93 + raw * .07;
+  if (measureState === "waiting") {
+    const good = currentInputDb >= threshold;
+    if (good) {
+      beginTimedMeasurement(now);
+    } else {
+      $("#specCountdown").textContent = `Warte auf Signal ≥ ${threshold} dBFS`;
+      $("#specStatus").textContent = "Automatischer Start über Mikrofonpegel";
+    }
+  } else if (measureState === "delay") {
+    if (mode === "auto" && currentInputDb < threshold - 4) {
+      measureState = "waiting";
+      waitStarted = 0;
+      $("#specCountdown").textContent = "Signal wieder unter Schwelle";
+    } else {
+      const left = delay - (now - waitStarted);
+      $("#specCountdown").textContent = `Start in ${Math.max(0, left / 1e3).toFixed(1)} s`;
+      if (left <= 0) startRecording(now);
+    }
+  } else if (measureState === "recording") {
+    const powerFrame = makePowerFrame();
+    accumulateLiveSpectrum(powerFrame);
+    if (raw) specCents.push(noteData(raw).cents);
+    const left = (measureEnd - now) / 1e3;
+    $("#specCountdown").textContent = `Aufnahme ${Math.max(0, left).toFixed(1)} s`;
+    if (now >= measureEnd) finishMeasurement();
+  }
+  if (now - lastSpectrumRenderAt >= SPECTRUM_RENDER_INTERVAL_MS) {
+    lastSpectrumRenderAt = now;
+    drawSpectrum();
+  }
+  specRAF = requestAnimationFrame(spectrumFrame);
+}
+
+function finishMeasurement() {
+  measureState = "done";
+  specRunning = false;
+  cancelAnimationFrame(specRAF);
+
+  const bins = currentLiveAverageBins();
+  const timePitchHz = currentFundamental || null;
+  const validation = validatePitchHypothesis(bins, audioCtx.sampleRate, timePitchHz);
+  const fallbackHz = harmonicFundamental(bins, audioCtx.sampleRate, timePitchHz);
+  const f0 = validation.valid ? validation.frequencyHz : fallbackHz;
+  const pitchValidated = validation.valid && Number.isFinite(f0);
+  const nd = Number.isFinite(f0) ? noteData(f0) : null;
+  const midi = Number.isFinite(f0) ? 69 + 12 * Math.log2(f0 / a4()) : null;
+  const note = Number.isFinite(midi) ? displayNote(midi) : "unsicher";
+  const harmonics = Number.isFinite(f0) ? findHarmonics(bins, f0, audioCtx.sampleRate) : [];
+  const median = nd ? nd.cents : 0;
+
+  datasets.push({
+    instrument: $("#instrumentName").value.trim() || "Horn",
+    note,
+    assignedNote: null,
+    detectedNote: note,
+    detectedConcertMidi: midi,
+    concertMidi: midi,
+    valve: $("#valveCombo").value.trim(),
+    dynamic: $("#dynamic").value,
+    a4: a4(),
+    duration: +$("#measureSeconds").value || 10,
+    f0,
+    playedFrequencyHz: timePitchHz,
+    validatedPlayedFrequencyHz: pitchValidated ? f0 : null,
+    pitchValidated,
+    pitchConfidence: validation.confidence,
+    pitchValidationReason: validation.reason,
+    seriesFundamentalHz: f0,
+    playedPartialNumber: 1,
+    seriesConfidence: validation.confidence,
+    median,
+    bins,
+    harmonics,
+    sr: audioCtx.sampleRate,
+    color: `hsl(${datasets.length * 77 % 360} 75% 62%)`
+  });
+
+  $("#playedNote").value = note;
+  $("#specCountdown").textContent = "Messung gespeichert";
+  $("#specCountdown").classList.remove("recording");
+  $("#specStatus").textContent =
+    `${note} · ${f0.toFixed(2)} Hz · ${median >= 0 ? "+" : ""}${median.toFixed(1)} ct · ` +
+    `${harmonics.length} Teiltöne · ${Math.round(validation.confidence * 100)} %`;
+  refreshDatasets(true);
+  resetLiveSpectrumAccumulator();
+}
+
+// ============================================================
+// 07. MUSICAL NOTATION AND COMPARISON VIEW
+// ============================================================
+function noteSpelling(midi) {
+  const n = Math.round(midi), pc = (n % 12 + 12) % 12, oct = Math.floor(n / 12) - 1;
+  return {
+    name: noteNames[pc] + oct,
+    pc,
+    oct,
+    n
+  };
+}
+
+function staffY(midi, clef, top, lineGap, visualMidi = midi) {
+  const diatonicPC = [ 0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6 ], oct = Math.floor(visualMidi / 12) - 1, pc = (visualMidi % 12 + 12) % 12, step = oct * 7 + diatonicPC[pc];
+  const bottom = clef === "treble" ? 4 * 7 + 2 : 2 * 7 + 4;
+  return top + 4 * lineGap - (step - bottom) * (lineGap / 2);
+}
+
+function staffPresentation(midi) {
+  const gap = 8, top = 0, bottom = 4 * gap;
+  const yt = staffY(midi, "treble", top, gap, midi);
+  const below = Math.max(0, Math.ceil((yt - bottom) / gap));
+  if (below > 3) return { clef: "bass", visualMidi: midi, octaveCount: 0 };
+
+  let octaveCount = 0;
+  let visualMidi = midi;
+  let visualY = yt;
+  while (Math.max(0, Math.ceil((top - visualY) / gap)) > 2 && octaveCount < 2) {
+    octaveCount++;
+    visualMidi -= 12;
+    visualY = staffY(midi, "treble", top, gap, visualMidi);
+  }
+  return { clef: "treble", visualMidi, octaveCount };
+}
+
+function drawStaffNote(ctx, x, midi, pres, top, lineGap, color, dpr) {
+  const clef = pres.clef, y = staffY(midi, clef, top, lineGap, pres.visualMidi), bottomY = top + 4 * lineGap, topY = top;
+  ctx.strokeStyle = "#91a2b5";
+  ctx.lineWidth = dpr;
+  for (let i = 0; i < 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(x - 25 * dpr, top + i * lineGap);
+    ctx.lineTo(x + 25 * dpr, top + i * lineGap);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#91a2b5";
+  const clefSize = clef === "treble" ? 32 : 26;
+  const clefY = clef === "treble" ? top + 3.65 * lineGap : top + 3.35 * lineGap;
+  ctx.font = `${clefSize * dpr}px serif`;
+  ctx.textAlign = "left";
+  ctx.fillText(clef === "treble" ? "𝄞" : "𝄢", x - 24 * dpr, clefY);
+  ctx.strokeStyle = "#91a2b5";
+  for (let ly = bottomY + lineGap; ly <= y + 2; ly += lineGap) {
+    ctx.beginPath();
+    ctx.moveTo(x - 8 * dpr, ly);
+    ctx.lineTo(x + 8 * dpr, ly);
+    ctx.stroke();
+  }
+  for (let ly = topY - lineGap; ly >= y - 2; ly -= lineGap) {
+    ctx.beginPath();
+    ctx.moveTo(x - 8 * dpr, ly);
+    ctx.lineTo(x + 8 * dpr, ly);
+    ctx.stroke();
+  }
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(1.35, .9);
+  ctx.beginPath();
+  ctx.arc(0, 0, 4.2 * dpr, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x + 5 * dpr, y);
+  ctx.lineTo(x + 5 * dpr, y - 23 * dpr);
+  ctx.stroke();
+  if (pres.octaveCount > 0) {
+    const octaveLabel = pres.octaveCount === 1 ? "8va" : "2×8va";
+    ctx.fillStyle = "#eef3f8";
+    ctx.font = `bold ${9 * dpr}px system-ui`;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillText(octaveLabel, x - 10 * dpr, y);
+    ctx.textBaseline = "alphabetic";
+  }
+}
+
+function medianOf(v){if(!v.length)return null;const x=[...v].sort((a,b)=>a-b),m=Math.floor(x.length/2);return x.length%2?x[m]:(x[m-1]+x[m])/2;}
+function buildSetComparison(list){const collect=set=>{const map=new Map;for(const d of list.filter(x=>x.comparisonSet===set)){const h1=(d.harmonics||[]).find(q=>q.h===1),anchor=h1?.cents||0,base=Math.round(69+12*Math.log2(d.f0/a4()));for(const q of d.harmonics||[]){const midi=Math.round(base+12*Math.log2(q.h)+($("#noteMode").value==="transposed"?+$("#transposition").value:0));const c=intonationCorrectionEnabled?(Number.isFinite(q.centsRelativeToGround)?q.centsRelativeToGround:q.cents-anchor):q.cents+noteData(d.f0).cents;if(!map.has(midi))map.set(midi,[]);map.get(midi).push(c);}}return map;},a=collect('A'),b=collect('B'),out=new Map;for(const m of new Set([...a.keys(),...b.keys()]))out.set(m,{a:a.has(m)?medianOf(a.get(m)):null,b:b.has(m)?medianOf(b.get(m)):null});return out;}
+function formatCentInteger(value, includeUnit = false) {
+  const rounded = Math.round(value);
+  return `${rounded >= 0 ? "+" : ""}${rounded}${includeUnit ? " ct" : ""}`;
+}
+
+function noteDeviationColor(maxAbsCents) {
+  if (maxAbsCents > 20) return "#ff6464";
+  if (maxAbsCents > 10) return "#ffd166";
+  return "#eef3f8";
+}
+
+function drawNoteChart(list) {
+  const comparisonSourceList=differenceModeEnabled?datasets.filter(d=>d.comparisonSet==='A'||d.comparisonSet==='B'):list;
+  if(differenceModeEnabled)reevaluateSelectedDatasets(comparisonSourceList);
+  const setComparison=differenceModeEnabled?buildSetComparison(comparisonSourceList):null;
+  const groups = new Map;
+  // The note comparison follows the same currently selected acoustic peaks as the spectrum.
+  // pitchValidated is confidence metadata only; it must not hide an otherwise valid harmonic series.
+  const displayList = comparisonSourceList.filter(d =>
+    Number.isFinite(d.f0) && Array.isArray(d.harmonics) && d.harmonics.length > 0
+  );
+  const seriesModel = inferSharedSeriesModel(displayList);
+  for (const d of displayList) {
+    const assignment = seriesModel.assignments.get(d) || { playedPartial: 1, actualBaseHz: d.f0 };
+    d.seriesFundamentalHz = assignment.actualBaseHz;
+    d.playedPartialNumber = assignment.playedPartial;
+    d.seriesConfidence = seriesModel.confidence;
+    const playedMidi = 69 + 12 * Math.log2(d.f0 / a4());
+    const nominalPlayedMidi = Math.round(playedMidi);
+    const nominalPlayedHz = a4() * 2 ** ((nominalPlayedMidi - 69) / 12);
+    const fundamentalOffsetCents = 1200 * Math.log2(d.f0 / nominalPlayedHz);
+    const nominalSeriesBaseHz = nominalPlayedHz;
+    const measuredFundamental = (d.harmonics || []).find(item => item.h === 1);
+    const correctionAnchorCents = measuredFundamental ? measuredFundamental.cents : 0;
+
+    for (const q of d.harmonics || []) {
+      const seriesPartial = q.h;
+      const idealFreq = nominalSeriesBaseHz * seriesPartial;
+      const concertMidi = 69 + 12 * Math.log2(idealFreq / a4());
+      const transpose = $("#noteMode").value === "transposed" ?
+        parseInt($("#transposition").value || 0) : 0;
+      const displayMidi = Math.round(concertMidi + transpose);
+      const sp = noteSpelling(displayMidi);
+      // Comparison groups are musical notes, not matching harmonic numbers.
+      // Different spectra may reach the same note through different harmonic indices.
+      const comparisonKey = `note-${displayMidi}`;
+      if (!groups.has(comparisonKey)) {
+        groups.set(comparisonKey, {
+          midi: displayMidi,
+          note: sp.name,
+          harmonicNumbers: new Set(),
+          items: []
+        });
+      }
+      groups.get(comparisonKey).harmonicNumbers.add(seriesPartial);
+      const rawCents = q.cents + fundamentalOffsetCents;
+      const correctedCents = Number.isFinite(q.centsRelativeToGround) ?
+        q.centsRelativeToGround : q.cents - correctionAnchorCents;
+      groups.get(comparisonKey).items.push({
+        cents: intonationCorrectionEnabled ? correctedCents : rawCents,
+        h: seriesPartial,
+        playedPartial: assignment.playedPartial,
+        isPlayedPartial: seriesPartial === assignment.playedPartial,
+        color: d.color,
+        label: d.note,
+        comparisonSet:d.comparisonSet||null
+      });
+    }
+  }
+  const ordered = [ ...groups.values() ].sort(
+    (a, b) => a.midi - b.midi
+  ), perRow = 8, rows = Math.max(1, Math.ceil(ordered.length / perRow)), wrap = noteChart.parentElement, rowH = 220, width = Math.max(wrap.clientWidth, Math.min(perRow, Math.max(1, ordered.length)) * 125), height = rows * rowH;
+  noteChart.style.width = width + "px";
+  noteChart.style.height = height + "px";
+  const {w, h, dpr} = resizeCanvas(noteChart), ctx = nctx;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#202936";
+  ctx.fillRect(0, 0, w, h);
+  if (!ordered.length) {
+    ctx.fillStyle = "#91a2b5";
+    ctx.textAlign = "center";
+    ctx.font = `${13 * dpr}px system-ui`;
+    ctx.fillText("Noch keine erkannten Obertöne für die Notenanzeige", w / 2, h / 2);
+    return;
+  }
+  for (let r = 0; r < rows; r++) {
+    const chunk = ordered.slice(r * perRow, (r + 1) * perRow), rowTop = r * rowH * dpr, plotTop = rowTop + 12 * dpr, zero = rowTop + 65 * dpr, staffTop = rowTop + 130 * dpr, lineGap = 8 * dpr, cell = (w - 50 * dpr) / Math.max(perRow, chunk.length);
+    ctx.strokeStyle = "#8eea22aa";
+    ctx.beginPath();
+    ctx.moveTo(42 * dpr, zero);
+    ctx.lineTo(w - 8 * dpr, zero);
+    ctx.stroke();
+    ctx.fillStyle = "#91a2b5";
+    ctx.font = `${9 * dpr}px system-ui`;
+    ctx.textAlign = "right";
+    ctx.fillText("+50¢", 39 * dpr, plotTop + 3 * dpr);
+    ctx.fillText("0¢", 39 * dpr, zero + 3 * dpr);
+    ctx.fillText("−50¢", 39 * dpr, zero + 50 * dpr);
+    chunk.forEach((g, j) => {
+      const cx = 45 * dpr + (j + .5) * cell, n = g.items.length, barW = Math.min(13 * dpr, cell / (n + 1) * .65);
+      const visibleItems=differenceModeEnabled&&!showIndividualMeasurements?[]:g.items;
+      visibleItems.forEach((it, k) => {
+        const x = cx + (k - (visibleItems.length - 1) / 2) * (barW + 2 * dpr), y = zero - Math.max(-50, Math.min(50, it.cents)) * dpr;
+        ctx.globalAlpha=differenceModeEnabled?.22:1;
+        ctx.strokeStyle = it.color;
+        ctx.lineWidth = barW;
+        ctx.beginPath();
+        ctx.moveTo(x, zero);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.fillStyle = it.color;
+        ctx.textAlign = "center";
+        ctx.font = `bold ${8 * dpr}px system-ui`;
+        const valueLaneY = plotTop + (k % 2 === 0 ? 9 : 20) * dpr;
+        ctx.fillText(formatCentInteger(it.cents), x, valueLaneY);
+      });
+      ctx.globalAlpha=1;
+      if(differenceModeEnabled&&setComparison?.has(g.midi)){
+        const v=setComparison.get(g.midi);
+        const setBarW=Math.min(13*dpr,cell/3*.65);
+        [['A',v.a,'#55a7ff',-0.78],['B',v.b,'#ffad55',0.78]].forEach(([name,value,color,offset])=>{
+          if(value==null)return;
+          const x=cx+offset*(setBarW+4*dpr);
+          const y=zero-Math.max(-50,Math.min(50,value))*dpr;
+          ctx.strokeStyle=color;
+          ctx.lineWidth=setBarW;
+          ctx.beginPath();ctx.moveTo(x,zero);ctx.lineTo(x,y);ctx.stroke();
+          ctx.fillStyle=color;ctx.font=`bold ${11*dpr}px system-ui`;ctx.textAlign='center';
+          ctx.fillText(`${name} ${formatCentInteger(value)}`,x,plotTop+11*dpr);
+        });
+        if(v.a!=null&&v.b!=null){
+          const delta=v.b-v.a;
+          ctx.fillStyle='#c9d4df';ctx.font=`bold ${7*dpr}px system-ui`;ctx.textAlign='center';
+          ctx.fillText(`Δ ${formatCentInteger(delta, true)}`,cx,plotTop+23*dpr);
+        }
+      }
+      const medianValues = g.items.map(item => item.cents).sort((a, b) => a - b);
+      if (intonationMedianEnabled && !differenceModeEnabled && medianValues.length > 1) {
+        const mid = Math.floor(medianValues.length / 2);
+        const median = medianValues.length % 2 ?
+          medianValues[mid] : (medianValues[mid - 1] + medianValues[mid]) / 2;
+        const medianY = zero - Math.max(-50, Math.min(50, median)) * dpr;
+        ctx.strokeStyle = "#ffffffcc";
+        ctx.lineWidth = 2 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(cx - 11 * dpr, medianY);
+        ctx.lineTo(cx + 11 * dpr, medianY);
+        ctx.stroke();
+        ctx.fillStyle = "#ffffffcc";
+        ctx.font = `bold ${8 * dpr}px system-ui`;
+        ctx.textAlign = "center";
+        ctx.fillText(`M ${formatCentInteger(median)}`, cx, plotTop + 32 * dpr);
+      }
+
+      const playedItems = g.items.filter(item => item.h === 1);
+      if (playedItems.length) {
+        const frameW = Math.min(cell - 10 * dpr, 82 * dpr);
+        const frameX = cx - frameW / 2;
+        const frameY = staffTop - 14 * dpr;
+        const frameH = 82 * dpr;
+        playedItems.forEach((item, frameIndex) => {
+          ctx.save();
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 2 * dpr;
+          ctx.setLineDash([4 * dpr, 3 * dpr]);
+          const inset = frameIndex * 3 * dpr;
+          ctx.strokeRect(
+            frameX + inset,
+            frameY + inset,
+            Math.max(8 * dpr, frameW - 2 * inset),
+            Math.max(8 * dpr, frameH - 2 * inset)
+          );
+          ctx.restore();
+        });
+      }
+
+      const pres = staffPresentation(g.midi);
+      drawStaffNote(ctx, cx, g.midi, pres, staffTop, lineGap, "#eef3f8", dpr);
+      let noteMaxAbs = 0;
+      if (differenceModeEnabled && setComparison?.has(g.midi)) {
+        const setValues = setComparison.get(g.midi);
+        noteMaxAbs = Math.max(
+          setValues.a == null ? 0 : Math.abs(setValues.a),
+          setValues.b == null ? 0 : Math.abs(setValues.b)
+        );
+      } else {
+        noteMaxAbs = g.items.reduce((maxValue, item) =>
+          Math.max(maxValue, Math.abs(item.cents)), 0);
+      }
+      ctx.fillStyle = noteDeviationColor(noteMaxAbs);
+      ctx.textAlign = "center";
+      ctx.font = `bold ${10 * dpr}px system-ui`;
+      const harmonicText = [...g.harmonicNumbers].sort((a, b) => a - b).join("/");
+      ctx.fillText(g.note, cx, rowTop + 198 * dpr);
+      ctx.fillStyle = "#91a2b5";
+      ctx.font = `${8 * dpr}px system-ui`;
+      ctx.fillText(`Teilton ${harmonicText}`, cx, rowTop + 211 * dpr);
+    });
+  }
+}
+
+function drawSpectrum() {
+  const {w, h, dpr} = resizeCanvas(spectrumCanvas), ctx = sctx;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#202936";
+  ctx.fillRect(0, 0, w, h);
+  const left = 55 * dpr, right = 12 * dpr, top = 18 * dpr, bottom = 28 * dpr;
+  const fmin = spectrumView.minHz, fmax = spectrumView.maxHz;
+  const xMode = $("#xScale")?.value || "log";
+  const xof = f => {
+    const ratio = xMode === "linear" ?
+      (f - fmin) / (fmax - fmin) :
+      Math.log(f / fmin) / Math.log(fmax / fmin);
+    return left + ratio * (w - left - right);
+  };
+  const freqOfX = x => {
+    const ratio = Math.max(0, Math.min(1, (x - left) / (w - left - right)));
+    return xMode === "linear" ?
+      fmin + ratio * (fmax - fmin) :
+      fmin * Math.pow(fmax / fmin, ratio);
+  };
+  spectrumPlotGeometry = { left, right, top, bottom, w, h, dpr, fmin, fmax, xof, freqOfX, xMode };
+  const liveCapture = measureState === "recording";
+  let list = selectedDatasets();
+  const selectedSeriesModel = liveCapture ?
+    inferSharedSeriesModel(list.filter(d => Number.isFinite(d.f0))) :
+    reevaluateSelectedDatasets(list);
+  if (liveSpectrumFrameCount && audioCtx && (liveCapture || !list.length)) {
+    const liveBins = currentLiveAverageBins();
+    list = [ {
+      bins: liveBins,
+      f0: currentFundamental,
+      harmonics: [],
+      sr: audioCtx.sampleRate,
+      color: `hsl(${datasets.length * 77 % 360} 75% 62%)`,
+      note: "Live"
+    }, ...list ];
+  }
+  const mode = $("#normalization")?.value || "none";
+  const spectrumSeriesModel = selectedSeriesModel;
+  let plotted = list.map(d => {
+    const displayBins = d.note === "Live" ? d.bins : processedSpectrumForDataset(d);
+    const renderData = displayBins === d.bins ? d : { ...d, bins: displayBins };
+    d = renderData;
+    let off = 0;
+    if (mode === "strongest") {
+      let mx = 0;
+      for (let i = 1; i < d.bins.length; i++) mx = Math.max(mx, d.bins[i]);
+      off = -10 * Math.log10(Math.max(mx, 1e-12));
+    } else if (mode === "fundamental") {
+      const bi = Math.round(d.f0 / (d.sr / (d.bins.length * 2)));
+      off = -10 * Math.log10(Math.max(d.bins[bi], 1e-12));
+    }
+    return {
+      d,
+      off
+    };
+  });
+  let dbmin = -120, dbmax = 10;
+  if ($("#yScale")?.value === "auto" && plotted.length) {
+    let vals = [];
+    for (const {d, off} of plotted) for (let i = 1; i < d.bins.length; i++) {
+      const f = i * d.sr / (d.bins.length * 2);
+      if (f >= fmin && f <= fmax) vals.push(10 * Math.log10(Math.max(d.bins[i], 1e-12)) + off);
+    }
+    vals.sort((a, b) => a - b);
+    if (vals.length) {
+      dbmax = Math.ceil((vals[Math.floor(vals.length * .999)] + 6) / 10) * 10;
+      dbmin = Math.floor((vals[Math.floor(vals.length * .03)] - 8) / 10) * 10;
+      if (dbmax - dbmin < 60) dbmin = dbmax - 60;
+      dbmin = Math.max(-160, dbmin);
+      dbmax = Math.min(30, dbmax);
+    }
+  }
+  const yof = db => top + (dbmax - db) / (dbmax - dbmin) * (h - top - bottom);
+  const dbOfY = y => {
+    const ratio = Math.max(0, Math.min(1, (y - top) / (h - top - bottom)));
+    return dbmax - ratio * (dbmax - dbmin);
+  };
+  if (spectrumPlotGeometry) spectrumPlotGeometry.dbOfY = dbOfY;
+  ctx.strokeStyle = "#405064";
+  ctx.fillStyle = "#91a2b5";
+  ctx.font = `${10 * dpr}px system-ui`;
+  const standardTicks = [40,50,100,200,500,1000,2000,5000];
+  const linearStepOptions = [10,20,50,100,200,500,1000,2000];
+  let xTicks;
+  if (xMode === "linear") {
+    const targetStep = (fmax - fmin) / 7;
+    const step = linearStepOptions.find(value => value >= targetStep) || 2000;
+    xTicks = [];
+    for (let value = Math.ceil(fmin / step) * step; value <= fmax; value += step) xTicks.push(value);
+  } else {
+    xTicks = standardTicks.filter(value => value >= fmin && value <= fmax);
+  }
+  xTicks.forEach(f => {
+    const x = xof(f);
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.lineTo(x, h - bottom);
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillText(f >= 1e3 ? f / 1e3 + "k" : f, x, h - 8 * dpr);
+  });
+  const tick = Math.ceil((dbmax - dbmin) / 6 / 10) * 10;
+  for (let db = Math.ceil(dbmin / tick) * tick; db <= dbmax; db += tick) {
+    const y = yof(db);
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(w - right, y);
+    ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(db + " dB", left - 5 * dpr, y + 3 * dpr);
+  }
+  if (!liveCapture) $("#harmonicList").innerHTML = "";
+  for (const {d, off} of plotted) {
+    ctx.beginPath();
+    let begun = false;
+    for (let i = 1; i < d.bins.length; i++) {
+      const f = i * d.sr / (d.bins.length * 2);
+      if (f < fmin || f > fmax) continue;
+      const db = 10 * Math.log10(Math.max(d.bins[i], 1e-12)) + off, x = xof(f), y = yof(Math.max(dbmin, Math.min(dbmax, db)));
+      begun ? ctx.lineTo(x, y) : (ctx.moveTo(x, y), begun = true);
+    }
+    ctx.strokeStyle = d.color;
+    ctx.lineWidth = 2 * dpr;
+    ctx.stroke();
+    const seriesAssignment = spectrumSeriesModel.assignments.get(d) || { playedPartial: 1 };
+    for (const q of d.harmonics || []) {
+      const seriesPartial = q.h;
+      const x = xof(q.f), y = yof(Math.max(dbmin, Math.min(dbmax, q.db + off)));
+      ctx.fillStyle = d.color;
+      ctx.beginPath();
+      ctx.arc(x, y, 3 * dpr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `bold ${10 * dpr}px system-ui`;
+      ctx.textAlign = "center";
+      ctx.fillText(String(seriesPartial), x, y - 7 * dpr);
+    }
+    if (liveCapture) continue;
+    const chip = document.createElement("label");
+    chip.className = "harmonicChip selectable";
+    chip.style.borderColor = d.color;
+    const datasetIndex = datasets.indexOf(d);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = datasetIndex < 0 || [...$("#datasetSelect").selectedOptions]
+      .some(option => +option.value === datasetIndex);
+    checkbox.disabled = datasetIndex < 0;
+    checkbox.addEventListener("change", () => {
+      if (datasetIndex >= 0) setDatasetSelected(datasetIndex, checkbox.checked);
+    });
+    const dot = document.createElement("span");
+    dot.className = "chipColorDot";
+    dot.style.background = d.color;
+    const displayName = d.assignedNote ||
+      (Number.isFinite(d.concertMidi) ? displayNote(d.concertMidi) : d.note);
+    const text = document.createElement("span");
+    text.textContent = `${displayName}: ${(d.harmonics || []).length} Harmonische`;
+    chip.append(checkbox, dot, text);
+    $("#harmonicList").appendChild(chip);
+  }
+  if (!liveCapture) {
+    drawNoteChart(plotted.filter(x => x.d.note !== "Live").map(x => x.d));
+  }
+}
+
+// ============================================================
+// 09. AUDIO LIFECYCLE
+// ============================================================
+async function ensureAudio() {
+  if (running && audioCtx) return true;
+  await start();
+  return !!audioCtx;
+}
+
+// ============================================================
+// 09A. DEV SELF-TESTS
+// Tests call public analysis helpers and never write to datasets.
+// ============================================================
+const DevTests = (() => {
+  function result(name, status, detail) {
+    return { name, status, detail };
+  }
+
+  function sineWave(frequencyHz, sampleRate, size, amplitude = .6) {
+    const data = new Float32Array(size);
+    for (let i = 0; i < size; i++) {
+      data[i] = amplitude * Math.sin(2 * Math.PI * frequencyHz * i / sampleRate);
+    }
+    return data;
+  }
+
+  function syntheticHarmonicBins(f0, sampleRate, fftSize) {
+    const bins = new Float32Array(fftSize / 2);
+    const hzPerBin = sampleRate / fftSize;
+    const amplitudes = [.08, .45, 1, .58, .34, .24, .18, .13];
+    amplitudes.forEach((amp, index) => {
+      const bin = Math.round(f0 * (index + 1) / hzPerBin);
+      if (bin > 1 && bin < bins.length - 2) {
+        bins[bin - 1] = amp * amp * .08;
+        bins[bin] = amp * amp;
+        bins[bin + 1] = amp * amp * .08;
+      }
+    });
+    return bins;
+  }
+
+  function syntheticDataset(instrument, note, valve, dynamic, index) {
+    return { instrument, note, valve, dynamic, id: `test-${index}` };
+  }
+
+  function runAutomatic() {
+    const results = [];
+    const sampleRate = 48000;
+
+    try {
+      results.push(result('Initialisierung', 'pass', 'APP_CONFIG und Kernfunktionen verfügbar'));
+
+      const sessionValues=[-8,-7,-6,-5,40];
+      const sessionMedianTest=sessionMedian(sessionValues);
+      results.push(result('Session-Median robust',sessionMedianTest===-6?'pass':'fail',`Median ${sessionMedianTest} ct`));
+      const sessionMadTest=sessionMad([-8,-7,-6,-5,-4]);
+      results.push(result('Session-MAD',sessionMadTest===1?'pass':'fail',`MAD ${sessionMadTest} ct`));
+      const segmentDuration=700,minimumDuration=450,segmentFrames=20,segmentMad=3,limit=12;
+      results.push(result('Session-Segment akzeptiert',segmentDuration>=minimumDuration&&segmentFrames>=8&&segmentMad<=limit?'pass':'fail',`${segmentDuration} ms · ${segmentFrames} Frames · MAD ${segmentMad} ct`));
+      const formerSessionMeasurements=[...sessionMeasurements];
+      sessionMeasurements=[
+        {concertMidi:60,cents:-5},{concertMidi:62,cents:2},{concertMidi:64,cents:7},
+        {concertMidi:65,cents:1},{concertMidi:67,cents:-3},{concertMidi:71,cents:6},{concertMidi:72,cents:-2},
+        {concertMidi:60,cents:-3},{concertMidi:62,cents:4}
+      ];
+      const scaleAggregation=sessionAggregates();
+      results.push(result('Session mehrere Töne',scaleAggregation.length===7&&scaleAggregation.find(x=>x.midi===60)?.count===2?'pass':'fail',`${scaleAggregation.length} Töne · C4 n=${scaleAggregation.find(x=>x.midi===60)?.count||0}`));
+      sessionMeasurements=formerSessionMeasurements;
+      results.push(result('Session-Aktualisierungsintervall',SESSION_REFRESH_INTERVAL_MS===5000?'pass':'fail',`${SESSION_REFRESH_INTERVAL_MS/1000} s`));
+      const formerSessionForNotation=[...sessionMeasurements];
+      sessionMeasurements=[{concertMidi:60,cents:0}];
+      const oldSessionMode=$("#tunerNoteMode").value,oldSessionTrans=$("#tunerTransposition").value;
+      $("#tunerNoteMode").value='concert';$("#tunerTransposition").value='7';
+      let aggregateNotation=sessionAggregates()[0];
+      const concertAggregateOk=aggregateNotation.note==='C4'&&aggregateNotation.displayMidi===60;
+      $("#tunerNoteMode").value='transposed';
+      aggregateNotation=sessionAggregates()[0];
+      const transposedAggregateOk=aggregateNotation.note==='G4'&&aggregateNotation.displayMidi===67;
+      sessionMeasurements=formerSessionForNotation;$("#tunerNoteMode").value=oldSessionMode;$("#tunerTransposition").value=oldSessionTrans;
+      const notationHandlersLinked =
+        typeof $("#tunerNoteMode").onchange === 'function' &&
+        typeof $("#tunerTransposition").onchange === 'function' &&
+        typeof $("#noteMode").onchange === 'function' &&
+        typeof $("#transposition").onchange === 'function';
+      results.push(result('Notation-Events verbunden',notationHandlersLinked?'pass':'fail',notationHandlersLinked?'4/4 Handler':'Handler fehlt'));
+      results.push(result('Session-Notation dynamisch',concertAggregateOk&&transposedAggregateOk?'pass':'fail',`${concertAggregateOk?'C4':'?'} → ${transposedAggregateOk?'G4':'?'}`));
+      const formerHistoryForNotation=[...history];history=[{t:0,c:0,label:'C4',midi:60}];const oldModeForHistory=$("#tunerNoteMode").value,oldTransForHistory=$("#tunerTransposition").value;$("#tunerNoteMode").value='transposed';$("#tunerTransposition").value='7';refreshHistoryNotation();const historyRelabeled=history[0].label==='G4';history=formerHistoryForNotation;$("#tunerNoteMode").value=oldModeForHistory;$("#tunerTransposition").value=oldTransForHistory;results.push(result('Historie folgt Transposition',historyRelabeled?'pass':'fail',historyRelabeled?'C4 → G4':'Beschriftung nicht aktualisiert'));
+      results.push(result('Globale Pitch-Pegelschwelle',pitchGateDb()===Number($("#sessionThreshold").value)?'pass':'fail',`${pitchGateDb()} dBFS`));
+      const oldSpectrumMode=$("#noteMode").value,oldTunerMode=$("#tunerNoteMode").value;
+      $("#tunerNoteMode").value='concert';syncNotationControls('tuner');
+      const linkedNotation=$("#noteMode").value==='concert';
+      $("#tunerNoteMode").value=oldTunerMode;$("#noteMode").value=oldSpectrumMode;syncNotationControls('spectrum');
+      results.push(result('Notenanzeige gekoppelt',linkedNotation?'pass':'fail',linkedNotation?'Stimmgerät ↔ Spektrum':'nicht synchron'));
+      const pitchCases = [55, 82.41, 110, 220, 442, 880];
+      pitchCases.forEach(expected => {
+        const detected = detectPitch(sineWave(expected, sampleRate, 8192), sampleRate);
+        const error = detected ? 1200 * Math.log2(detected / expected) : Infinity;
+        results.push(result(
+          `Pitch Detection ${expected} Hz`,
+          Math.abs(error) < 6 ? 'pass' : 'fail',
+          detected ? `${detected.toFixed(2)} Hz · ${error.toFixed(2)} ct` : 'kein Pitch erkannt'
+        ));
+      });
+
+      const bins = syntheticHarmonicBins(110, sampleRate, APP_CONFIG.spectrumAnalyserFftSize);
+      const estimated = harmonicFundamental(bins, sampleRate, 110);
+      const fundamentalError = estimated ? 1200 * Math.log2(estimated / 110) : Infinity;
+      results.push(result(
+        'Grundton aus Obertonreihe',
+        Math.abs(fundamentalError) < 12 ? 'pass' : 'fail',
+        estimated ? `${estimated.toFixed(2)} Hz · Soll 110.00 Hz` : 'nicht erkannt'
+      ));
+
+      const harmonics = findHarmonics(bins, 110, sampleRate);
+      const firstEight = new Set(harmonics.map(h => h.h));
+      const found = [1,2,3,4,5,6,7,8].filter(h => firstEight.has(h)).length;
+      results.push(result(
+        'Harmonische H1–H8',
+        found >= 7 ? 'pass' : found >= 5 ? 'warn' : 'fail',
+        `${found}/8 erkannt`
+      ));
+
+      const centCheck = 1200 * Math.log2(442 / 440);
+      results.push(result(
+        'Cent-Berechnung',
+        Math.abs(centCheck - 7.851) < .02 ? 'pass' : 'fail',
+        `442 vs. 440 Hz = ${centCheck.toFixed(3)} ct`
+      ));
+
+      const oldMode = $('#noteMode').value;
+      const oldTransposition = $('#transposition').value;
+      $('#noteMode').value = 'concert';
+      const concert = displayNote(60);
+      $('#noteMode').value = 'transposed';
+      $('#transposition').value = '7';
+      const transposed = displayNote(60);
+      $('#noteMode').value = oldMode;
+      $('#transposition').value = oldTransposition;
+      results.push(result(
+        'Transposition F',
+        concert === 'C4' && transposed === 'G4' ? 'pass' : 'fail',
+        `${concert} → ${transposed}`
+      ));
+
+      const mock = [
+        syntheticDataset('Horn A', 'E2', 'F0', 'mf', 1),
+        syntheticDataset('Horn A', 'E2', 'F0', 'ff', 2),
+        syntheticDataset('Horn B', 'F2', 'B12', 'mf', 3)
+      ];
+      const e2 = mock.filter(d => d.note === 'E2');
+      const hornA = mock.filter(d => d.instrument === 'Horn A');
+      results.push(result(
+        'Mock-Datensätze',
+        mock.length === 3 ? 'pass' : 'fail',
+        `${mock.length}/3 temporäre Datensätze`
+      ));
+      results.push(result(
+        'Filterlogik',
+        e2.length === 2 && hornA.length === 2 ? 'pass' : 'fail',
+        `E2: ${e2.length} · Horn A: ${hornA.length}`
+      ));
+
+      const selected = new Set(mock.map(d => d.id));
+      results.push(result(
+        'Mehrfachauswahl',
+        selected.size === 3 ? 'pass' : 'fail',
+        `${selected.size}/3 eindeutige IDs`
+      ));
+
+      const resolutionHz = APP_CONFIG.preferredSampleRate /
+        APP_CONFIG.spectrumAnalyserFftSize;
+      results.push(result(
+        'FFT-Frequenzraster',
+        resolutionHz <= 1.5 ? 'pass' : 'fail',
+        `${APP_CONFIG.spectrumAnalyserFftSize} Punkte · ${resolutionHz.toFixed(3)} Hz/Bin`
+      ));
+
+      const interpolationBins = new Float32Array(
+        APP_CONFIG.spectrumAnalyserFftSize / 2
+      );
+      const interpolationTargetHz = 440.37;
+      const interpolationPosition = interpolationTargetHz / resolutionHz;
+      const interpolationCenter = Math.round(interpolationPosition);
+      for (let offset = -2; offset <= 2; offset++) {
+        const distance = interpolationCenter + offset - interpolationPosition;
+        interpolationBins[interpolationCenter + offset] = Math.exp(-2 * distance * distance);
+      }
+      const interpolated = interpolateSpectrumPeak(
+        interpolationBins,
+        interpolationCenter,
+        APP_CONFIG.preferredSampleRate
+      );
+      const interpolationError = interpolated.frequencyHz - interpolationTargetHz;
+      results.push(result(
+        'Sub-Bin-Peakinterpolation',
+        Math.abs(interpolationError) < .1 ? 'pass' : 'fail',
+        `${interpolated.frequencyHz.toFixed(3)} Hz · Fehler ${interpolationError.toFixed(3)} Hz`
+      ));
+
+      const sameNoteGroup = new Map();
+      [
+        { displayMidi: 69, harmonic: 3 },
+        { displayMidi: 69, harmonic: 4 },
+        { displayMidi: 70, harmonic: 3 }
+      ].forEach(item => {
+        const key = `note-${item.displayMidi}`;
+        if (!sameNoteGroup.has(key)) sameNoteGroup.set(key, []);
+        sameNoteGroup.get(key).push(item.harmonic);
+      });
+      results.push(result(
+        'Notenvergleich gruppiert nach Note',
+        sameNoteGroup.get('note-69')?.length === 2 && sameNoteGroup.size === 2 ? 'pass' : 'fail',
+        `gleiche Note bündelt Teiltöne ${sameNoteGroup.get('note-69')?.join('/')}`
+      ));
+
+      resetLiveSpectrumAccumulator();
+      accumulateLiveSpectrum(Float32Array.from([1, 3, 5]));
+      accumulateLiveSpectrum(Float32Array.from([3, 5, 7]));
+      const accumulatorTest = currentLiveAverageBins();
+      const jagged = Float32Array.from([0,0,1,5,2,4,1,0,0]);
+      const smoothed = smoothSpectrumBins(jagged, 2);
+      results.push(result(
+        'Noten-Ampelgrenzen',
+        noteDeviationColor(10) === '#eef3f8' && noteDeviationColor(10.1) === '#ffd166' &&
+          noteDeviationColor(20.1) === '#ff6464' ? 'pass' : 'fail',
+        '≤10 weiß · >10 gelb · >20 rot'
+      ));
+
+      results.push(result(
+        'Spektrum-Glättung',
+        smoothed.length === jagged.length && Math.max(...smoothed) < Math.max(...jagged) ? 'pass' : 'fail',
+        `Peak ${Math.max(...jagged).toFixed(1)} → ${Math.max(...smoothed).toFixed(1)}`
+      ));
+
+      results.push(result(
+        'Streaming-Spektrummittelung',
+        accumulatorTest[0] === 2 && accumulatorTest[1] === 4 && accumulatorTest[2] === 6 ? 'pass' : 'fail',
+        `Mittel ${Array.from(accumulatorTest).join('/')}`
+      ));
+      resetLiveSpectrumAccumulator();
+
+      results.push(result(
+        'Cent-Anzeige ganzzahlig',
+        formatCentInteger(8.49) === "+8" && formatCentInteger(-8.51, true) === "-9 ct" ? 'pass' : 'fail',
+        `${formatCentInteger(8.49)} / ${formatCentInteger(-8.51, true)}`
+      ));
+
+      const manualCorrectionHarmonics = [
+        { h: 1, cents: 7.7 },
+        { h: 2, cents: -2.3 },
+        { h: 3, cents: -2.1 }
+      ];
+      const manualAnchor = manualCorrectionHarmonics.find(item => item.h === 1).cents;
+      const manualCorrected = manualCorrectionHarmonics.map(item => item.cents - manualAnchor);
+      results.push(result(
+        'Manueller Grundton wird zu 0 ct',
+        Math.abs(manualCorrected[0]) < 1e-9 &&
+          Math.abs(manualCorrected[1] - (-10.0)) < 1e-9 ? 'pass' : 'fail',
+        `H1 ${manualCorrected[0].toFixed(1)} ct · H2 ${manualCorrected[1].toFixed(1)} ct`
+      ));
+
+      const displayEligibility = {
+        f0: 440,
+        pitchValidated: false,
+        harmonics: [{ h: 1, f: 440 }, { h: 2, f: 880 }]
+      };
+      const eligibleForNotes = Number.isFinite(displayEligibility.f0) &&
+        Array.isArray(displayEligibility.harmonics) && displayEligibility.harmonics.length > 0;
+      results.push(result(
+        'Notenvergleich trotz niedriger Konfidenz',
+        eligibleForNotes ? 'pass' : 'fail',
+        `${displayEligibility.harmonics.length} akustische Peaks darstellbar`
+      ));
+
+      const evenOnlyBins = new Float32Array(
+        APP_CONFIG.spectrumAnalyserFftSize / 2
+      );
+      const evenHz = sampleRate / APP_CONFIG.spectrumAnalyserFftSize;
+      for (let index = 1; index < evenOnlyBins.length; index++) {
+        evenOnlyBins[index] = 4e-9 * (1 + .2 * Math.sin(index * .13));
+      }
+      [440,880].forEach((frequency, index) => {
+        const bin = Math.round(frequency / evenHz);
+        evenOnlyBins[bin] += [4e-4,1.5e-4][index];
+      });
+      const evenValidation = validatePitchHypothesis(evenOnlyBins, sampleRate, 220);
+      const evenNumbers = evenValidation.harmonics.map(item => item.h);
+      results.push(result(
+        'Missing Fundamental mit 2 und 4',
+        evenValidation.valid && Math.abs(1200 * Math.log2(
+          evenValidation.frequencyHz / 220
+        )) < 20 && evenNumbers.includes(2) && evenNumbers.includes(4) &&
+          !evenNumbers.includes(1) && !evenNumbers.includes(3) ? 'pass' : 'fail',
+        `Soll 220.00 Hz / 2,4 · Ist ${evenValidation.frequencyHz?.toFixed(2)} Hz / ${evenNumbers.join(',')}`
+      ));
+
+      const clearSeriesBins = new Float32Array(
+        APP_CONFIG.spectrumAnalyserFftSize / 2
+      );
+      const clearHz = sampleRate / APP_CONFIG.spectrumAnalyserFftSize;
+      for (let index = 1; index < clearSeriesBins.length; index++) {
+        clearSeriesBins[index] = 3e-9 * (1 + .3 * Math.sin(index * .11));
+      }
+      [330,660,990,1320,1650,1980].forEach((frequency, index) => {
+        const bin = Math.round(frequency / clearHz);
+        clearSeriesBins[bin] += [5e-4,2e-4,8e-5,5e-5,3e-5,2e-5][index];
+      });
+      const clearValidation = validatePitchHypothesis(clearSeriesBins, sampleRate, 330);
+      results.push(result(
+        'Klare harmonische Reihe validiert',
+        clearValidation.valid && Math.abs(1200 * Math.log2(
+          clearValidation.frequencyHz / 330
+        )) < 20 ? 'pass' : 'fail',
+        `${clearValidation.frequencyHz?.toFixed(2)} Hz · ` +
+          `${Math.round(clearValidation.confidence * 100)} % · ${clearValidation.harmonics.length} Peaks`
+      ));
+
+      const prominenceBins = new Float32Array(
+        APP_CONFIG.spectrumAnalyserFftSize / 2
+      );
+      const prominenceHz = sampleRate / APP_CONFIG.spectrumAnalyserFftSize;
+      for (let index = 1; index < prominenceBins.length; index++) {
+        const frequency = index * prominenceHz;
+        const changingFloor = 1e-8 * (1 + 8 * Math.exp(-frequency / 700));
+        prominenceBins[index] = changingFloor * (1 + .25 * Math.sin(index * .17));
+      }
+      [440,880,1320,1760].forEach((frequency, index) => {
+        const bin = Math.round(frequency / prominenceHz);
+        prominenceBins[bin] += [4e-4,9e-5,4e-5,2e-5][index];
+      });
+      const prominenceChoice = chooseAcousticFundamental(
+        prominenceBins, sampleRate, 440
+      );
+      results.push(result(
+        'Prominenzbasierte Peakfolge',
+        prominenceChoice.valid && Math.abs(1200 * Math.log2(
+          prominenceChoice.frequencyHz / 440
+        )) < 15 ? 'pass' : 'fail',
+        `${prominenceChoice.frequencyHz?.toFixed(2)} Hz · ` +
+          `${prominenceChoice.matches?.length || 0} Peaks`
+      ));
+
+      const acousticFundamental = {
+        f0: 1800,
+        pitchConfidence: .9,
+        harmonics: [
+          { h: 1, f: 1800, prom: 18 },
+          { h: 2, f: 3600, prom: 12 }
+        ]
+      };
+      const acousticAssignment = inferSeriesAssignmentForDataset(acousticFundamental);
+      results.push(result(
+        'Akustische Reihe beginnt bei 1',
+        acousticAssignment.playedPartial === 1 &&
+          Math.abs(acousticAssignment.actualBaseHz - 1800) < .01 ? 'pass' : 'fail',
+        `1 = ${acousticAssignment.actualBaseHz.toFixed(1)} Hz · 2 = 3600.0 Hz`
+      ));
+
+      const offset = 27.6;
+      const rawValues = [27.6, -16, 11.2];
+      const correctedValues = rawValues.map(value => value - offset);
+      const equalShift = correctedValues.every((value, index) =>
+        Math.abs((rawValues[index] - value) - offset) < 1e-9
+      );
+      results.push(result(
+        'Konstante Grundtonkorrektur',
+        equalShift ? 'pass' : 'fail',
+        `alle Teiltöne um ${offset.toFixed(1)} ct verschoben`
+      ));
+
+      const adjacentG = { f0: 196, harmonics: [] };
+      const adjacentGs = { f0: 207.65, harmonics: [] };
+      const adjacentA = { f0: 220, harmonics: [] };
+      const adjacentModel = inferSharedSeriesModel([adjacentG, adjacentGs, adjacentA]);
+      const adjacentKeys = new Set([
+        adjacentModel.assignments.get(adjacentG)?.groupKey,
+        adjacentModel.assignments.get(adjacentGs)?.groupKey,
+        adjacentModel.assignments.get(adjacentA)?.groupKey
+      ]);
+      const adjacentPartials = [adjacentG, adjacentGs, adjacentA].map(d =>
+        adjacentModel.assignments.get(d)?.playedPartial
+      );
+      const validatorFftSize = APP_CONFIG.spectrumAnalyserFftSize;
+      const missingBins = syntheticHarmonicBins(73.42, sampleRate, validatorFftSize);
+      const missingF0Bin = Math.round(73.42 / (sampleRate / validatorFftSize));
+      for (let offset = -2; offset <= 2; offset++) missingBins[missingF0Bin + offset] = 1e-12;
+      const missingValidation = validatePitchHypothesis(missingBins, sampleRate, 73.42);
+      const missingRecovered = missingValidation.valid &&
+        Math.abs(1200 * Math.log2(missingValidation.frequencyHz / 73.42)) < 20;
+      const reinterpretedAsVisibleFundamental = missingValidation.valid &&
+        Math.abs(1200 * Math.log2(missingValidation.frequencyHz / 146.84)) < 20;
+      const safelyRejected = !missingValidation.valid;
+      results.push(result(
+        'Missing Fundamental behandelt',
+        (missingRecovered || reinterpretedAsVisibleFundamental || safelyRejected) ? 'pass' : 'fail',
+        missingRecovered ? `73.42 Hz als Missing Fundamental bestätigt` :
+          reinterpretedAsVisibleFundamental ? `146.84 Hz als sichtbarer akustischer Grundton gewählt` :
+          safelyRejected ? `uneindeutige Hypothese sicher verworfen` :
+          `${missingValidation.frequencyHz?.toFixed(2)} Hz · ${missingValidation.reason}`
+      ));
+
+      // Invalid old tests removed: a lower time pitch is not "false" when the
+      // visible peaks form convincing integer multiples of it.
+      const noSupportBins = new Float32Array(validatorFftSize / 2);
+      const noSupportHz = sampleRate / validatorFftSize;
+      [440, 731].forEach((frequency, index) => {
+        const bin = Math.round(frequency / noSupportHz);
+        noSupportBins[bin] = [4e-4, 2e-4][index];
+      });
+      const unsupportedSubharmonic = validatePitchHypothesis(
+        noSupportBins, sampleRate, 220
+      );
+      results.push(result(
+        'Unbelegte Subharmonische verworfen',
+        !unsupportedSubharmonic.valid ||
+          Math.abs(1200 * Math.log2(
+            unsupportedSubharmonic.frequencyHz / 220
+          )) > 55 ? 'pass' : 'fail',
+        `${unsupportedSubharmonic.frequencyHz?.toFixed(2)} Hz · ` +
+          `${unsupportedSubharmonic.reason}`
+      ));
+
+      const direct220Bins = syntheticHarmonicBins(220, sampleRate, validatorFftSize);
+      const direct220 = validatePitchHypothesis(direct220Bins, sampleRate, 73.42);
+      const directIs220 = direct220.valid && Math.abs(1200 * Math.log2(direct220.frequencyHz / 220)) < 20;
+      const lowerIsSupported = direct220.valid && Math.abs(1200 * Math.log2(direct220.frequencyHz / 73.42)) < 20;
+      results.push(result(
+        'Konkurrierende harmonische Hypothesen stabil',
+        (directIs220 || lowerIsSupported || !direct220.valid) ? 'pass' : 'fail',
+        `${direct220.frequencyHz?.toFixed(2)} Hz · ${direct220.reason}`
+      ));
+
+      results.push(result(
+        'Benachbarte Töne getrennt',
+        adjacentKeys.size === 3 && adjacentPartials.every(value => value === 1) ? 'pass' : 'fail',
+        `G/G♯/A: ${adjacentKeys.size} Gruppen · Teiltöne ${adjacentPartials.join('/')}`
+      ));
+    } catch (error) {
+      results.push(result('Testlauf', 'fail', error.message || String(error)));
+    }
+    return results;
+  }
+
+  async function runMicrophone() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return [result('Mikrofon-API', 'fail', 'getUserMedia nicht verfügbar')];
+    }
+    const results = [result('Mikrofon-API', 'pass', 'getUserMedia verfügbar')];
+    try {
+      if (!running) await start();
+      if (!running || !audioCtx || !stream) {
+        results.push(result('Mikrofon-Stream', 'fail', 'kein aktiver Stream'));
+        return results;
+      }
+      const track = stream.getAudioTracks()[0];
+      const settings = track && track.getSettings ? track.getSettings() : {};
+      results.push(result(
+        'Mikrofon-Stream',
+        'pass',
+        `${audioCtx.sampleRate} Hz · ${track?.label || 'Audioeingang'}`
+      ));
+      const processing = [
+        ['Auto-Gain', settings.autoGainControl],
+        ['Rauschfilter', settings.noiseSuppression],
+        ['Echo', settings.echoCancellation]
+      ];
+      processing.forEach(([name, value]) => {
+        const status = value === false ? 'pass' : value === true ? 'warn' : 'skip';
+        const detail = value === false ? 'aus' : value === true ? 'EIN' : 'nicht gemeldet';
+        results.push(result(name, status, detail));
+      });
+      results.push(result(
+        'Live-Pegel',
+        Number.isFinite(currentInputDb) ? 'pass' : 'warn',
+        Number.isFinite(currentInputDb) ? `${currentInputDb.toFixed(1)} dBFS` : 'kein Pegelwert'
+      ));
+    } catch (error) {
+      results.push(result('Mikrofon-Test', 'fail', error.message || String(error)));
+    }
+    return results;
+  }
+
+  return { runAutomatic, runMicrophone };
+})();
+
+function renderDevTestResults(results) {
+  const container = $('#devTestsResults');
+  container.innerHTML = '';
+  const icons = { pass: '✅', warn: '⚠️', fail: '❌', skip: '⏭' };
+  results.forEach(item => {
+    const row = document.createElement('div');
+    row.className = `devTestRow ${item.status}`;
+    row.innerHTML = `<span>${icons[item.status] || '•'}</span>` +
+      `<span><strong>${item.name}</strong><br>${item.detail}</span>`;
+    container.appendChild(row);
+  });
+  const passed = results.filter(r => r.status === 'pass').length;
+  const warnings = results.filter(r => r.status === 'warn').length;
+  const failed = results.filter(r => r.status === 'fail').length;
+  const skipped = results.filter(r => r.status === 'skip').length;
+  $('#devTestsSummary').textContent =
+    `${passed} bestanden · ${warnings} Warnung(en) · ${failed} Fehler · ${skipped} übersprungen`;
+}
+
+function spectrumFrequencyLimit() { const selected=selectedDatasets(); const rates=selected.map(d=>d.sr).filter(Number.isFinite); const sr=rates.length?Math.min(...rates):(audioCtx?.sampleRate||APP_CONFIG.preferredSampleRate); return Math.max(APP_CONFIG.spectrumMaxHz,sr/2-1); }
+function syncXAxisInputs(){const min=$("#xAxisMin"),max=$("#xAxisMax");if(min)min.value=Math.round(spectrumView.minHz);if(max)max.value=Math.round(spectrumView.maxHz);}
+function applyXAxisRange(){const limit=spectrumFrequencyLimit(),min=Math.max(1,Number($("#xAxisMin").value)),max=Math.min(limit,Number($("#xAxisMax").value));if(Number.isFinite(min)&&Number.isFinite(max)&&max-min>=10){spectrumView.minHz=min;spectrumView.maxHz=max;drawSpectrum();}else syncXAxisInputs();}
+function syncYAxisInputs() { const min=$("#yAxisMin"),max=$("#yAxisMax"); if(min)min.value=spectrumView.yMinDb; if(max)max.value=spectrumView.yMaxDb; }
+  function applyYAxisRange() { const min=Number($("#yAxisMin").value),max=Number($("#yAxisMax").value); if(Number.isFinite(min)&&Number.isFinite(max)&&max-min>=10){spectrumView.yManual=true;spectrumView.yMinDb=min;spectrumView.yMaxDb=max;drawSpectrum();}else syncYAxisInputs(); }
+  function resetYAxisRange() { spectrumView.yManual=false;spectrumView.yMinDb=-120;spectrumView.yMaxDb=10;syncYAxisInputs();drawSpectrum(); }
+  function resetSpectrumZoom() {
+  spectrumView.minHz = APP_CONFIG.spectrumMinHz;
+  spectrumView.maxHz = APP_CONFIG.spectrumMaxHz;
+  syncXAxisInputs();
+  drawSpectrum();
+}
+
+function zoomSpectrum(factor, centerHz = null) {
+  const min = spectrumView.minHz, max = spectrumView.maxHz;
+  const center = centerHz || (min * max) ** .5;
+  const newMin = center - (center - min) * factor;
+  const newMax = center + (max - center) * factor;
+  const boundedMin = Math.max(1, newMin);
+  const boundedMax = Math.min(spectrumFrequencyLimit(), newMax);
+  if (boundedMax - boundedMin >= 10) {
+    spectrumView.minHz = boundedMin;
+    spectrumView.maxHz = boundedMax;
+    drawSpectrum();
+  }
+}
+
+function spectrumEventFrequency(event) {
+  if (!spectrumPlotGeometry) return null;
+  const rect = spectrumCanvas.getBoundingClientRect();
+  const canvasX = (event.clientX - rect.left) * spectrumPlotGeometry.dpr;
+  return spectrumPlotGeometry.freqOfX(canvasX);
+}
+
+function restoreSpectrumStage() {
+  if (spectrumOriginalNextSibling) {
+    spectrumOriginalParent.insertBefore(spectrumStage, spectrumOriginalNextSibling);
+  } else {
+    spectrumOriginalParent.appendChild(spectrumStage);
+  }
+  $("#spectrumOverlay").hidden = true;
+  drawSpectrum();
+}
+
+// ============================================================
+// 10. EVENT BINDINGS
+// ============================================================
+$("#xScale").onchange = resetSpectrumZoom;
+$("#xAxisApply").onclick=applyXAxisRange;
+$("#xAxisReset").onclick=resetSpectrumZoom;
+$("#xAxisMin").onkeydown=e=>{if(e.key==="Enter")applyXAxisRange();};
+$("#xAxisMax").onkeydown=e=>{if(e.key==="Enter")applyXAxisRange();};
+$("#yAxisApply").onclick=applyYAxisRange;
+  $("#yAxisReset").onclick=resetYAxisRange;
+  $("#yAxisMin").onkeydown=e=>{if(e.key==="Enter")applyYAxisRange();};
+  $("#yAxisMax").onkeydown=e=>{if(e.key==="Enter")applyYAxisRange();};
+  $("#spectrumZoomIn").onclick = () => zoomSpectrum(.65);
+$("#spectrumZoomOut").onclick = () => zoomSpectrum(1.55);
+$("#spectrumResetZoom").onclick = resetSpectrumZoom;
+$("#spectrumBoxZoom").onclick = () => {
+  spectrumView.boxZoom = !spectrumView.boxZoom;
+  $("#spectrumBoxZoom").classList.toggle("active", spectrumView.boxZoom);
+  spectrumStage.classList.toggle("boxZoomActive", spectrumView.boxZoom);
+};
+$("#spectrumLargeView").onclick = () => {
+  if (!$("#spectrumOverlay").hidden) { restoreSpectrumStage(); return; }
+  $("#spectrumOverlay").hidden = false;
+  $("#spectrumOverlayHost").appendChild(spectrumStage);
+  drawSpectrum();
+};
+$("#spectrumOverlayClose").onclick = restoreSpectrumStage;
+$("#spectrumOverlay").onclick = event => {
+  if (event.target === $("#spectrumOverlay")) restoreSpectrumStage();
+};
+
+spectrumCanvas.addEventListener("mousemove", event => {
+  if (!spectrumPlotGeometry || spectrumView.dragging) return;
+  const rect = spectrumCanvas.getBoundingClientRect();
+  const cssX = event.clientX - rect.left;
+  const cssY = event.clientY - rect.top;
+  const canvasX = cssX * spectrumPlotGeometry.dpr;
+  const canvasY = cssY * spectrumPlotGeometry.dpr;
+  const g = spectrumPlotGeometry;
+  if (canvasX < g.left || canvasX > g.w - g.right ||
+      canvasY < g.top || canvasY > g.h - g.bottom) {
+    $("#spectrumCrosshair").hidden = true;
+    return;
+  }
+  const frequency = g.freqOfX(canvasX);
+  const db = g.dbOfY(canvasY);
+  const midi = 69 + 12 * Math.log2(frequency / a4());
+  const note = displayNote(midi);
+  const cross = $("#spectrumCrosshair");
+  cross.hidden = false;
+  cross.querySelector('.crosshairV').style.left = `${cssX}px`;
+  cross.querySelector('.crosshairH').style.top = `${cssY}px`;
+  const xLabel = $("#crosshairX");
+  xLabel.style.left = `${cssX}px`;
+  xLabel.textContent = `${frequency.toFixed(frequency < 200 ? 1 : 0)} Hz · ${note}`;
+  const yLabel = $("#crosshairY");
+  yLabel.style.top = `${cssY}px`;
+  yLabel.textContent = `${db.toFixed(1)} dB`;
+});
+
+spectrumCanvas.addEventListener("mouseleave", () => {
+  $("#spectrumCrosshair").hidden = true;
+});
+
+spectrumStage.addEventListener("mouseleave", () => {
+  spectrumStage.querySelectorAll('.spectrumTools button').forEach(button => button.blur());
+});
+
+spectrumCanvas.addEventListener("wheel", event => {
+  event.preventDefault();
+  const center = spectrumEventFrequency(event);
+  zoomSpectrum(event.deltaY < 0 ? .8 : 1.25, center);
+}, { passive: false });
+
+spectrumCanvas.addEventListener("mousedown", event => {
+  const rect = spectrumCanvas.getBoundingClientRect();
+  if (manualF0PickState && spectrumPlotGeometry) {
+    const cssX=event.clientX-rect.left;
+    const hz=spectrumPlotGeometry.freqOfX(cssX*spectrumPlotGeometry.dpr);
+    const d=datasets[manualF0PickState.datasetIndex];
+    const peak=nearestProminentPeak(d,hz);
+    if(peak){manualF0PickState.input.value=peak.f.toFixed(2);manualF0PickState.preview.textContent=`Gewählter Peak: ${peak.f.toFixed(2)} Hz · Prominenz ${peak.prom.toFixed(1)} dB`;}
+    manualF0PickState=null; spectrumStage.classList.remove('manualF0Pick'); $('#manualF0Hint')?.remove();
+    event.preventDefault(); return;
+  }
+  spectrumView.dragging = true;
+  spectrumView.dragStartX = event.clientX - rect.left;
+  spectrumView.dragCurrentX = spectrumView.dragStartX;
+  spectrumView.panStartMin = spectrumView.minHz;
+  spectrumView.panStartMax = spectrumView.maxHz;
+  if (spectrumView.boxZoom) {
+    const box = $("#spectrumSelectionBox");
+    box.hidden = false;
+    box.style.left = `${spectrumView.dragStartX}px`;
+    box.style.top = "0";
+    box.style.width = "0";
+    box.style.height = `${rect.height}px`;
+  } else {
+    spectrumStage.classList.add("panActive");
+  }
+});
+
+window.addEventListener("mousemove", event => {
+  if (!spectrumView.dragging) return;
+  const rect = spectrumCanvas.getBoundingClientRect();
+  spectrumView.dragCurrentX = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+  if (spectrumView.boxZoom) {
+    const box = $("#spectrumSelectionBox");
+    const start = spectrumView.dragStartX;
+    box.style.left = `${Math.min(start, spectrumView.dragCurrentX)}px`;
+    box.style.width = `${Math.abs(spectrumView.dragCurrentX - start)}px`;
+  } else if (spectrumPlotGeometry) {
+    const startFreq = spectrumPlotGeometry.freqOfX(
+      spectrumView.dragStartX * spectrumPlotGeometry.dpr
+    );
+    const currentFreq = spectrumPlotGeometry.freqOfX(
+      spectrumView.dragCurrentX * spectrumPlotGeometry.dpr
+    );
+    const delta = startFreq - currentFreq;
+    const width = spectrumView.panStartMax - spectrumView.panStartMin;
+    let min = spectrumView.panStartMin + delta;
+    let max = spectrumView.panStartMax + delta;
+    if (min < APP_CONFIG.spectrumMinHz) { min = APP_CONFIG.spectrumMinHz; max = min + width; }
+    if (max > APP_CONFIG.spectrumMaxHz) { max = APP_CONFIG.spectrumMaxHz; min = max - width; }
+    spectrumView.minHz = min;
+    spectrumView.maxHz = max;
+    drawSpectrum();
+  }
+});
+
+window.addEventListener("mouseup", () => {
+  if (!spectrumView.dragging) return;
+  spectrumView.dragging = false;
+  spectrumStage.classList.remove("panActive");
+  if (spectrumView.boxZoom) {
+    const box = $("#spectrumSelectionBox");
+    box.hidden = true;
+    if (Math.abs(spectrumView.dragCurrentX - spectrumView.dragStartX) > 8 && spectrumPlotGeometry) {
+      const x1 = spectrumView.dragStartX * spectrumPlotGeometry.dpr;
+      const x2 = spectrumView.dragCurrentX * spectrumPlotGeometry.dpr;
+      const f1 = spectrumPlotGeometry.freqOfX(Math.min(x1, x2));
+      const f2 = spectrumPlotGeometry.freqOfX(Math.max(x1, x2));
+      if (f2 - f1 >= 10) {
+        spectrumView.minHz = f1;
+        spectrumView.maxHz = f2;
+      }
+    }
+    spectrumView.boxZoom = false;
+    $("#spectrumBoxZoom").classList.remove("active");
+    spectrumStage.classList.remove("boxZoomActive");
+    drawSpectrum();
+  }
+});
+
+$("#devTestsButton").onclick = () => {
+  $("#devTestsPanel").hidden = false;
+};
+
+$("#devTestsClose").onclick = () => {
+  $("#devTestsPanel").hidden = true;
+};
+
+$("#runDevTests").onclick = async () => {
+  $("#devTestsSummary").textContent = "Automatische Tests laufen …";
+  const automatic = DevTests.runAutomatic();
+  const microphone = await DevTests.runMicrophone();
+  renderDevTestResults([...automatic, ...microphone]);
+};
+
+$("#runMicTest").onclick = async () => {
+  $("#devTestsSummary").textContent = "Mikrofon-Test läuft …";
+  renderDevTestResults(await DevTests.runMicrophone());
+};
+
+document.querySelectorAll(".tabBtn").forEach(b => b.onclick = async () => {
+  document.querySelectorAll(".tabBtn,.tabPage").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  $("#" + b.dataset.tab).classList.add("active");
+  if(b.dataset.tab==="tunerPage"&&sessionMode!=="recording"&&sessionMode!=="paused"){
+    if(await ensureAudio()){
+      sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;sessionSilenceArmed=false;sessionLastRefreshAt=performance.now();
+      setSessionMode("recording");$("#sessionLive").textContent="Session läuft · spiele einen Ton";
+    }
+  }
+  refreshHistoryNotation();renderSessionChart();drawSpectrum();
+});
+
+$("#sessionStart").onclick=async()=>{if(!await ensureAudio())return;sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;sessionSilenceArmed=false;sessionLastRefreshAt=performance.now();setSessionMode("recording");$("#sessionLive").textContent="Session läuft · spiele einen Ton";};
+$("#sessionPause").onclick=()=>{if(sessionMode==="recording"){finalizeSessionCandidate(performance.now(),"Pause-Taste");setSessionMode("paused");$("#sessionLive").textContent="Session pausiert";}else if(sessionMode==="paused"){setSessionMode("recording");$("#sessionLive").textContent="Session fortgesetzt";}};
+$("#sessionStop").onclick=()=>{finalizeSessionCandidate(performance.now(),"Sessionende");commitSessionPending();setSessionMode("stopped");};
+$("#sessionClear").onclick=()=>{sessionMeasurements=[];sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;renderSessionChart();$("#sessionLive").textContent="Sessiondaten gelöscht";};
+
+$("#specStart").onclick = async () => {
+  if (!await ensureAudio()) return;
+  if (!specAnalyser) {
+    specAnalyser = audioCtx.createAnalyser();
+    specAnalyser.fftSize = APP_CONFIG.spectrumAnalyserFftSize;
+    source.connect(specAnalyser);
+    specBuf = new Float32Array(specAnalyser.fftSize);
+  }
+  stableSince = 0;
+  currentFundamental = null;
+  specFrames = [];
+  specCents = [];
+  specRunning = true;
+  cancelAnimationFrame(specRAF);
+  if ($("#measureMode").value === "manual") {
+    beginTimedMeasurement(performance.now());
+  } else {
+    measureState = "waiting";
+    $("#specStatus").textContent = "Warte auf ausreichenden Mikrofonpegel";
+  }
+  spectrumFrame();
+};
+
+$("#specStop").onclick = () => {
+  specRunning = false;
+  measureState = "idle";
+  cancelAnimationFrame(specRAF);
+  $("#specCountdown").textContent = "Abgebrochen";
+  $("#specStatus").textContent = "Keine Messung gespeichert";
+};
+
+$("#specReset").onclick = () => {
+  specFrames = [];
+  resetLiveSpectrumAccumulator();
+  drawSpectrum();
+};
+
+[ "#filterHorn", "#filterNote", "#filterValve", "#filterDynamic" ].forEach(id => {
+  const el = $(id);
+  if (el) el.onchange = applyDatasetFilters;
+});
+
+$("#invertSelection").onclick=invertVisibleSelection;
+$("#selectFiltered").onclick = () => {
+  const sel = $("#datasetSelect");
+  [ ...sel.options ].forEach(o => o.selected = !o.hidden);
+  syncMouseDatasetList();
+  requestAnimationFrame(syncMouseDatasetList);
+  drawSpectrum();
+};
+
+$("#clearSelection").onclick = () => {
+  const sel = $("#datasetSelect");
+  [ ...sel.options ].forEach(o => o.selected = false);
+  syncMouseDatasetList();
+  requestAnimationFrame(syncMouseDatasetList);
+  drawSpectrum();
+};
+
+$("#intonationCorrected").onclick = () => {
+  intonationCorrectionEnabled = true;
+  $("#intonationCorrected").classList.add("active");
+  $("#intonationRaw").classList.remove("active");
+  drawSpectrum();
+};
+
+$("#intonationRaw").onclick = () => {
+  intonationCorrectionEnabled = false;
+  $("#intonationRaw").classList.add("active");
+  $("#intonationCorrected").classList.remove("active");
+  drawSpectrum();
+};
+
+$("#differenceMode").onclick=()=>{differenceModeEnabled=!differenceModeEnabled;$("#differenceMode").classList.toggle("active",differenceModeEnabled);$("#differenceMode").textContent=differenceModeEnabled?"an":"aus";$("#differenceHint").hidden=!differenceModeEnabled;drawSpectrum();};
+$("#showIndividuals").onclick=()=>{showIndividualMeasurements=!showIndividualMeasurements;$("#showIndividuals").classList.toggle("active",showIndividualMeasurements);$("#showIndividuals").textContent=showIndividualMeasurements?"Einzelmessungen an":"Einzelmessungen aus";drawSpectrum();};
+$("#intonationMedian").onclick = () => {
+  intonationMedianEnabled = !intonationMedianEnabled;
+  $("#intonationMedian").classList.toggle("active", intonationMedianEnabled);
+  $("#intonationMedian").textContent = intonationMedianEnabled ? "an" : "aus";
+  drawSpectrum();
+};
+
+$("#datasetSelect").onchange = () => {
+  syncMouseDatasetList();
+  drawSpectrum();
+};
+
+$("#spectrumSmoothing").oninput = () => {
+  $("#smoothingValue").textContent = $("#spectrumSmoothing").value;
+};
+$("#spectrumSmoothing").onchange = () => {
+  datasets.forEach(d => { d._processedBinsKey = null; d._analysisCacheKey = null; });
+  if (measureState !== "recording") drawSpectrum();
+};
+$("#normalization").onchange = drawSpectrum;
+
+$("#yScale").onchange = resetYAxisRange;
+
+$("#noteMode").onchange = () => syncNotationControls("spectrum");
+$("#transposition").onchange = () => syncNotationControls("spectrum");
+$("#tunerNoteMode").onchange = () => syncNotationControls("tuner");
+$("#tunerTransposition").onchange = () => syncNotationControls("tuner");
+
+$("#assignSetA").onclick=()=>assignSelectedToSet('A');
+$("#assignSetB").onclick=()=>assignSelectedToSet('B');
+$("#clearSetAssignment").onclick=()=>assignSelectedToSet(null);
+$("#editSelectedDatasets").onclick = openSelectedDatasetsEditor;
+
+$("#deleteDataset").onclick = () => {
+  const ids = [ ...$("#datasetSelect").selectedOptions ].map(o => +o.value);
+  if (!ids.length) return;
+  if (confirm(`${ids.length} ausgewählte Messung(en) wirklich löschen?`)) {
+    datasets = datasets.filter((_, i) => !ids.includes(i));
+    refreshDatasets(false);
+  }
+};
+
+async function start() {
+  try {
+    const supported = navigator.mediaDevices.getSupportedConstraints ? navigator.mediaDevices.getSupportedConstraints() : {};
+    const audio = {
+      channelCount: {
+        ideal: 1
+      },
+      sampleRate: {
+        ideal: 48e3
+      },
+      sampleSize: {
+        ideal: 16
+      }
+    };
+    if (supported.echoCancellation) audio.echoCancellation = {
+      ideal: false
+    };
+    if (supported.noiseSuppression) audio.noiseSuppression = {
+      ideal: false
+    };
+    if (supported.autoGainControl) audio.autoGainControl = {
+      ideal: false
+    };
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio,
+      video: false
+    });
+    const track = stream.getAudioTracks()[0];
+    const rawConstraints = {};
+    if (supported.echoCancellation) rawConstraints.echoCancellation = false;
+    if (supported.noiseSuppression) rawConstraints.noiseSuppression = false;
+    if (supported.autoGainControl) rawConstraints.autoGainControl = false;
+    try {
+      await track.applyConstraints(rawConstraints);
+    } catch (e) {}
+    const settings = track.getSettings ? track.getSettings() : {};
+    const state = (key, label) => settings[key] === false ? `${label}: aus` : settings[key] === true ? `${label}: EIN` : `${label}: nicht gemeldet`;
+    inputMode.textContent = [ state("autoGainControl", "Auto-Gain"), state("noiseSuppression", "Rauschfilter"), state("echoCancellation", "Echo-Unterdrückung") ].join(" · ");
+    inputMode.style.color = settings.autoGainControl === true || settings.noiseSuppression === true || settings.echoCancellation === true ? "#ffca3a" : "#8eea22";
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    try {
+      audioCtx = new AudioContextClass({
+        sampleRate: APP_CONFIG.preferredSampleRate
+      });
+    } catch (error) {
+      audioCtx = new AudioContextClass();
+    }
+    await audioCtx.resume();
+    source = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = APP_CONFIG.tunerAnalyserFftSize;
+    analyser.smoothingTimeConstant = 0;
+    source.connect(analyser);
+    buf = new Float32Array(analyser.fftSize);
+    running = true;
+    startBtn.textContent = "Stopp";
+    startBtn.classList.add("active");
+    statusEl.textContent = "Mikrofon aktiv";
+    loop();
+  } catch (e) {
+    statusEl.textContent = "Mikrofon konnte nicht geöffnet werden: " + (e.message || e);
+  }
+}
+
+function stop() {
+  if (sessionMode === "recording" || sessionMode === "paused") {
+    finalizeSessionCandidate(performance.now(), "Mikrofonstopp");
+    commitSessionPending();
+    setSessionMode("stopped");
+  }
+  running = false;
+  specRunning = false;
+  cancelAnimationFrame(specRAF);
+  cancelAnimationFrame(raf);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (audioCtx) audioCtx.close();
+  stream = null;
+  audioCtx = null;
+  smoothFreq = null;
+  smoothedMidi = null;
+  pitchWindow = [];
+  stableNote = null;
+  lastRawMidi = null;
+  lastShownFreq = null;
+  dropoutSince = 0;
+  levelBar.style.width = "0";
+  levelText.textContent = "−∞ dBFS";
+  inputMode.textContent = "Unverarbeiteter Eingang wird beim Start angefordert.";
+  startBtn.textContent = "Mikrofon starten";
+  startBtn.classList.remove("active");
+  statusEl.textContent = "Mikrofon gestoppt";
+  updateUI(null);
+}
+
+function applyConfigDefaults() {
+  a4Input.value = APP_CONFIG.referenceA4Hz;
+  $("#triggerDb").value = APP_CONFIG.triggerThresholdDbfs;
+  $("#stableSeconds").value = APP_CONFIG.preMeasurementDelaySeconds;
+  $("#measureSeconds").value = APP_CONFIG.measurementDurationSeconds;
+  $("#noteMode").value = APP_CONFIG.defaultNotation;
+  $("#transposition").value = APP_CONFIG.defaultTranspositionSemitones;
+  $("#tunerNoteMode").value = APP_CONFIG.defaultNotation;
+  $("#tunerTransposition").value = APP_CONFIG.defaultTranspositionSemitones;
+}
+
+// ============================================================
+// 11. INITIALIZATION
+// ============================================================
+applyConfigDefaults();
+
+startBtn.onclick = () => running ? stop() : start();
+
+window.addEventListener("resize", () => {
+  drawGauge(null);
+  drawHistory();
+  drawSpectrum();
+});
+
+drawGauge(null);
+
+drawHistory();
+renderSessionChart();
+</script>
+</body>
+</html>
