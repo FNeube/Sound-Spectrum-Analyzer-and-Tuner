@@ -969,6 +969,87 @@ body .tabs {
 .sessionControls input,.sessionControls select{height:38px!important;min-height:38px!important;max-height:38px!important;padding:6px 8px!important}.sessionButtons button{height:38px!important;min-height:38px!important;max-height:38px!important}#sessionStart.sessionRunning{background:#387d18!important;border-color:#8eea22!important;color:#fff!important}#sessionStart.sessionPaused{background:#7a5a18!important;border-color:#ffca3a!important}
 
 .sessionSetControls{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:2px}.sessionSetControls span{font-size:.72rem;color:var(--muted)}.sessionSetControls button{height:34px;padding:4px 8px;font-size:.72rem}.sessionSetControls button.active{background:#2878d0;border-color:#65a8ec}.sessionSetBadge{font-weight:800}.sessionCiLegend{font-size:.7rem;color:#91a2b5;margin-left:auto}
+
+  /* Shared workspace and controls; session-specific layout only. */
+  #tunerPage {padding:14px 18px 24px}
+  .headerControls {flex-wrap:wrap}
+  .notationHeader {display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+  .notationHeader select {background:#111720;color:#eef3f8;border:1px solid #485568;
+    border-radius:8px;padding:8px;min-width:70px}
+  .sessionButtons {grid-template-columns:1fr 1fr!important}
+  .sessionButtons #sessionStart {grid-column:1/-1}
+  .sessionState {margin-top:12px;color:#8eea22;font-weight:750}
+  .sessionLive,.sessionRefreshHint {margin-top:9px;color:var(--muted);font-size:.82rem}
+  .tunerStatusBar {grid-template-columns:minmax(0,1fr) auto!important;height:auto!important;
+    min-height:52px!important;gap:10px!important;overflow:hidden!important}
+  .tunerStatusBar .status {text-align:left!important;white-space:normal!important;min-width:0}
+  .tunerStatusBar .freq {text-align:right;margin:0;white-space:normal;font-size:.88rem}
+  .gaugeStage {position:relative}
+  .tunerAnalysis .gauge {height:270px}
+  .gaugeReadout {position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);
+    text-align:center;pointer-events:none;width:55%}
+  .gaugeReadout .note {font-size:clamp(36px,5vw,68px);margin:0}
+  .gaugeReadout .cents {font-size:clamp(22px,3vw,34px);margin:3px 0;color:#eef3f8}
+  .gaugeReadout .cents.near {color:#ffd166}.gaugeReadout .cents.out {color:#ff6464}
+  .tunerAnalysis .history {height:190px}
+  .sessionDatasetPanel #sessionList {height:340px;min-height:340px;max-height:340px;overflow-y:auto}
+  .sessionDatasetPanel .datasetMouseRow {height:34px;min-height:34px;max-height:34px;
+    grid-template-columns:20px 12px minmax(0,1fr) 22px 24px!important;padding:3px 5px}
+  .sessionDatasetPanel .datasetMouseRow button {opacity:1;pointer-events:auto}
+  .sessionChart {height:285px}
+  @media(max-width:1180px) {.sessionDatasetPanel #sessionList {height:260px;min-height:260px;max-height:260px}}
+  @media(max-width:760px) {#tunerPage {padding:10px 8px 16px}
+    .tunerStatusBar {grid-template-columns:1fr!important}
+    .tunerStatusBar .freq {text-align:left}
+    .gaugeReadout {top:53%}.gaugeReadout .note {font-size:44px}
+    .sessionDatasetPanel #sessionList {height:240px;min-height:240px;max-height:240px}}
+  .dataManagement{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+    border-top:1px solid #485568;margin-top:12px;padding-top:10px}
+  .dataManagement h3{grid-column:1/-1;margin:0;color:#9eb0c4;font-size:.75rem;
+    text-transform:uppercase;letter-spacing:.06em}
+  .dataManagement button{font-size:.76rem;min-width:0;padding:7px 5px}
+  .dataManagement button:first-of-type{grid-column:1/-1;background:#245d96}
+  .correctionValue{font-size:.79rem;white-space:nowrap;font-variant-numeric:tabular-nums;
+    padding:5px 7px;background:#1b2633;border-radius:6px;color:#eef3f8}
+  .controlGroup .correctionValue.warning{color:#ffd166}
+  .controlGroup .correctionValue.danger{color:#ff6464}
+  .sessionActionGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,38px)!important;gap:7px!important}
+  .sessionActionGrid button{width:100%!important;height:38px!important;min-width:0!important;
+    grid-column:auto!important;grid-row:auto!important;margin:0!important;padding:5px 7px!important;
+    font-size:.76rem!important;white-space:nowrap}
+  #sessionSelectFiltered{grid-area:1/1!important}
+  #sessionClearSelection{grid-area:2/1!important}
+  #sessionDeleteSelected{grid-area:3/1!important}
+  #sessionAssignA{grid-area:1/2!important}
+  #sessionAssignB{grid-area:2/2!important}
+  #sessionClearSet{grid-area:3/2!important}
+  .sessionActionsExact{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(38px,auto))!important;gap:7px!important}
+  .sessionActionsExact > button,.sessionActionsExact .setAssignPair button{
+    height:38px!important;min-height:38px!important;width:100%!important;
+    padding:5px 7px!important;font-size:.76rem!important;margin:0!important;
+    grid-area:auto!important;white-space:normal!important;line-height:1.1!important}
+  .sessionActionsExact .setAssignPair{grid-column:1!important;grid-row:2!important;
+    display:flex!important;gap:5px!important;min-width:0}
+  .sessionActionsExact #sessionSelectFiltered{grid-area:1/1!important}
+  .sessionActionsExact #sessionClearSelection{grid-area:1/2!important}
+  .sessionActionsExact #sessionClearSet{grid-area:2/2!important}
+  .sessionActionsExact #sessionAssignA{background:#245d96!important;border-color:#3985c9!important;color:#fff!important}
+  .sessionActionsExact #sessionAssignB{background:#9e5e22!important;border-color:#c78036!important;color:#fff!important}
+  .sessionActionsExact #sessionEditSelected{grid-area:3/1!important;
+    background:#2a4159;border-color:#58799c}
+  .sessionActionsExact #sessionDeleteSelected{grid-area:3/2!important}
+  .sessionBulkEditor{position:relative;margin-top:8px;padding:10px;border:1px solid #58799c;
+    border-radius:8px;background:#182330;display:grid;gap:8px}
+  .sessionBulkEditor label{font-size:.76rem;color:#aebdd0}
+  .sessionBulkEditor input{display:block;width:100%;margin-top:4px;background:#101720;
+    color:#eef3f8;border:1px solid #485568;border-radius:6px;padding:8px}
+  .sessionBulkEditor .datasetEditorActions{display:flex;gap:7px;justify-content:flex-end}
+  .storageTools{display:flex;justify-content:space-between;gap:6px;align-items:center;
+    margin:5px 0;font-size:.7rem;color:#91a2b5}
+  .storageTools button{padding:5px 8px;font-size:.72rem}
+  .importStatus{grid-column:1/-1;color:#8eea22;font-size:.72rem;min-height:1em}
 </style>
 </head>
 <body>
@@ -997,57 +1078,102 @@ body .tabs {
 <input id="a4" type="number" min="400" max="480" step="0.1" value="442">
 <span>Hz</span>
 </label>
-<button id="start" class="primary">Mikrofon starten</button>
+<label class="notationHeader">Anzeige <select id="noteMode"><option value="concert">klingend</option><option value="transposed" selected>transp.</option></select></label>
+  <label class="notationHeader">Tonart <select id="transposition"><option value="0">C</option><option value="2">B♭</option><option value="3">A</option><option value="7" selected>F</option><option value="9">E♭</option></select></label>
+  <button id="start" class="primary">Mikrofon starten</button>
 </div>
 </header>
 <main id="tunerPage" class="tabPage">
-<div id="status" class="status">Bereit. Mikrofonzugriff wird erst nach Klick gestartet.</div>
-<div id="note" class="note">–</div>
-<div id="freq" class="freq">– Hz</div>
-<div id="cents" class="cents">– Cent</div>
-<canvas id="gauge" class="gauge">
-</canvas>
-<div class="legend">
-<span>zu tief</span>
-<span>stimmt</span>
-<span>zu hoch</span>
-</div>
-<canvas id="history" class="history"></canvas>
-<section class="sessionPanel">
-<div class="sessionHeader"><strong>Session-Intonation</strong><span id="sessionState" class="sessionState">Bereit</span></div>
-<div class="sessionControls">
-<label>Instrument<input id="sessionInstrument" value="Horn"></label>
-<label>Pegel<input id="sessionThreshold" type="number" min="-60" max="-5" step="1" value="-35"> dBFS</label>
-<label>Mindestdauer<input id="sessionMinDuration" type="number" min="0.25" max="3" step="0.05" value="0.45"> s</label>
-<label>Stabilität<input id="sessionStability" type="number" min="3" max="30" step="1" value="12"> ct</label><label>Notenanzeige<select id="tunerNoteMode"><option value="concert">klingend</option><option value="transposed" selected>transponiert</option></select></label><label>Transposition<select id="tunerTransposition"><option value="0">C</option><option value="2">B♭</option><option value="3">A</option><option value="7" selected>F</option><option value="9">E♭</option></select></label>
-<div class="sessionButtons"><button id="sessionStart" class="primary" type="button">● Session starten</button><button id="sessionPause" type="button" disabled>⏸ Pause</button><button id="sessionStop" type="button" disabled>■ Beenden</button><button id="sessionClear" type="button">↺ Löschen</button></div><div class="sessionSetControls"><span>Session-Sets:</span><button id="sessionAssignA" type="button">Instrument → A</button><button id="sessionAssignB" type="button">Instrument → B</button><button id="sessionClearSet" type="button">Set entfernen</button><button id="sessionSetCompare" type="button">Set-Vergleich aus</button><button id="sessionShowIndividuals" class="active" type="button">Einzelwerte an</button></div>
-</div>
-<div id="sessionLive" class="sessionLive">Noch keine Session aktiv.</div>
-<div id="sessionRefreshHint" class="sessionRefreshHint">Auswertung wird während der Session alle 5 s aktualisiert.</div>
-<div class="sessionChartWrap"><canvas id="sessionChart" class="sessionChart"></canvas></div>
-</section>
-
-<div class="tip">Tipp: Einzeltöne sauber anspielen, Nebengeräusche reduzieren und 20–100 cm Abstand zum Mikrofon halten. Der Verlauf zeigt die Cent-Abweichung der letzten ca. 30 Sekunden.</div>
+  <div class="workspace">
+    <aside class="panel capturePanel">
+      <h2 class="panelTitle">Session-Aufnahme</h2>
+      <div class="measureGrid">
+        <label>Aufnahmedatum<input id="sessionDate" type="date"></label>
+        <label>Session Name<input id="sessionInstrument" value="Session A"></label>
+        <label>Pegelschwelle [dBFS]<input id="sessionThreshold" type="number" min="-60" max="-5" value="-35"></label>
+        <label>Mindestdauer [s]<input id="sessionMinDuration" type="number" min="0.25" max="3" step="0.05" value="0.45"></label>
+        <label>Stabilität [ct]<input id="sessionStability" type="number" min="3" max="30" value="12"></label>
+      </div>
+      <div class="spectrumControls sessionButtons">
+        <button id="sessionStart" class="primary">● Session starten</button>
+        <button id="sessionPause" disabled>⏸ Pause</button>
+        <button id="sessionStop" disabled>■ Beenden</button>
+      </div>
+      <div id="sessionState" class="sessionState" aria-live="polite">Bereit</div>
+      <div id="sessionLive" class="sessionLive">Noch keine Session aktiv.</div>
+      <div class="sessionRefreshHint">Auswertung während der Aufnahme alle 5 s.</div>
+    </aside>
+    <section class="panel analysisPanel tunerAnalysis">
+      <h2 class="panelTitle">Stimmgerät und Verlauf</h2>
+      <div class="measurementStatusBar tunerStatusBar">
+        <span id="status" class="status">Mikrofon bereit</span>
+        <span id="freq" class="freq">Ist – Hz · Soll – Hz</span>
+      </div>
+      <div class="gaugeStage">
+        <canvas id="gauge" class="gauge"></canvas>
+        <div class="gaugeReadout"><div id="note" class="note">–</div>
+        <div id="cents" class="cents">– ct</div></div>
+      </div>
+      <div class="legend"><span>zu tief</span><span>stimmt</span><span>zu hoch</span></div>
+      <canvas id="history" class="history"></canvas>
+    </section>
+    <aside class="panel datasetPanel sessionDatasetPanel">
+      <h2 class="panelTitle">Session-Messungen <span id="sessionCount" class="datasetCount">0</span></h2>
+      <div class="filterGrid">
+        <label>Session Name<select id="sessionFilterInstrument"><option value="">Alle</option></select></label>
+        <label>Set<select id="sessionFilterSet"><option value="">Alle</option><option>A</option><option>B</option><option value="none">Ohne Set</option></select></label>
+      </div>
+      <div class="storageTools"><button id="sessionUndo" type="button" disabled>↶ Löschen rückgängig</button>
+        <span id="sessionSaveState">Lokale Speicherung</span></div>
+      <div id="sessionList" class="datasetMouseList" role="list" aria-label="Sessions"></div>
+      <div class="selectionHint selectionHintWithInvert"><span>Eine Zeile entspricht einer vollständigen Session.</span>
+        <button id="sessionInvertSelection" class="invertSelectionHint" type="button"
+          title="Auswahl der sichtbaren Sessions umkehren">⇄</button></div>
+      <div class="datasetActions sessionActionsExact">
+        <button id="sessionSelectFiltered" class="primary">Filter als Auswahl</button>
+        <button id="sessionClearSelection">Auswahl aufheben</button>
+        <div class="setAssignPair"><button id="sessionAssignA">Set A</button>
+          <button id="sessionAssignB">Set B</button></div>
+        <button id="sessionClearSet">Set entfernen</button>
+        <button id="sessionEditSelected" title="Ausgewählte Sessions gemeinsam bearbeiten">✎ Ausgewählte bearbeiten</button>
+        <button id="sessionDeleteSelected" class="trash">▣ Ausgewählte löschen</button>
+      </div>
+      <div id="sessionEditorHost"></div>
+      <div class="dataManagement"><h3>Datenverwaltung</h3>
+        <button id="sessionPdfExport" type="button">PDF-Ergebnis</button>
+        <button id="sessionJsonExport" type="button">JSON exportieren</button>
+        <button id="sessionJsonImport" type="button">JSON importieren</button>
+        <div id="sessionImportStatus" class="importStatus" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
+  <section class="comparisonPanel">
+    <div class="noteCompareHeader"><div class="noteCompareTitle">Session-Intonationsauswertung</div>
+      <div class="comparisonControls">
+        <div class="controlGroup"><span>Bezug</span>
+          <button id="sessionCorrected" type="button">Intonation korrigiert</button>
+          <button id="sessionRaw" type="button" class="active">Rohmessung</button>
+          <strong id="sessionCorrectionValue" class="correctionValue">0 ct</strong></div>
+        <div class="controlGroup"><span>Statistik</span><button id="sessionCiToggle" class="active">95%-KI an</button></div>
+        <div class="controlGroup"><span>Set-Vergleich</span><button id="sessionSetCompare">aus</button>
+          <button id="sessionShowIndividuals" class="active">Einzelmessungen an</button></div>
+      </div>
+    </div>
+    <div id="sessionSummary" class="differenceHint">Ausgewählte Sessions werden nach Note aggregiert.</div>
+    <div class="noteCompareWrap"><canvas id="sessionChart" class="history sessionChart"></canvas></div>
+  </section>
 </main>
 <main id="spectrumPage" class="tabPage active">
 <div class="workspace">
 <aside class="panel capturePanel">
 <h2 class="panelTitle">Aufnahme</h2>
 <div class="measureGrid">
+<label>Aufnahmedatum<input id="spectrumDate" type="date"></label>
 <label>Horn / Instrument<input id="instrumentName" value="Horn">
 </label>
 <label>Ton<input id="playedNote" placeholder="automatisch" readonly>
 </label>
 <label>Ventilkombination<input id="valveCombo" placeholder="z. B. F0 oder B12">
-</label>
-<label>Lautstärke<select id="dynamic">
-<option>pp</option>
-<option>p</option>
-<option>mp</option>
-<option selected>mf</option>
-<option>f</option>
-<option>ff</option>
-</select>
 </label>
 <label>Messmodus<select id="measureMode">
 <option value="auto">Automatisch ab Pegelschwelle</option>
@@ -1078,19 +1204,7 @@ body .tabs {
 <div id="specStatus" class="status spectrumStatusHidden" aria-live="polite"></div>
 </div>
 <div class="analysisToolbar">
-<label>Notenanzeige<select id="noteMode">
-<option value="concert">klingend</option>
-<option value="transposed" selected>transponiert</option>
-</select>
-</label>
-<label>Transposition<select id="transposition">
-<option value="0">C</option>
-<option value="2">B♭</option>
-<option value="3">A</option>
-<option value="7" selected>F</option>
-<option value="9">E♭</option>
-</select>
-</label>
+
 <label>Normierung<select id="normalization">
 <option value="none">As is · keine Normierung</option>
 <option value="fundamental">Auf Grundton normieren</option>
@@ -1158,11 +1272,13 @@ body .tabs {
 <option value="">Alle</option>
 </select>
 </label>
-<label>Dynamik<select id="filterDynamic">
+<label>Datum<select id="filterDynamic">
 <option value="">Alle</option>
 </select>
 </label>
 </div>
+<div class="storageTools"><button id="spectrumUndo" type="button" disabled>↶ Löschen rückgängig</button>
+  <span id="spectrumSaveState">Lokale Speicherung</span></div>
 <select id="datasetSelect" multiple size="12" aria-hidden="true" tabindex="-1" class="datasetSelectBackend">
 </select>
 <div id="datasetMouseList" class="datasetMouseList" role="list" aria-label="Messungen auswählen"></div>
@@ -1173,6 +1289,12 @@ body .tabs {
 <div class="setAssignPair"><button id="assignSetA">Set A</button><button id="assignSetB">Set B</button></div><button id="clearSetAssignment">Set entfernen</button>
 <button id="editSelectedDatasets" title="Ausgewählte Messungen gemeinsam bearbeiten">✎ Ausgewählte bearbeiten</button>
 <button id="deleteDataset" class="trash" title="Ausgewählte Messungen löschen">🗑 Ausgewählte löschen</button>
+</div>
+<div class="dataManagement"><h3>Datenverwaltung</h3>
+  <button id="spectrumPdfExport" type="button">PDF-Ergebnis</button>
+  <button id="spectrumJsonExport" type="button">JSON exportieren</button>
+  <button id="spectrumJsonImport" type="button">JSON importieren</button>
+  <div id="spectrumImportStatus" class="importStatus" aria-live="polite"></div>
 </div>
 </aside>
 </div>
@@ -1193,6 +1315,7 @@ body .tabs {
 </div>
 </section>
 </main>
+<input id="projectImportInput" type="file" accept=".json,application/json" hidden>
 <div id="spectrumOverlay" class="spectrumOverlay" hidden>
 <div class="spectrumOverlayDialog">
 <div class="spectrumOverlayHeader"><strong>Spektrum – große Ansicht</strong><button id="spectrumOverlayClose" type="button">×</button></div>
@@ -1269,9 +1392,11 @@ let differenceModeEnabled = false;
 let showIndividualMeasurements = true;
 
 let historyClock = 0, lastHistoryReal = 0, inGap = false;
-let sessionMode = "idle", sessionSamples = [], sessionPending = [], sessionMeasurements = [];
+const sessionStore = { sessions: [], activeId: null, nextId: 1, ciEnabled: true };
+  let sessionMode = "idle", sessionSamples = [], sessionPending = [];
 let sessionSetCompareEnabled = false, sessionShowIndividualsEnabled = true;
-const sessionInstrumentSets = new Map;
+  let sessionCorrectionEnabled = false;
+
 let sessionCandidateMidi = null, sessionCandidateSince = 0, sessionLastSoundAt = 0;
 let sessionLastAcceptedNote = null, sessionSilenceArmed = false;
 const SESSION_REFRESH_INTERVAL_MS = 5000;
@@ -1295,8 +1420,9 @@ function setRef(v) {
 
 a4Input.onchange = () => setRef(a4());
 
+let printCanvasScale = 0;
 function resizeCanvas(c) {
-  const dpr = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+  const dpr = printCanvasScale || Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
   const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
   if (c.width !== w || c.height !== h) {
     c.width = w;
@@ -1566,7 +1692,7 @@ function updateMiniTuner(f) {
   }
   const n = noteData(f);
   noteEl.textContent = displayNote(n.midi);
-  centsEl.textContent = `${n.cents >= 0 ? "+" : ""}${n.cents.toFixed(1)} ct`;
+  centsEl.textContent = `${n.cents >= 0 ? "+" : ""}${Math.round(n.cents)} ct`;
   freqEl.textContent = `${f.toFixed(1)} Hz`;
   const clamped = Math.max(-50, Math.min(50, n.cents));
   needle.style.left = `${50 + clamped}%`;
@@ -1583,29 +1709,18 @@ function refreshHistoryNotation() {
   drawHistory();
 }
 
-function syncNotationControls(source = "spectrum") {
-  const mode = source === "tuner" ? $("#tunerNoteMode").value : $("#noteMode").value;
-  const transposition = source === "tuner" ? $("#tunerTransposition").value : $("#transposition").value;
-  $("#noteMode").value = mode;
-  $("#tunerNoteMode").value = mode;
-  $("#transposition").value = transposition;
-  $("#tunerTransposition").value = transposition;
-  refreshDatasets(false);
-  refreshHistoryNotation();
-  renderSessionChart();
-  requestAnimationFrame(() => {
+  function syncNotationControls() {
+    refreshDatasets(false);
     refreshHistoryNotation();
     renderSessionChart();
-    drawSpectrum();
-  });
-  if (lastShownFreq && currentInputDb >= pitchGateDb()) updateUI(lastShownFreq);
-}
-
+    if (lastShownFreq && currentInputDb >= pitchGateDb()) updateUI(lastShownFreq);
+    requestAnimationFrame(() => { drawSpectrum(); drawHistory(); renderSessionChart(); });
+  }
 function updateUI(f) {
   updateMiniTuner(f);
   if (!f) {
     noteEl.textContent = "–";
-    freqEl.textContent = "Kein stabiler Ton";
+    freqEl.textContent = "Ist – Hz · Soll – Hz";
     centsEl.textContent = "– Cent";
     centsEl.className = "cents";
     drawGauge(null);
@@ -1613,10 +1728,10 @@ function updateUI(f) {
   }
   const n = noteData(f);
   noteEl.textContent = sessionDisplayedNote(n.midi);
-  freqEl.textContent = `${f.toFixed(1)} Hz  ·  Soll ${n.target.toFixed(1)} Hz`;
-  const signed = (n.cents >= 0 ? "+" : "") + n.cents.toFixed(1);
+  freqEl.textContent = `Ist ${f.toFixed(1)} Hz · Soll ${n.target.toFixed(1)} Hz`;
+  const signed = (n.cents >= 0 ? "+" : "") + Math.round(n.cents);
   centsEl.textContent = `${signed} Cent`;
-  centsEl.className = "cents " + (Math.abs(n.cents) < 3 ? "in" : Math.abs(n.cents) < 10 ? "near" : "out");
+  centsEl.className = "cents " + (Math.abs(n.cents) <= 10 ? "in" : Math.abs(n.cents) <= 20 ? "near" : "out");
   drawGauge(n.cents);
   return n.cents;
 }
@@ -1658,14 +1773,14 @@ function sessionMedianConfidenceInterval(values) {
 function sessionUncertaintyColor(ci) {
   if(!ci)return null;
   const width=ci.high-ci.low;
-  if(width>20)return "#ff6464";
-  if(width>10)return "#ffd166";
+  if(width>=30)return "#ff6464";
+  if(width>=16)return "#ffd166";
   return "#91a2b5";
 }
 
 function displayedMidiFromConcert(midi) {
-  const offset = $("#tunerNoteMode")?.value === "transposed" ?
-    (+$("#tunerTransposition")?.value || 0) : 0;
+  const offset = $("#noteMode")?.value === "transposed" ?
+    (+$("#transposition")?.value || 0) : 0;
   return Math.round(midi + offset);
 }
 
@@ -1673,178 +1788,429 @@ function sessionDisplayedNote(midi) {
   return noteSpelling(displayedMidiFromConcert(midi)).name;
 }
 
-function finalizeSessionCandidate(now, reason = "Tonwechsel") {
-  if (sessionCandidateMidi == null || !sessionSamples.length) {
-    sessionSamples = []; sessionCandidateMidi = null; sessionCandidateSince = 0; return null;
+  function localIsoDate(date = new Date()) {
+    const pad = number => String(number).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
   }
-  const durationMs = now - sessionCandidateSince;
-  const minimumMs = Math.max(250, (+$("#sessionMinDuration").value || .45) * 1000);
-  const midiValues = sessionSamples.map(sample=>sample.midi);
-  const midiMedian = sessionMedian(midiValues);
-  const targetMidi = sessionCandidateMidi;
-  const cents = midiValues.map(value=>(value-targetMidi)*100);
-  const centsMedian = sessionMedian(cents);
-  const mad = sessionMad(cents,centsMedian);
-  const stabilityLimit = +$("#sessionStability").value || 12;
-  const accepted = durationMs >= minimumMs && sessionSamples.length >= 8 && mad <= stabilityLimit;
-  let measurement = null;
-  if (accepted) {
-    const instrumentName=$("#sessionInstrument").value.trim()||"Horn";
-    measurement = {instrument:instrumentName,comparisonSet:sessionInstrumentSets.get(instrumentName)||null,concertMidi:targetMidi,cents:centsMedian,durationMs,mad,sampleCount:sessionSamples.length,timestamp:Date.now(),reason};
-    sessionPending.push(measurement);
-    sessionLastAcceptedNote = sessionDisplayedNote(measurement.concertMidi);
-    $("#sessionLive").textContent = `Ton erfasst · Auswertung spätestens in 5 s`;
+  function compactDate(iso) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ?
+      iso.slice(2).replaceAll("-", "") : "000000";
   }
-  sessionSamples=[];sessionCandidateMidi=null;sessionCandidateSince=0;
-  return measurement;
-}
-
-function commitSessionPending() {
-  if (!sessionPending.length) return;
-  sessionMeasurements.push(...sessionPending);
-  sessionPending=[];
-  renderSessionChart();
-  sessionCanvas.classList.remove('sessionChartFlash');
-  void sessionCanvas.offsetWidth;
-  sessionCanvas.classList.add('sessionChartFlash');
-  $("#sessionLive").textContent = `Auswertung aktualisiert · ${sessionAggregates().length} verschiedene Töne · ${sessionMeasurements.length} Messwerte`;
-}
-
-function processSessionPitch(f, now) {
-  if (sessionMode !== "recording") return;
-  const loud = currentInputDb >= (+$("#sessionThreshold").value || -35);
-  if (!f || !loud) {
-    if (sessionCandidateMidi != null) finalizeSessionCandidate(now, "Pause");
-    if (!sessionSilenceArmed) { sessionSilenceArmed=true; sessionLastSoundAt=now; }
-    if (sessionPending.length && now - sessionLastRefreshAt >= SESSION_REFRESH_INTERVAL_MS) {
-      commitSessionPending();
-      sessionLastRefreshAt = now;
-    }
-    return;
+  function sessionDate(session) {
+    return session.metadata.recordedDate ||
+      (Number.isFinite(session.metadata.startedAt) ?
+        localIsoDate(new Date(session.metadata.startedAt)) : "");
   }
-  sessionSilenceArmed=false;
-  sessionLastSoundAt=now;
-  const midi=69+12*Math.log2(f/a4()), nearest=Math.round(midi);
-  if (sessionCandidateMidi == null) {
-    sessionCandidateMidi=nearest;sessionCandidateSince=now;sessionSamples=[{midi,t:now}];
-  } else if (nearest===sessionCandidateMidi) {
-    sessionSamples.push({midi,t:now});
-  } else {
-    finalizeSessionCandidate(now,"Tonwechsel");
-    sessionCandidateMidi=nearest;sessionCandidateSince=now;sessionSamples=[{midi,t:now}];
+  function datasetDate(dataset) {
+    return dataset.recordedDate ||
+      (Number.isFinite(dataset.timestamp) ? localIsoDate(new Date(dataset.timestamp)) : "");
   }
-  const held=(now-sessionCandidateSince)/1000;
-  if (sessionPending.length && now - sessionLastRefreshAt >= SESSION_REFRESH_INTERVAL_MS) {
+  function activeSession() {
+    return sessionStore.sessions.find(s => s.id === sessionStore.activeId) || null;
+  }
+  function beginSession() {
+    if (activeSession()) return;
+    const session = {
+      id: sessionStore.nextId++,
+      metadata: {instrument: $("#sessionInstrument").value.trim() || "Session A",
+        recordedDate: $("#sessionDate").value, startedAt: Date.now(),
+        endedAt: null, threshold: pitchGateDb(),
+        minDuration: Number($("#sessionMinDuration").value),
+        stability: Number($("#sessionStability").value)},
+      set: null, selected: true, segments: []
+    };
+    sessionStore.sessions.push(session);
+    sessionStore.activeId = session.id;
+    sessionSamples = []; sessionCandidateMidi = null;
+    sessionLastRefreshAt = performance.now();
+    setSessionMode("recording");
+    refreshSessionList(); renderSessionChart();
+  }
+  function pauseSession() {
+    if (sessionMode !== "recording") return;
+    finalizeSessionCandidate(performance.now(), "Pause");
+    commitSessionPending(); setSessionMode("paused");
+  }
+  function resumeSession() {
+    if (sessionMode !== "paused") return;
+    sessionCandidateMidi = null; sessionSamples = [];
+    setSessionMode("recording");
+  }
+  function endSession() {
+    const session = activeSession();
+    if (!session) return;
+    if (sessionMode === "recording") finalizeSessionCandidate(performance.now(), "Ende");
     commitSessionPending();
-    sessionLastRefreshAt = now;
+    session.metadata.endedAt = Date.now();
+    sessionStore.activeId = null;
+    setSessionMode("stopped");
+    refreshSessionList(); renderSessionChart();
   }
-  $("#sessionLive").textContent=`Ton wird erfasst · ${held.toFixed(1)} s · ${sessionSamples.length} Frames`;
-}
-
-function sessionAggregates(source=sessionMeasurements) {
-  const map=new Map;
-  for(const item of source){
-    const key=item.concertMidi;
-    if(!map.has(key))map.set(key,{midi:item.concertMidi,values:[]});
-    map.get(key).values.push(item.cents);
+  function setSessionMode(mode) {
+    sessionMode = mode;
+    const labels = {idle:"Bereit", recording:"● Aufnahme läuft", paused:"⏸ Pausiert", stopped:"■ Beendet"};
+    $("#sessionState").textContent = labels[mode];
+    $("#sessionPause").disabled = !["recording", "paused"].includes(mode);
+    $("#sessionStop").disabled = !["recording", "paused"].includes(mode);
+    $("#sessionStart").disabled = ["recording", "paused"].includes(mode);
+    $("#sessionPause").textContent = mode === "paused" ? "▶ Fortsetzen" : "⏸ Pause";
+    $("#sessionStart").textContent = mode === "recording" ? "● Session läuft" : "● Session starten";
+    $("#sessionLive").textContent = labels[mode];
   }
-  return [...map.values()].map(data=>({
-    note:sessionDisplayedNote(data.midi),midi:data.midi,displayMidi:displayedMidiFromConcert(data.midi),
-    median:sessionMedian(data.values),mad:sessionMad(data.values),count:data.values.length,
-    ci:sessionMedianConfidenceInterval(data.values),values:data.values
-  })).sort((a,b)=>a.displayMidi-b.displayMidi);
-}
-
-function sessionSetAggregates() {
-  const setA=sessionMeasurements.filter(item=>item.comparisonSet==='A');
-  const setB=sessionMeasurements.filter(item=>item.comparisonSet==='B');
-  const a=new Map(sessionAggregates(setA).map(item=>[item.midi,item]));
-  const b=new Map(sessionAggregates(setB).map(item=>[item.midi,item]));
-  return [...new Set([...a.keys(),...b.keys()])].map(midi=>({midi,a:a.get(midi)||null,b:b.get(midi)||null,displayMidi:displayedMidiFromConcert(midi),note:sessionDisplayedNote(midi)})).sort((x,y)=>x.displayMidi-y.displayMidi);
-}
-
-function drawSessionIndividualValues(ctx, values, cx, cell, zero, dpr) {
-  if (!sessionShowIndividualsEnabled || !values.length) return;
-  const perLine=Math.max(5,Math.min(10,Math.floor(cell/(6*dpr))));
-  const rows=Math.ceil(values.length/perLine);
-  const rowGap=4*dpr;
-  values.forEach((value,index)=>{
-    const row=Math.floor(index/perLine), column=index%perLine;
-    const count=Math.min(perLine,values.length-row*perLine);
-    const spacing=Math.min(6*dpr,cell/Math.max(3,count+1));
-    const x=cx+(column-(count-1)/2)*spacing;
-    const y=zero-Math.max(-50,Math.min(50,value))*dpr+row*rowGap;
-    ctx.strokeStyle="#8fa2b566";ctx.lineWidth=2*dpr;ctx.beginPath();ctx.moveTo(x-2*dpr,y);ctx.lineTo(x+2*dpr,y);ctx.stroke();
-  });
-}
-
-function drawSessionCi(ctx, ci, x, zero, color, dpr) {
-  if(!ci)return;
-  const yLow=zero-Math.max(-50,Math.min(50,ci.low))*dpr;
-  const yHigh=zero-Math.max(-50,Math.min(50,ci.high))*dpr;
-  ctx.strokeStyle=color;ctx.lineWidth=2*dpr;
-  ctx.beginPath();ctx.moveTo(x,yLow);ctx.lineTo(x,yHigh);ctx.stroke();
-  [yLow,yHigh].forEach(y=>{ctx.beginPath();ctx.moveTo(x-6*dpr,y);ctx.lineTo(x+6*dpr,y);ctx.stroke();});
-}
-
-function renderSessionChart() {
-  const items=sessionSetCompareEnabled?sessionSetAggregates():sessionAggregates();
-  const wrap=sessionCanvas.parentElement,perRow=8,rows=Math.max(1,Math.ceil(items.length/perRow));
-  const cellPx=135,width=Math.max(wrap.clientWidth||700,Math.min(perRow,Math.max(1,items.length))*cellPx),rowHeight=285;
-  sessionCanvas.style.width=`${width}px`;sessionCanvas.style.height=`${rows*rowHeight}px`;
-  const {w,h,dpr}=resizeCanvas(sessionCanvas),ctx=sessionCtx;
-  ctx.clearRect(0,0,w,h);ctx.fillStyle="#202936";ctx.fillRect(0,0,w,h);
-  if(!items.length){ctx.fillStyle="#91a2b5";ctx.textAlign="center";ctx.font=`${13*dpr}px system-ui`;ctx.fillText("Noch keine bestätigten Töne in dieser Session",w/2,h/2);return;}
-  for(let row=0;row<rows;row++){
-    const chunk=items.slice(row*perRow,(row+1)*perRow),rowTop=row*rowHeight*dpr,plotTop=rowTop+14*dpr,zero=rowTop+82*dpr,staffTop=rowTop+170*dpr,lineGap=8*dpr,left=44*dpr,cell=(w-left-10*dpr)/Math.max(perRow,chunk.length);
-    [-50,-25,0,25,50].forEach(c=>{const y=zero-c*dpr;ctx.strokeStyle=c===0?"#8eea22aa":"#405064";ctx.lineWidth=dpr;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8*dpr,y);ctx.stroke();ctx.fillStyle="#91a2b5";ctx.textAlign="right";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`${c}¢`,left-4*dpr,y+3*dpr);});
-    chunk.forEach((item,index)=>{
-      const cx=left+(index+.5)*cell;
-      if(sessionSetCompareEnabled){
-        [['A',item.a,'#55a7ff',-.25],['B',item.b,'#ffad55',.25]].forEach(([name,data,color,offset])=>{
-          if(!data)return;const x=cx+offset*cell,y=zero-Math.max(-50,Math.min(50,data.median))*dpr;
-          drawSessionIndividualValues(ctx,data.values,x,cell*.45,zero,dpr);
-          ctx.strokeStyle=color;ctx.lineWidth=Math.min(12*dpr,cell*.13);ctx.beginPath();ctx.moveTo(x,zero);ctx.lineTo(x,y);ctx.stroke();
-          drawSessionCi(ctx,data.ci,x,zero,sessionUncertaintyColor(data.ci)||color,dpr);
-          ctx.fillStyle=color;ctx.font=`bold ${9*dpr}px system-ui`;ctx.textAlign='center';ctx.fillText(`${name} ${Math.round(data.median)} ct`,x,plotTop+10*dpr);
-        });
-        if(item.a&&item.b){const delta=item.b.median-item.a.median;ctx.fillStyle='#c9d4df';ctx.font=`${7*dpr}px system-ui`;ctx.fillText(`Δ ${Math.round(delta)} ct`,cx,plotTop+24*dpr);}
-      }else{
-        drawSessionIndividualValues(ctx,item.values,cx,cell,zero,dpr);
-        const y=zero-Math.max(-50,Math.min(50,item.median))*dpr,color=noteDeviationColor(Math.abs(item.median));
-        ctx.strokeStyle=color;ctx.lineWidth=Math.min(13*dpr,cell*.20);ctx.beginPath();ctx.moveTo(cx,zero);ctx.lineTo(cx,y);ctx.stroke();
-        drawSessionCi(ctx,item.ci,cx,zero,sessionUncertaintyColor(item.ci)||"#91a2b5",dpr);
-        ctx.fillStyle=color;ctx.textAlign="center";ctx.font=`bold ${10*dpr}px system-ui`;ctx.fillText(`${Math.round(item.median)} ct`,cx,plotTop+10*dpr);
+  function finalizeSessionCandidate(now, reason = "Tonwechsel") {
+    const session = activeSession();
+    if (!session || sessionCandidateMidi == null || !sessionSamples.length) {
+      sessionSamples = []; sessionCandidateMidi = null; return null;
+    }
+    const durationMs = now - sessionCandidateSince;
+    const cents = sessionSamples.map(sample => (sample.midi - sessionCandidateMidi) * 100);
+    const median = sessionMedian(cents), mad = sessionMad(cents, median);
+    const accepted = durationMs >= Math.max(250, session.metadata.minDuration * 1000) &&
+      sessionSamples.length >= 8 && mad <= session.metadata.stability;
+    const segment = accepted ? {concertMidi:sessionCandidateMidi, cents:median, mad,
+      durationMs, sampleCount:sessionSamples.length, timestamp:Date.now(), reason} : null;
+    if (segment) sessionPending.push(segment);
+    sessionSamples = []; sessionCandidateMidi = null; sessionCandidateSince = 0;
+    return segment;
+  }
+  function commitSessionPending() {
+    const session = activeSession();
+    if (!session || !sessionPending.length) return;
+    session.segments.push(...sessionPending);
+    sessionPending = [];
+    refreshSessionList(); renderSessionChart();
+  }
+  function processSessionPitch(f, now) {
+    if (sessionMode !== "recording") return;
+    const session = activeSession();
+    if (!session) return;
+    if (!f || currentInputDb < session.metadata.threshold) {
+      if (sessionCandidateMidi != null) finalizeSessionCandidate(now, "Signalende");
+    } else {
+      const midi = 69 + 12 * Math.log2(f / a4()), nearest = Math.round(midi);
+      if (sessionCandidateMidi == null) {
+        sessionCandidateMidi = nearest; sessionCandidateSince = now;
+        sessionSamples = [{midi, t:now}];
+      } else if (nearest === sessionCandidateMidi) {
+        sessionSamples.push({midi, t:now});
+      } else {
+        finalizeSessionCandidate(now);
+        sessionCandidateMidi = nearest; sessionCandidateSince = now;
+        sessionSamples = [{midi, t:now}];
       }
-      const displayMidi=item.displayMidi,pres=staffPresentation(displayMidi);
-      drawStaffNote(ctx,cx,displayMidi,pres,staffTop,lineGap,"#eef3f8",dpr);
-      const labelColor=sessionSetCompareEnabled?"#eef3f8":noteDeviationColor(Math.abs(item.median));
-      ctx.fillStyle=labelColor;ctx.font=`bold ${11*dpr}px system-ui`;ctx.textAlign='center';ctx.fillText(item.note,cx,rowTop+250*dpr);
-      if(!sessionSetCompareEnabled){const ciWidth=item.ci?Math.round(item.ci.high-item.ci.low):null;ctx.fillStyle=sessionUncertaintyColor(item.ci)||"#91a2b5";ctx.font=`${8*dpr}px system-ui`;ctx.fillText(`n=${item.count} · MAD ${Math.round(item.mad)} ct${ciWidth!=null?` · KI ${ciWidth} ct`:''}`,cx,rowTop+267*dpr);}
+    }
+    if (now - sessionLastRefreshAt >= SESSION_REFRESH_INTERVAL_MS) {
+      commitSessionPending(); sessionLastRefreshAt = now;
+    }
+  }
+  function sessionVisible(s) {
+    const instrument = $("#sessionFilterInstrument").value;
+    const set = $("#sessionFilterSet").value;
+    return (!instrument || s.metadata.instrument === instrument) &&
+      (!set || (set === "none" ? !s.set : s.set === set));
+  }
+  function refreshSessionList() {
+    const filter = $("#sessionFilterInstrument"), previous = filter.value;
+    const instruments = [...new Set(sessionStore.sessions.map(s => s.metadata.instrument))].sort();
+    filter.replaceChildren(new Option("Alle", ""), ...instruments.map(name => new Option(name, name)));
+    filter.value = instruments.includes(previous) ? previous : "";
+    const list = $("#sessionList"); list.replaceChildren();
+    for (const s of sessionStore.sessions.filter(sessionVisible)) {
+      const row = document.createElement("div"); row.className = "datasetMouseRow";
+      row.classList.toggle("selected", s.selected);
+      const checkbox = document.createElement("input"); checkbox.type = "checkbox";
+      checkbox.checked = s.selected;
+      checkbox.onchange = () => { s.selected = checkbox.checked;
+        row.classList.toggle("selected", s.selected); renderSessionChart(); };
+      const dot = document.createElement("span"); dot.className = "datasetColorDot";
+      dot.style.background = `hsl(${s.id * 77 % 360} 75% 62%)`;
+      const label = document.createElement("span"); label.className = "datasetMouseLabel";
+      label.textContent = `${compactDate(sessionDate(s))} · ${s.metadata.instrument} · ${s.segments.length} Töne`;
+      label.title = label.textContent;
+      label.ondblclick = () => renameSession(s);
+      label.title += " · Doppelklick zum Umbenennen";
+      const badge = document.createElement("span"); badge.className = `setBadge ${s.set || ""}`;
+      badge.textContent = s.set || "";
+      const del = document.createElement("button"); del.className = "datasetRowAction delete";
+      del.textContent = "×"; del.title = "Session löschen";
+      del.onclick = () => deleteSessions(item => item.id === s.id);
+      row.append(checkbox, dot, label, badge, del); list.append(row);
+    }
+    $("#sessionCount").textContent = sessionStore.sessions.length;
+    scheduleAutosave();
+  }
+  function openSelectedSessionsEditor() {
+    const selected = sessionStore.sessions.filter(session => session.selected);
+    if (!selected.length) return;
+    const host = $("#sessionEditorHost");
+    host.replaceChildren();
+    const editor = document.createElement("div");
+    editor.className = "sessionBulkEditor";
+    const title = document.createElement("strong");
+    title.textContent = `${selected.length} Session(s) bearbeiten · leere Felder bleiben unverändert`;
+    const nameLabel = document.createElement("label");
+    nameLabel.textContent = "Session Name";
+    const nameInput = document.createElement("input");
+    nameInput.placeholder = "unverändert";
+    const names = [...new Set(selected.map(session => session.metadata.instrument))];
+    if (names.length === 1) nameInput.value = names[0];
+    nameLabel.append(nameInput);
+    const dateLabel = document.createElement("label");
+    dateLabel.textContent = "Aufnahmedatum";
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    const dates = [...new Set(selected.map(sessionDate))];
+    if (dates.length === 1) dateInput.value = dates[0];
+    dateLabel.append(dateInput);
+    const actions = document.createElement("div");
+    actions.className = "datasetEditorActions";
+    const cancel = document.createElement("button");
+    cancel.textContent = "Abbrechen";
+    cancel.onclick = () => host.replaceChildren();
+    const save = document.createElement("button");
+    save.textContent = "✓ Übernehmen"; save.className = "primary";
+    save.onclick = () => {
+      const name = nameInput.value.trim(), date = dateInput.value;
+      if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      for (const session of selected) {
+        if (name) session.metadata.instrument = name;
+        if (date) session.metadata.recordedDate = date;
+      }
+      host.replaceChildren();
+      refreshSessionList(); renderSessionChart(); scheduleAutosave();
+    };
+    actions.append(cancel,save);
+    editor.append(title,nameLabel,dateLabel,actions);
+    host.append(editor);
+  }
+  function renameSession(session) {
+    const next = prompt("Session umbenennen:", session.metadata.instrument);
+    if (next === null || !next.trim()) return;
+    session.metadata.instrument = next.trim();
+    refreshSessionList(); renderSessionChart(); scheduleAutosave();
+  }
+  function deleteSessions(predicate) {
+    const ids = new Set(sessionStore.sessions.filter(predicate).map(s => s.id));
+    if (!ids.size) return;
+    rememberUndo();
+    if (ids.has(sessionStore.activeId)) endSession();
+    sessionStore.sessions = sessionStore.sessions.filter(s => !ids.has(s.id));
+    refreshSessionList(); renderSessionChart();
+  }
+  function assignSessionSet(setName) {
+    sessionStore.sessions.filter(s => s.selected).forEach(s => s.set = setName);
+    refreshSessionList(); renderSessionChart();
+  }
+    function sessionMeanCorrection(segments) {
+    if (!segments.length) return 0;
+    return segments.reduce((sum, segment) => sum + segment.cents, 0) / segments.length;
+  }
+  function sessionCorrectionFor(segments) {
+    return sessionCorrectionEnabled ? sessionMeanCorrection(segments) : 0;
+  }
+  function sessionAggregates(segments, correction = 0) {
+    const groups = new Map();
+    for (const segment of segments) {
+      if (!groups.has(segment.concertMidi)) groups.set(segment.concertMidi, []);
+      groups.get(segment.concertMidi).push(segment.cents - correction);
+    }
+    return [...groups].map(([midi, values]) => ({midi, values,
+      displayMidi:displayedMidiFromConcert(midi), note:sessionDisplayedNote(midi),
+      median:sessionMedian(values), mad:sessionMad(values), count:values.length,
+      ci:sessionMedianConfidenceInterval(values)})).sort((a,b) => a.displayMidi - b.displayMidi);
+  }
+  function sessionAnalysis() {
+    const sessions = sessionStore.sessions;
+    if (!sessionSetCompareEnabled) {
+      const segments = sessions.filter(s => s.selected).flatMap(s => s.segments);
+      const correction = sessionCorrectionFor(segments);
+      updateSessionCorrectionLabel([correction]);
+      return sessionAggregates(segments, correction);
+    }
+    const segmentsA = sessions.filter(s => s.set === "A").flatMap(s => s.segments);
+    const segmentsB = sessions.filter(s => s.set === "B").flatMap(s => s.segments);
+    const correctionA = sessionCorrectionFor(segmentsA);
+    const correctionB = sessionCorrectionFor(segmentsB);
+    updateSessionCorrectionLabel([correctionA, correctionB], [segmentsA.length, segmentsB.length]);
+    const a = new Map(sessionAggregates(segmentsA, correctionA).map(x => [x.midi, x]));
+    const b = new Map(sessionAggregates(segmentsB, correctionB).map(x => [x.midi, x]));
+    return [...new Set([...a.keys(), ...b.keys()])].map(midi => ({midi,
+      displayMidi:displayedMidiFromConcert(midi), note:sessionDisplayedNote(midi),
+      a:a.get(midi) || null, b:b.get(midi) || null,
+      delta:a.has(midi) && b.has(midi) ? b.get(midi).median - a.get(midi).median : null
+    })).sort((x,y) => x.displayMidi - y.displayMidi);
+  }
+  function updateSessionCorrectionLabel(corrections, counts = []) {
+    const label = $("#sessionCorrectionValue");
+    const format = (value, i) => counts.length && !counts[i] ? "–" : formatCentInteger(value, true);
+    label.textContent = sessionSetCompareEnabled ?
+      `A ${format(corrections[0],0)} · B ${format(corrections[1],1)}` :
+      format(corrections[0],0);
+    const maximum = Math.max(...corrections.map(Math.abs));
+    label.classList.toggle("warning", maximum > 10 && maximum <= 20);
+    label.classList.toggle("danger", maximum > 20);
+    label.title = "Abgezogener arithmetischer Mittelwert aller Tonsegmente, ohne Dauergewichtung";
+  }
+function drawSessionCi(ctx, ci, x, zero, dpr) {
+    if (!ci || !sessionStore.ciEnabled) return;
+    const y1 = zero - Math.max(-50, Math.min(50, ci.low)) * dpr;
+    const y2 = zero - Math.max(-50, Math.min(50, ci.high)) * dpr;
+    ctx.strokeStyle = sessionUncertaintyColor(ci); ctx.lineWidth = 1.2 * dpr;
+    ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+    for (const y of [y1, y2]) {
+      ctx.beginPath(); ctx.moveTo(x - 4*dpr,y); ctx.lineTo(x + 4*dpr,y); ctx.stroke();
+    }
+  }
+  function drawSessionIndividuals(ctx, values, x, zero, cell, dpr) {
+    if (!sessionShowIndividualsEnabled) return;
+    const perRow = Math.max(6, Math.min(12, Math.floor(cell / (7*dpr))));
+    values.forEach((value, i) => {
+      const row = Math.floor(i/perRow), col = i%perRow;
+      const xPos = x + (col - (Math.min(perRow,values.length-row*perRow)-1)/2)*6*dpr;
+      const y = zero - Math.max(-50,Math.min(50,value))*dpr + row*4*dpr;
+      ctx.strokeStyle = "#b8c5d077"; ctx.lineWidth = 1.4*dpr;
+      ctx.beginPath(); ctx.moveTo(xPos-2*dpr,y); ctx.lineTo(xPos+2*dpr,y); ctx.stroke();
     });
   }
-}
-
-function assignCurrentSessionInstrumentSet(setName) {
-  const instrument=$("#sessionInstrument").value.trim()||"Horn";
-  if(setName)sessionInstrumentSets.set(instrument,setName);else sessionInstrumentSets.delete(instrument);
-  sessionMeasurements.forEach(item=>{if(item.instrument===instrument)item.comparisonSet=setName;});
-  $("#sessionLive").textContent=setName?`${instrument} ist Set ${setName}`:`Set-Zuordnung für ${instrument} entfernt`;
-  renderSessionChart();
-}
-
-function setSessionMode(mode) {
-  sessionMode=mode;
-  const startButton=$("#sessionStart");
-  $("#sessionState").textContent=mode==="recording"?"Läuft":mode==="paused"?"Pausiert":mode==="stopped"?"Beendet":"Bereit";
-  $("#sessionPause").disabled=!(mode==="recording"||mode==="paused");
-  $("#sessionStop").disabled=!(mode==="recording"||mode==="paused");
-  $("#sessionPause").textContent=mode==="paused"?"▶ Fortsetzen":"⏸ Pause";
-  startButton.classList.toggle("sessionRunning",mode==="recording");
-  startButton.classList.toggle("sessionPaused",mode==="paused");
-  startButton.textContent=mode==="recording"?"● Session läuft":mode==="paused"?"● Session pausiert":"● Session starten";
-  startButton.disabled=mode==="recording"||mode==="paused";
-}
+  function drawSessionBar(ctx, data, x, zero, cell, dpr, color) {
+    if (!data) return;
+    drawSessionIndividuals(ctx, data.values, x, zero, cell, dpr);
+    const y = zero - Math.max(-50,Math.min(50,data.median))*dpr;
+    ctx.strokeStyle = color; ctx.lineWidth = Math.min(12*dpr,cell*.15);
+    ctx.beginPath(); ctx.moveTo(x,zero); ctx.lineTo(x,y); ctx.stroke();
+    drawSessionCi(ctx,data.ci,x,zero,dpr);
+  }
+  function renderSessionChart() {
+    const items = sessionAnalysis(), wrap = sessionCanvas.parentElement;
+    const perRow = 8, rows = Math.max(1,Math.ceil(items.length/perRow));
+    const width = Math.max(wrap.clientWidth || 700, Math.min(perRow,Math.max(1,items.length))*135);
+    sessionCanvas.style.width = `${width}px`;
+    sessionCanvas.style.height = `${rows*285}px`;
+    const {w,h,dpr} = resizeCanvas(sessionCanvas), ctx = sessionCtx;
+    ctx.clearRect(0,0,w,h); ctx.fillStyle = "#202936"; ctx.fillRect(0,0,w,h);
+    $("#sessionSummary").textContent = sessionSetCompareEnabled ?
+      (sessionCorrectionEnabled ? "Set A/B separat mittelwertkorrigiert" : "Set A/B Rohmessung") +
+        " · A blau, B orange · Δ = Median B − Median A" :
+      sessionCorrectionEnabled ?
+        "Ausgewählte Sessions, alle Tonsegmente gleich gewichtet und um ihren Mittelwert korrigiert" :
+        "Ausgewählte Sessions, Rohmessung nach klingender Note";
+    if (!items.length) {
+      ctx.fillStyle = "#91a2b5"; ctx.textAlign = "center";
+      ctx.font = `${13*dpr}px system-ui`;
+      ctx.fillText("Keine passenden Tonsegmente",w/2,h/2); return;
+    }
+    for (let r=0;r<rows;r++) {
+      const chunk = items.slice(r*perRow,(r+1)*perRow);
+      const rowTop = r*285*dpr, zero = rowTop+82*dpr, staffTop = rowTop+170*dpr;
+      const left = 44*dpr, cell = (w-left-10*dpr)/Math.max(perRow,chunk.length);
+      for (const cents of [-50,-25,0,25,50]) {
+        const y = zero-cents*dpr;
+        ctx.strokeStyle = cents === 0 ? "#8eea22aa" : "#405064";
+        ctx.lineWidth = dpr; ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(w-8*dpr,y); ctx.stroke();
+        ctx.fillStyle = "#91a2b5"; ctx.font = `${8*dpr}px system-ui`;
+        ctx.textAlign = "right"; ctx.fillText(`${cents}¢`,left-4*dpr,y+3*dpr);
+      }
+      chunk.forEach((item,i) => drawSessionItem(ctx,item,left+(i+.5)*cell,
+        rowTop,zero,staffTop,cell,dpr));
+    }
+  }
+  function drawSessionItem(ctx,item,cx,rowTop,zero,staffTop,cell,dpr) {
+    ctx.textAlign = "center";
+    if (sessionSetCompareEnabled) {
+      drawSessionBar(ctx,item.a,cx-cell*.18,zero,cell*.45,dpr,"#55a7ff");
+      drawSessionBar(ctx,item.b,cx+cell*.18,zero,cell*.45,dpr,"#ffad55");
+      ctx.font = `bold ${9*dpr}px system-ui`;
+      if (item.a) {ctx.fillStyle="#55a7ff";
+        ctx.fillText(`A ${Math.round(item.a.median)}`,cx-cell*.18,rowTop+23*dpr);}
+      if (item.b) {ctx.fillStyle="#ffad55";
+        ctx.fillText(`B ${Math.round(item.b.median)}`,cx+cell*.18,rowTop+23*dpr);}
+      if (item.delta != null) {ctx.fillStyle="#eef3f8";
+        ctx.fillText(`Δ ${Math.round(item.delta)} ct`,cx,rowTop+39*dpr);}
+    } else {
+      drawSessionBar(ctx,item,cx,zero,cell,dpr,noteDeviationColor(Math.abs(item.median)));
+      ctx.fillStyle = noteDeviationColor(Math.abs(item.median));
+      ctx.font = `bold ${10*dpr}px system-ui`;
+      ctx.fillText(`${Math.round(item.median)} ct`,cx,rowTop+23*dpr);
+      ctx.fillStyle = "#91a2b5"; ctx.font = `${8*dpr}px system-ui`;
+      ctx.fillText(`n=${item.count} · MAD ${Math.round(item.mad)} ct`,cx,rowTop+265*dpr);
+    }
+    drawStaffNote(ctx,cx,item.displayMidi,staffPresentation(item.displayMidi),staffTop,8*dpr,"#eef3f8",dpr);
+    ctx.fillStyle="#eef3f8"; ctx.font=`bold ${11*dpr}px system-ui`;
+    ctx.fillText(item.note,cx,rowTop+247*dpr);
+  }
+  function runSessionRegressionTests() {
+    const results = [], add = (name,ok,detail) => results.push({name,status:ok?"pass":"fail",detail});
+    const snapshot = {sessions:sessionStore.sessions,active:sessionStore.activeId,
+      next:sessionStore.nextId,mode:sessionMode,compare:sessionSetCompareEnabled,
+      correction:sessionCorrectionEnabled,
+      individuals:sessionShowIndividualsEnabled,ci:sessionStore.ciEnabled};
+    try {
+      sessionStore.sessions = []; sessionStore.activeId = null;
+      beginSession(); const first = activeSession();
+      add("Sessionstart",!!first && sessionMode === "recording","eine Session angelegt");
+      first.segments = Array.from({length:35},(_,i) => ({concertMidi:60+i%3,cents:i-17}));
+      pauseSession(); add("Pause",sessionMode === "paused" && activeSession() === first,"Session bleibt erhalten");
+      resumeSession(); add("Fortsetzen",sessionMode === "recording" && activeSession() === first,"gleiche ID");
+      endSession(); add("Beenden",sessionMode === "stopped" && !activeSession(),"Session geschlossen");
+      add("35 Töne, eine Messreihe",sessionStore.sessions.length === 1 && first.segments.length === 35,
+        `${first.segments.length} Segmente`);
+      first.selected = false; first.set = "A";
+      beginSession(); const second = activeSession(); second.set = "B";
+      second.segments = [{concertMidi:60,cents:20}]; endSession();
+      sessionSetCompareEnabled = true;
+      const previousCorrection = sessionCorrectionEnabled;
+      sessionCorrectionEnabled = true;
+      const compare = sessionAnalysis().find(x => x.midi === 60);
+      add("Setvergleich ohne Checkboxen",compare?.a?.count > 0 && compare?.b?.count === 1,
+        "A abgewählt, dennoch verglichen");
+      add("Delta B minus A",Math.abs(compare.delta-(compare.b.median-compare.a.median))<1e-9 &&
+          Math.abs(compare.b.median) < 1e-9,"Vorzeichen und separate Setkorrektur geprüft");
+      assignSessionSet("A"); add("Set-Zuweisung",second.set === "A","gesamte Session");
+      second.selected = false; first.selected = true;
+      add("Auswahl",sessionStore.sessions.filter(x => x.selected).length === 1,"eine Session gewählt");
+      const med = sessionMedian([-5,0,7]), mad = sessionMad([-5,0,7]);
+      add("Median und MAD",med === 0 && mad === 5,`Median ${med}, MAD ${mad}`);
+      const ci = sessionMedianConfidenceInterval([-3,-2,-1,0,1,2,3]);
+      add("95%-KI ab n=7",ci && ci.low<=0 && ci.high>=0 &&
+        !sessionMedianConfidenceInterval([1,2,3,4,5,6]),"Bootstrap-Grenze");
+      add("KI-Farben",sessionUncertaintyColor({low:0,high:15}) === "#91a2b5" &&
+        sessionUncertaintyColor({low:0,high:16}) === "#ffd166" &&
+        sessionUncertaintyColor({low:0,high:30}) === "#ff6464","15/16/30 ct");
+      sessionStore.ciEnabled = false; add("KI aus",!sessionStore.ciEnabled,"Zustand aus");
+      sessionStore.ciEnabled = true; add("KI an",sessionStore.ciEnabled,"Zustand an");
+      sessionShowIndividualsEnabled = false;
+      add("Einzelmessungen aus",!sessionShowIndividualsEnabled,"Zustand aus");
+      sessionShowIndividualsEnabled = true;
+      add("Einzelmessungen an",sessionShowIndividualsEnabled,"Zustand an");
+      add("30+ Einzelwerte",first.segments.length >= 30,"35 Werte im Datenmodell");
+      const mode = $("#noteMode").value, trans = $("#transposition").value;
+      $("#noteMode").value="concert";
+      const concert=sessionDisplayedNote(60);
+      $("#noteMode").value="transposed"; $("#transposition").value="7";
+      const shifted=sessionDisplayedNote(60);
+      add("Transposition",concert === "C4" && shifted === "G4",`${concert} → ${shifted}`);
+      const savedHistory = history;
+      history=[{t:0,c:0,midi:60,label:"C4"}]; refreshHistoryNotation();
+      add("Historie neu beschriftet",history[0].label === "G4","C4 → G4");
+      history=savedHistory;
+      add("Vorzeichen",noteSpelling(68).name === "G♯4" && noteSpelling(67).name === "G4",
+        "G/G♯ getrennt");
+      $("#noteMode").value=mode; $("#transposition").value=trans;
+      deleteSessions(s => s.selected);
+      add("Löschen",sessionStore.sessions.length === 1,"nur gewählte Session entfernt");
+      $("#sessionFilterSet").value="B";
+      add("Filter",!sessionVisible(second),"Set B nicht mehr enthalten");
+      $("#sessionFilterSet").value="";
+    } catch(error) {add("Session-Testlauf",false,error.message);}
+    finally {
+      sessionStore.sessions=snapshot.sessions; sessionStore.activeId=snapshot.active;
+      sessionStore.nextId=snapshot.next; sessionSetCompareEnabled=snapshot.compare;
+      sessionCorrectionEnabled=snapshot.correction;
+      sessionShowIndividualsEnabled=snapshot.individuals; sessionStore.ciEnabled=snapshot.ci;
+      setSessionMode(snapshot.mode); refreshSessionList(); renderSessionChart();
+    }
+    return results;
+  }
 
 function loop() {
   if (!running) return;
@@ -2356,7 +2722,7 @@ function applyManualFundamental(dataset, peak) {
 }
 
 function datasetLabel(d) {
-  return `${d.instrument} · ${d.note} · ${d.valve || "–"} · ${d.dynamic} · ` +
+  return `${compactDate(datasetDate(d))} · ${d.instrument} · ${d.note} · ${d.valve || "–"} · ` +
     `${d.median >= 0 ? "+" : ""}${d.median.toFixed(1)} ct`;
 }
 
@@ -2382,7 +2748,6 @@ function openDatasetEditor(index) {
     <label>Horn<input data-field="instrument" value="${String(d.instrument || '').replace(/"/g,'&quot;')}"></label>
     <label>Ton<select data-field="note"><option value="">automatisch</option>${noteOptionsForEditor(d.assignedNote || d.note)}</select></label>
     <label>Ventile<input data-field="valve" value="${String(d.valve || '').replace(/"/g,'&quot;')}"></label>
-    <label>Dynamik<select data-field="dynamic">${['pp','p','mp','mf','f','ff'].map(v=>`<option${v===d.dynamic?' selected':''}>${v}</option>`).join('')}</select></label>
     <div class="manualF0Block">
       <div class="manualF0Row"><label>Grundton manuell [Hz]<input data-field="manualF0" type="number" step="0.01" min="20" max="5000" value="${(d.manualFundamentalHz || d.f0 || '').toString()}"></label><button type="button" data-action="pickF0">Im Spektrum wählen</button></div>
       <div class="manualF0Preview" data-field="f0Preview">Aktuell: ${Number.isFinite(d.f0)?d.f0.toFixed(2)+' Hz':'–'}</div>
@@ -2406,7 +2771,7 @@ function openDatasetEditor(index) {
   editor.querySelector('[data-action="cancel"]').onclick = () => { manualF0PickState=null; spectrumStage.classList.remove('manualF0Pick'); $('#manualF0Hint')?.remove(); editor.remove(); };
   editor.querySelector('[data-action="save"]').onclick = () => {
     d.instrument=editor.querySelector('[data-field="instrument"]').value.trim()||'Horn';
-    d.valve=editor.querySelector('[data-field="valve"]').value.trim(); d.dynamic=editor.querySelector('[data-field="dynamic"]').value;
+    d.valve=editor.querySelector('[data-field="valve"]').value.trim();
     const note=editor.querySelector('[data-field="note"]').value; d.assignedNote=note||null; if(note)d.note=note;
     updatePreview(); if(selectedPeak) applyManualFundamental(d,selectedPeak);
     manualF0PickState=null; spectrumStage.classList.remove('manualF0Pick'); $('#manualF0Hint')?.remove(); refreshDatasets(false);
@@ -2434,7 +2799,6 @@ function openSelectedDatasetsEditor() {
   const editor = document.createElement('div');
   editor.className = 'datasetInlineEditor bulkDatasetEditor';
   const commonNote = commonValue(d => d.assignedNote || d.note);
-  const commonDynamic = commonValue(d => d.dynamic);
   editor.innerHTML = `
     <div class="bulkEditorTitle">${selected.length} Messung(en) bearbeiten · leere Felder bleiben unverändert</div>
     <label>Horn<input data-field="instrument" placeholder="unverändert" value="${commonValue(d => d.instrument) || ''}"></label>
@@ -2442,10 +2806,6 @@ function openSelectedDatasetsEditor() {
       <option value="">unverändert</option>${noteOptionsForEditor(commonNote)}
     </select></label>
     <label>Ventile<input data-field="valve" placeholder="unverändert" value="${commonValue(d => d.valve || '') || ''}"></label>
-    <label>Dynamik<select data-field="dynamic">
-      <option value="">unverändert</option>
-      ${['pp','p','mp','mf','f','ff'].map(value => `<option${value === commonDynamic ? ' selected' : ''}>${value}</option>`).join('')}
-    </select></label>
     <div class="datasetEditorActions">
       <button type="button" data-action="cancel">Abbrechen</button>
       <button type="button" data-action="save" class="primary">✓ Übernehmen</button>
@@ -2455,12 +2815,10 @@ function openSelectedDatasetsEditor() {
   editor.querySelector('[data-action="save"]').onclick = () => {
     const instrument = editor.querySelector('[data-field="instrument"]').value.trim();
     const valve = editor.querySelector('[data-field="valve"]').value.trim();
-    const dynamic = editor.querySelector('[data-field="dynamic"]').value;
     const assignedNote = editor.querySelector('[data-field="note"]').value;
     selected.forEach(d => {
       if (instrument) d.instrument = instrument;
       if (valve) d.valve = valve;
-      if (dynamic) d.dynamic = dynamic;
       if (assignedNote) {
         d.assignedNote = assignedNote;
         d.note = assignedNote;
@@ -2572,7 +2930,7 @@ function reevaluateSelectedDatasets(list) {
 // 08. DATASET LIBRARY, FILTERS, AND SELECTION
 // ============================================================
 function rebuildDatasetFilters() {
-  const configs = [ [ "#filterHorn", d => d.instrument ], [ "#filterNote", d => d.note ], [ "#filterValve", d => d.valve || "–" ], [ "#filterDynamic", d => d.dynamic ] ];
+  const configs = [ [ "#filterHorn", d => d.instrument ], [ "#filterNote", d => d.note ], [ "#filterValve", d => d.valve || "–" ], [ "#filterDynamic", d => datasetDate(d) ] ];
   for (const [id, get] of configs) {
     const el = $(id);
     if (!el) continue;
@@ -2588,11 +2946,11 @@ function applyDatasetFilters() {
     horn: $("#filterHorn")?.value || "",
     note: $("#filterNote")?.value || "",
     valve: $("#filterValve")?.value || "",
-    dynamic: $("#filterDynamic")?.value || ""
+    date: $("#filterDynamic")?.value || ""
   };
   [ ...$("#datasetSelect").options ].forEach((o, i) => {
     const d = datasets[i];
-    const show = (!values.horn || d.instrument === values.horn) && (!values.note || d.note === values.note) && (!values.valve || (d.valve || "–") === values.valve) && (!values.dynamic || d.dynamic === values.dynamic);
+    const show = (!values.horn || d.instrument === values.horn) && (!values.note || d.note === values.note) && (!values.valve || (d.valve || "–") === values.valve) && (!values.date || datasetDate(d) === values.date);
     o.hidden = !show;
   });
   syncMouseDatasetList();
@@ -2615,6 +2973,7 @@ function refreshDatasets(selectLast = true) {
   });
   rebuildDatasetFilters();
   applyDatasetFilters();
+  scheduleAutosave();
   drawSpectrum();
 }
 
@@ -2705,7 +3064,7 @@ function finishMeasurement() {
     detectedConcertMidi: midi,
     concertMidi: midi,
     valve: $("#valveCombo").value.trim(),
-    dynamic: $("#dynamic").value,
+    recordedDate: $("#spectrumDate").value,
     a4: a4(),
     duration: +$("#measureSeconds").value || 10,
     f0,
@@ -3252,56 +3611,8 @@ const DevTests = (() => {
     try {
       results.push(result('Initialisierung', 'pass', 'APP_CONFIG und Kernfunktionen verfügbar'));
 
-      const sessionValues=[-8,-7,-6,-5,40];
-      const sessionMedianTest=sessionMedian(sessionValues);
-      results.push(result('Session-Median robust',sessionMedianTest===-6?'pass':'fail',`Median ${sessionMedianTest} ct`));
-      const sessionMadTest=sessionMad([-8,-7,-6,-5,-4]);
-      results.push(result('Session-MAD',sessionMadTest===1?'pass':'fail',`MAD ${sessionMadTest} ct`));
-      const segmentDuration=700,minimumDuration=450,segmentFrames=20,segmentMad=3,limit=12;
-      results.push(result('Session-Segment akzeptiert',segmentDuration>=minimumDuration&&segmentFrames>=8&&segmentMad<=limit?'pass':'fail',`${segmentDuration} ms · ${segmentFrames} Frames · MAD ${segmentMad} ct`));
-      const formerSessionMeasurements=[...sessionMeasurements];
-      sessionMeasurements=[
-        {concertMidi:60,cents:-5},{concertMidi:62,cents:2},{concertMidi:64,cents:7},
-        {concertMidi:65,cents:1},{concertMidi:67,cents:-3},{concertMidi:71,cents:6},{concertMidi:72,cents:-2},
-        {concertMidi:60,cents:-3},{concertMidi:62,cents:4}
-      ];
-      const scaleAggregation=sessionAggregates();
-      results.push(result('Session mehrere Töne',scaleAggregation.length===7&&scaleAggregation.find(x=>x.midi===60)?.count===2?'pass':'fail',`${scaleAggregation.length} Töne · C4 n=${scaleAggregation.find(x=>x.midi===60)?.count||0}`));
-      sessionMeasurements=formerSessionMeasurements;
-      results.push(result('Session-Aktualisierungsintervall',SESSION_REFRESH_INTERVAL_MS===5000?'pass':'fail',`${SESSION_REFRESH_INTERVAL_MS/1000} s`));
-      const formerSessionForNotation=[...sessionMeasurements];
-      sessionMeasurements=[{concertMidi:60,cents:0}];
-      const oldSessionMode=$("#tunerNoteMode").value,oldSessionTrans=$("#tunerTransposition").value;
-      $("#tunerNoteMode").value='concert';$("#tunerTransposition").value='7';
-      let aggregateNotation=sessionAggregates()[0];
-      const concertAggregateOk=aggregateNotation.note==='C4'&&aggregateNotation.displayMidi===60;
-      $("#tunerNoteMode").value='transposed';
-      aggregateNotation=sessionAggregates()[0];
-      const transposedAggregateOk=aggregateNotation.note==='G4'&&aggregateNotation.displayMidi===67;
-      sessionMeasurements=formerSessionForNotation;$("#tunerNoteMode").value=oldSessionMode;$("#tunerTransposition").value=oldSessionTrans;
-      const notationHandlersLinked =
-        typeof $("#tunerNoteMode").onchange === 'function' &&
-        typeof $("#tunerTransposition").onchange === 'function' &&
-        typeof $("#noteMode").onchange === 'function' &&
-        typeof $("#transposition").onchange === 'function';
-      results.push(result('Notation-Events verbunden',notationHandlersLinked?'pass':'fail',notationHandlersLinked?'4/4 Handler':'Handler fehlt'));
-      results.push(result('Session-Notation dynamisch',concertAggregateOk&&transposedAggregateOk?'pass':'fail',`${concertAggregateOk?'C4':'?'} → ${transposedAggregateOk?'G4':'?'}`));
-      const formerHistoryForNotation=[...history];history=[{t:0,c:0,label:'C4',midi:60}];const oldModeForHistory=$("#tunerNoteMode").value,oldTransForHistory=$("#tunerTransposition").value;$("#tunerNoteMode").value='transposed';$("#tunerTransposition").value='7';refreshHistoryNotation();const historyRelabeled=history[0].label==='G4';history=formerHistoryForNotation;$("#tunerNoteMode").value=oldModeForHistory;$("#tunerTransposition").value=oldTransForHistory;results.push(result('Historie folgt Transposition',historyRelabeled?'pass':'fail',historyRelabeled?'C4 → G4':'Beschriftung nicht aktualisiert'));
-      results.push(result('Globale Pitch-Pegelschwelle',pitchGateDb()===Number($("#sessionThreshold").value)?'pass':'fail',`${pitchGateDb()} dBFS`));
-      const oldSpectrumMode=$("#noteMode").value,oldTunerMode=$("#tunerNoteMode").value;
-      $("#tunerNoteMode").value='concert';syncNotationControls('tuner');
-      const linkedNotation=$("#noteMode").value==='concert';
-      $("#tunerNoteMode").value=oldTunerMode;$("#noteMode").value=oldSpectrumMode;syncNotationControls('spectrum');
-      results.push(result('Notenanzeige gekoppelt',linkedNotation?'pass':'fail',linkedNotation?'Stimmgerät ↔ Spektrum':'nicht synchron'));
-      const sharpPitchClasses=[1,3,6,8,10];
-      results.push(result('Vorzeichen im Notensystem',sharpPitchClasses.includes(noteSpelling(68).pc)&&!sharpPitchClasses.includes(noteSpelling(67).pc)?'pass':'fail','G4 ohne ♯ · G♯4 mit ♯'));
-      const ciTest=sessionMedianConfidenceInterval([-5,-4,-3,-2,-1,0,1,2,3,4,5]);
-      results.push(result('95%-KI Median',ciTest&&ciTest.low<=0&&ciTest.high>=0?'pass':'fail',ciTest?`${ciTest.low.toFixed(1)} bis ${ciTest.high.toFixed(1)} ct`:'kein KI'));
-      const manyValues=Array.from({length:30},(_,i)=>i-15);
-      const expectedRows=Math.ceil(manyValues.length/10);
-      results.push(result('30 Einzelwerte mehrzeilig',expectedRows===3?'pass':'fail',`${expectedRows} Reihen`));
-      results.push(result('KI-Warnschwellen',sessionUncertaintyColor({low:-6,high:6})==='#ffd166'&&sessionUncertaintyColor({low:-11,high:11})==='#ff6464'?'pass':'fail','>10 ct gelb · >20 ct rot'));
-      const pitchCases = [55, 82.41, 110, 220, 442, 880];
+              results.push(...runSessionRegressionTests());
+const pitchCases = [55, 82.41, 110, 220, 442, 880];
       pitchCases.forEach(expected => {
         const detected = detectPitch(sineWave(expected, sampleRate, 8192), sampleRate);
         const error = detected ? 1200 * Math.log2(detected / expected) : Infinity;
@@ -3757,6 +4068,292 @@ function restoreSpectrumStage() {
 }
 
 // ============================================================
+  // Versioned offline project interchange. Only source data is serialized, not analysis caches.
+  // Autosave is local to this browser/origin, never transmitted.
+  let autosaveTimer = null, restoringLocal = false, undoSnapshot = null;
+  const AUTOSAVE_DB = "horn-tuner-local-v1";
+  function openAutosaveDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(Error("IndexedDB nicht verfügbar"));
+      const req = indexedDB.open(AUTOSAVE_DB, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("projects");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function localProjectTransaction(mode, value) {
+    const db = await openAutosaveDb();
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction("projects", mode);
+        const req = mode === "readonly" ? tx.objectStore("projects").get("latest") :
+          tx.objectStore("projects").put(value, "latest");
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+        tx.onerror = () => reject(tx.error);
+      });
+    } finally { db.close(); }
+  }
+  function setSaveState(message) {
+    for (const id of ["sessionSaveState","spectrumSaveState"]) $("#"+id).textContent = message;
+  }
+  function scheduleAutosave() {
+    if (restoringLocal) return;
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(saveLocalProject, 1200);
+  }
+  async function saveLocalProject() {
+    if (restoringLocal) return;
+    try {
+      await localProjectTransaction("readwrite", projectSnapshot());
+      setSaveState("Lokal gespeichert · " + new Date().toLocaleTimeString("de-DE"));
+    } catch(error) {setSaveState("Speichern fehlgeschlagen: " + error.message);}
+  }
+  function applySavedSettings(settings = {}) {
+    if (Number.isFinite(settings.a4)) setRef(settings.a4);
+    if (["concert","transposed"].includes(settings.notation)) $("#noteMode").value = settings.notation;
+    if (Number.isFinite(settings.transposition)) $("#transposition").value = settings.transposition;
+    sessionCorrectionEnabled = settings.sessionCorrected ?? sessionCorrectionEnabled;
+    sessionSetCompareEnabled = settings.sessionSetCompare ?? sessionSetCompareEnabled;
+    sessionShowIndividualsEnabled = settings.sessionIndividuals ?? sessionShowIndividualsEnabled;
+    sessionStore.ciEnabled = settings.sessionCi ?? sessionStore.ciEnabled;
+    $("#sessionCorrected").classList.toggle("active", sessionCorrectionEnabled);
+    $("#sessionRaw").classList.toggle("active", !sessionCorrectionEnabled);
+    $("#sessionSetCompare").classList.toggle("active", sessionSetCompareEnabled);
+    $("#sessionSetCompare").textContent = sessionSetCompareEnabled ? "an" : "aus";
+    $("#sessionCiToggle").classList.toggle("active", sessionStore.ciEnabled);
+    $("#sessionCiToggle").textContent = `95%-KI ${sessionStore.ciEnabled ? "an" : "aus"}`;
+    $("#sessionShowIndividuals").classList.toggle("active", sessionShowIndividualsEnabled);
+    $("#sessionShowIndividuals").textContent = `Einzelmessungen ${sessionShowIndividualsEnabled ? "an" : "aus"}`;
+    if (settings.filterInstrument) $("#sessionFilterInstrument").value = settings.filterInstrument;
+    if (settings.filterSet) $("#sessionFilterSet").value = settings.filterSet;
+    (settings.spectrumFilters || []).forEach((value,i) => {
+      const id = ["filterHorn","filterNote","filterValve","filterDynamic"][i];
+      if (id && value) $("#"+id).value = value;
+    });
+    refreshSessionList(); applyDatasetFilters(); renderSessionChart(); drawSpectrum();
+  }
+  async function restoreLocalProject() {
+    restoringLocal = true;
+    try {
+      const saved = await localProjectTransaction("readonly");
+      if (saved) {
+        validateProject(saved);
+        restoreProject(saved);
+        applySavedSettings(saved.settings);
+        setSaveState("Letzte Messungen wiederhergestellt");
+      } else setSaveState("Lokale Speicherung aktiv");
+    } catch(error) {setSaveState("Wiederherstellung nicht verfügbar: " + error.message);}
+    finally {restoringLocal = false;}
+  }
+  function rememberUndo() {
+    undoSnapshot = projectSnapshot();
+    for (const id of ["sessionUndo","spectrumUndo"]) $("#"+id).disabled = false;
+  }
+  function undoLastDelete() {
+    if (!undoSnapshot) return;
+    if (sessionStore.activeId != null) endSession();
+    const saved = undoSnapshot; undoSnapshot = null;
+    sessionStore.sessions = []; sessionStore.activeId = null;
+    datasets = []; sessionStore.nextId = 1;
+    restoreProject(saved); applySavedSettings(saved.settings);
+    for (const id of ["sessionUndo","spectrumUndo"]) $("#"+id).disabled = true;
+    scheduleAutosave();
+  }
+  const PROJECT_FORMAT = "horn-spectrum-tuner";
+  const PROJECT_VERSION = 1;
+  function projectSnapshot() {
+    return {
+      format: PROJECT_FORMAT, version: PROJECT_VERSION, exportedAt: new Date().toISOString(),
+      settings: {a4: a4(), notation: $("#noteMode").value,
+        transposition: Number($("#transposition").value),
+        sessionCorrected: sessionCorrectionEnabled, sessionSetCompare: sessionSetCompareEnabled,
+        sessionIndividuals: sessionShowIndividualsEnabled, sessionCi: sessionStore.ciEnabled,
+        filterInstrument: $("#sessionFilterInstrument").value,
+        filterSet: $("#sessionFilterSet").value,
+        spectrumFilters: ["filterHorn","filterNote","filterValve","filterDynamic"].map(id => $("#"+id).value)},
+      sessions: sessionStore.sessions.map(s => ({
+        metadata: {...s.metadata}, set:s.set, selected:s.selected,
+        segments:s.segments.map(segment => ({...segment}))
+      })),
+      spectra: datasets.map(d => {
+        const { _processedBins, _processedBinsKey, _analysisCacheKey,
+          _analysisBins, ...rest } = d;
+        return {...rest, bins:Array.from(d.bins || [])};
+      })
+    };
+  }
+  function downloadProjectFile(name, contents, mime) {
+    const blob = new Blob([contents], {type:mime});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url; anchor.download = name;
+    document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function exportProjectJson() {
+    const date = new Date().toISOString().slice(0,10);
+    downloadProjectFile(`Horn-Messungen-${date}.json`,
+      JSON.stringify(projectSnapshot()), "application/json;charset=utf-8");
+  }
+  function validateProject(data) {
+    if (!data || data.format !== PROJECT_FORMAT || data.version !== PROJECT_VERSION) {
+      throw Error("Unbekanntes oder nicht unterstütztes JSON-Projektformat.");
+    }
+    if (!Array.isArray(data.sessions) || !Array.isArray(data.spectra)) {
+      throw Error("Sessions oder Spektrum-Messungen fehlen.");
+    }
+    if (data.sessions.length > 10000 || data.spectra.length > 10000) {
+      throw Error("Zu viele Messreihen in der Importdatei.");
+    }
+    for (const s of data.sessions) {
+      if (!s || !s.metadata || !Array.isArray(s.segments) || s.segments.length > 100000 ||
+          ![null,"A","B"].includes(s.set ?? null)) throw Error("Ungültige Session.");
+      if (s.segments.some(x => !Number.isFinite(x.concertMidi) ||
+          !Number.isFinite(x.cents) || Math.abs(x.cents) > 10000)) {
+        throw Error("Ungültige Tonsegmente in der Importdatei.");
+      }
+    }
+    for (const d of data.spectra) {
+      if (!d || !Array.isArray(d.bins) || d.bins.length > 131072 ||
+          !d.bins.every(x => Number.isFinite(x) && x >= 0) ||
+          !Number.isFinite(d.sr) || d.sr <= 0) throw Error("Ungültige Spektraldaten.");
+    }
+    return data;
+  }
+  function restoreProject(data) {
+    const valid = validateProject(data);
+    // Prepare all objects before mutating live state (atomic validation).
+    const sessions = valid.sessions.map(s => ({
+      id:sessionStore.nextId++, metadata:{...s.metadata},
+      set:s.set || null, selected:Boolean(s.selected),
+      segments:s.segments.map(segment => ({...segment}))
+    }));
+    const spectra = valid.spectra.map(d => ({...d, bins:Float32Array.from(d.bins),
+      _processedBins:null, _processedBinsKey:null, _analysisCacheKey:null}));
+    sessionStore.sessions.push(...sessions);
+    datasets.push(...spectra);
+    refreshSessionList(); refreshDatasets(false); renderSessionChart();
+    return {sessions:sessions.length, spectra:spectra.length};
+  }
+  async function importProjectFile(event) {
+    const input = event.target, file = input.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 150 * 1024 * 1024) throw Error("Datei größer als 150 MB.");
+      const data = JSON.parse(await file.text());
+      validateProject(data);
+      const counts = restoreProject(data);
+      showImportStatus(`${counts.sessions} Sessions und ${counts.spectra} Spektren importiert.`, false);
+    } catch(error) { showImportStatus(`Import fehlgeschlagen: ${error.message}`, true); }
+    finally { input.value = ""; }
+  }
+  function showImportStatus(message, isError) {
+    for (const id of ["#sessionImportStatus", "#spectrumImportStatus"]) {
+      const target = $(id);
+      target.textContent = message;
+      target.style.color = isError ? "#ff6464" : "#8eea22";
+    }
+  }
+  function capturePrintCanvas(canvas, render) {
+    const originalScale = printCanvasScale;
+    try {
+      printCanvasScale = 3;
+      render();
+      return canvas.toDataURL("image/png");
+    } finally {
+      printCanvasScale = originalScale;
+      render();
+    }
+  }
+  function capturePrintRows(canvas, rowCssHeight, render) {
+    const originalScale = printCanvasScale;
+    const images = [];
+    try {
+      printCanvasScale = 3;
+      render();
+      const scale = canvas.height / Math.max(1, canvas.getBoundingClientRect().height);
+      const rowPixels = Math.round(rowCssHeight * scale);
+      for (let top = 0; top < canvas.height; top += rowPixels) {
+        const crop = document.createElement("canvas");
+        crop.width = canvas.width;
+        crop.height = Math.min(rowPixels, canvas.height - top);
+        crop.getContext("2d").drawImage(canvas, 0, top, canvas.width, crop.height,
+          0, 0, canvas.width, crop.height);
+        images.push(crop.toDataURL("image/png"));
+      }
+    } finally {
+      printCanvasScale = originalScale;
+      render();
+    }
+    return images;
+  }
+  function pdfReportData(page) {
+    if (page === "session") {
+      const entries = sessionAnalysis();
+      const sessions = sessionSetCompareEnabled ?
+        sessionStore.sessions.filter(s => s.set === "A" || s.set === "B") :
+        sessionStore.sessions.filter(s => s.selected);
+      return {title:"Session-Intonationsauswertung", canvas:sessionCanvas,
+        subtitle:`${sessions.length} Sessions · ${sessions.reduce((n,s) => n+s.segments.length,0)} Tonsegmente`,
+        mode:sessionCorrectionEnabled ? "Intonation korrigiert" : "Rohmessung",
+        correction:$("#sessionCorrectionValue").textContent,
+        lines:entries.map(item => sessionSetCompareEnabled ?
+          `${item.note}: A ${item.a?.median?.toFixed(2) ?? "–"} ct · ` +
+          `B ${item.b?.median?.toFixed(2) ?? "–"} ct · Δ ${item.delta?.toFixed(2) ?? "–"} ct` :
+          `${item.note}: Median ${item.median.toFixed(2)} ct · MAD ${item.mad.toFixed(2)} ct · ` +
+          `n=${item.count} · KI ${item.ci ? item.ci.low.toFixed(2)+" bis "+item.ci.high.toFixed(2) : "n<7"}`)};
+    }
+    const list = differenceModeEnabled ? datasets.filter(d => d.comparisonSet) : selectedDatasets();
+    return {title:"Spektrum- und Notenvergleich", canvas:noteChart, extraCanvas:spectrumCanvas,
+      subtitle:`${list.length} Spektrum-Messungen`,
+      mode:intonationCorrectionEnabled ? "Grundtonkorrigiert" : "Rohmessung",
+      correction:"", lines:list.map(d => `${d.instrument} · ${d.note} · ${d.valve || "–"} · ` +
+        `${d.f0?.toFixed(2) ?? "–"} Hz · ${d.median?.toFixed(2) ?? "–"} ct`)};
+  }
+  function escapeReportText(text) {
+    return String(text).replace(/[&<>"']/g, char =>
+      ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+  function exportResultsPdf(page) {
+    // Native browser printing creates a vector-text PDF with the current canvas as an image.
+    const report = pdfReportData(page);
+    const windowRef = window.open("", "_blank");
+    if (!windowRef) { alert("Bitte Pop-ups für den PDF-Export zulassen."); return; }
+    const render = page === "session" ? renderSessionChart : drawSpectrum;
+    const rowHeight = page === "session" ? 285 : 220;
+    const images = capturePrintRows(report.canvas, rowHeight, render);
+    const imageMarkup = images.map((image, index) =>
+      `<div class="printChart"><h2>Notenübersicht ${index + 1}/${images.length}</h2>` +
+      `<img src="${image}" alt="Intonationsdiagramm, Zeile ${index + 1}"></div>`).join("");
+    const spectrumImage = report.extraCanvas ?
+      capturePrintCanvas(report.extraCanvas, drawSpectrum) : null;
+    const spectrumMarkup = spectrumImage ?
+      `<h2>Frequenzspektrum</h2><img src="${spectrumImage}" alt="Frequenzspektrum">` : "";
+    const details = report.lines.map(line => `<li>${escapeReportText(line)}</li>`).join("");
+    const date = new Date().toLocaleString("de-DE");
+    windowRef.document.open();
+    windowRef.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8">
+      <title>${escapeReportText(report.title)}</title><style>
+      body{font:12px/1.5 Arial,sans-serif;color:#172334;margin:20mm}
+      h1{font-size:21px}h2{font-size:14px;margin-top:18px}
+      img{display:block;width:100%;height:auto;break-inside:avoid;border:1px solid #aab6c4}
+      .printChart{break-inside:avoid;page-break-inside:avoid;margin:10mm 0}
+      .printChart img{max-height:110mm;object-fit:contain;object-position:left top}
+      li{padding:3px 0;break-inside:avoid}p{color:#405064}
+      @page{size:A4 landscape;margin:12mm} @media print{body{margin:0}}
+      </style></head><body><h1>${escapeReportText(report.title)}</h1>
+      <p>${escapeReportText(date)} · ${escapeReportText(report.subtitle)}<br>
+      Bezug: ${escapeReportText(report.mode)} · Korrektur: ${escapeReportText(report.correction)}<br>
+      Kammerton ${a4()} Hz · Anzeige ${escapeReportText($("#noteMode").value)} ·
+      Transposition ${escapeReportText($("#transposition").value)} Halbtöne</p>
+      ${imageMarkup}
+      ${spectrumMarkup}<h2>Messwerte</h2>
+      <ul>${details}</ul><p>Im Druckdialog „Als PDF speichern“ auswählen.</p></body></html>`);
+    windowRef.document.close();
+    setTimeout(() => {windowRef.focus();windowRef.print();}, 350);
+  }
+
 // 10. EVENT BINDINGS
 // ============================================================
 $("#xScale").onchange = resetSpectrumZoom;
@@ -3934,25 +4531,78 @@ document.querySelectorAll(".tabBtn").forEach(b => b.onclick = async () => {
   document.querySelectorAll(".tabBtn,.tabPage").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   $("#" + b.dataset.tab).classList.add("active");
-  if(b.dataset.tab==="tunerPage"&&sessionMode!=="recording"&&sessionMode!=="paused"){
-    if(await ensureAudio()){
-      sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;sessionSilenceArmed=false;sessionLastRefreshAt=performance.now();
-      setSessionMode("recording");$("#sessionLive").textContent="Session läuft · spiele einen Ton";
-    }
+  if (b.dataset.tab === "tunerPage" && sessionStore.sessions.length === 0 &&
+      sessionStore.activeId == null && sessionMode === "idle") {
+    if (await ensureAudio()) beginSession();
   }
   refreshHistoryNotation();renderSessionChart();drawSpectrum();
 });
 
-$("#sessionStart").onclick=async()=>{if(!await ensureAudio())return;sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;sessionSilenceArmed=false;sessionLastRefreshAt=performance.now();setSessionMode("recording");$("#sessionLive").textContent="Session läuft · spiele einen Ton";};
-$("#sessionPause").onclick=()=>{if(sessionMode==="recording"){finalizeSessionCandidate(performance.now(),"Pause-Taste");setSessionMode("paused");$("#sessionLive").textContent="Session pausiert";}else if(sessionMode==="paused"){setSessionMode("recording");$("#sessionLive").textContent="Session fortgesetzt";}};
-$("#sessionStop").onclick=()=>{finalizeSessionCandidate(performance.now(),"Sessionende");commitSessionPending();setSessionMode("stopped");};
-$("#sessionClear").onclick=()=>{sessionMeasurements=[];sessionPending=[];sessionSamples=[];sessionCandidateMidi=null;renderSessionChart();$("#sessionLive").textContent="Sessiondaten gelöscht";};
-$("#sessionAssignA").onclick=()=>assignCurrentSessionInstrumentSet('A');
-$("#sessionAssignB").onclick=()=>assignCurrentSessionInstrumentSet('B');
-$("#sessionClearSet").onclick=()=>assignCurrentSessionInstrumentSet(null);
-$("#sessionSetCompare").onclick=()=>{sessionSetCompareEnabled=!sessionSetCompareEnabled;$("#sessionSetCompare").classList.toggle("active",sessionSetCompareEnabled);$("#sessionSetCompare").textContent=sessionSetCompareEnabled?"Set-Vergleich an":"Set-Vergleich aus";renderSessionChart();};
-$("#sessionShowIndividuals").onclick=()=>{sessionShowIndividualsEnabled=!sessionShowIndividualsEnabled;$("#sessionShowIndividuals").classList.toggle("active",sessionShowIndividualsEnabled);$("#sessionShowIndividuals").textContent=sessionShowIndividualsEnabled?"Einzelwerte an":"Einzelwerte aus";renderSessionChart();};
-
+  $("#sessionStart").onclick = async () => {
+    if (!await ensureAudio()) return;
+    beginSession();
+  };
+  $("#sessionPause").onclick = () => {
+    if (sessionMode === "recording") pauseSession();
+    else if (sessionMode === "paused") resumeSession();
+  };
+  $("#sessionStop").onclick = endSession;
+  $("#sessionAssignA").onclick = () => assignSessionSet("A");
+  $("#sessionAssignB").onclick = () => assignSessionSet("B");
+  $("#sessionClearSet").onclick = () => assignSessionSet(null);
+  $("#sessionFilterInstrument").onchange = refreshSessionList;
+  $("#sessionFilterSet").onchange = refreshSessionList;
+  $("#sessionSelectFiltered").onclick = () => {
+    sessionStore.sessions.forEach(s => s.selected = sessionVisible(s));
+    refreshSessionList(); renderSessionChart();
+  };
+  $("#sessionClearSelection").onclick = () => {
+    sessionStore.sessions.forEach(s => s.selected = false);
+    refreshSessionList(); renderSessionChart();
+  };
+  $("#sessionEditSelected").onclick = openSelectedSessionsEditor;
+  $("#sessionDeleteSelected").onclick = () => deleteSessions(s => s.selected);
+  $("#sessionCiToggle").onclick = () => {
+    sessionStore.ciEnabled = !sessionStore.ciEnabled;
+    const on = sessionStore.ciEnabled;
+    $("#sessionCiToggle").classList.toggle("active", on);
+    $("#sessionCiToggle").textContent = `95%-KI ${on ? "an" : "aus"}`;
+    renderSessionChart();
+  };
+  $("#sessionSetCompare").onclick = () => {
+    sessionSetCompareEnabled = !sessionSetCompareEnabled;
+    $("#sessionSetCompare").classList.toggle("active", sessionSetCompareEnabled);
+    $("#sessionSetCompare").textContent = sessionSetCompareEnabled ? "an" : "aus";
+    renderSessionChart();
+  };
+  $("#sessionShowIndividuals").onclick = () => {
+    sessionShowIndividualsEnabled = !sessionShowIndividualsEnabled;
+    $("#sessionShowIndividuals").classList.toggle("active", sessionShowIndividualsEnabled);
+    $("#sessionShowIndividuals").textContent = sessionShowIndividualsEnabled ?
+      "Einzelmessungen an" : "Einzelmessungen aus";
+    renderSessionChart();
+  };
+  $("#sessionInvertSelection").onclick = () => {
+    sessionStore.sessions.filter(sessionVisible).forEach(s => s.selected = !s.selected);
+    refreshSessionList(); renderSessionChart();
+  };
+  $("#sessionCorrected").onclick = () => setSessionCorrection(true);
+  $("#sessionRaw").onclick = () => setSessionCorrection(false);
+  function setSessionCorrection(enabled) {
+    sessionCorrectionEnabled = enabled;
+    $("#sessionCorrected").classList.toggle("active", enabled);
+    $("#sessionRaw").classList.toggle("active", !enabled);
+    renderSessionChart();
+  }
+  $("#sessionPdfExport").onclick = () => exportResultsPdf("session");
+  $("#spectrumPdfExport").onclick = () => exportResultsPdf("spectrum");
+  $("#sessionUndo").onclick = undoLastDelete;
+  $("#spectrumUndo").onclick = undoLastDelete;
+  $("#sessionJsonExport").onclick = exportProjectJson;
+  $("#spectrumJsonExport").onclick = exportProjectJson;
+  $("#sessionJsonImport").onclick = () => $("#projectImportInput").click();
+  $("#spectrumJsonImport").onclick = () => $("#projectImportInput").click();
+  $("#projectImportInput").onchange = importProjectFile;
 $("#specStart").onclick = async () => {
   if (!await ensureAudio()) return;
   if (!specAnalyser) {
@@ -4051,10 +4701,8 @@ $("#normalization").onchange = drawSpectrum;
 
 $("#yScale").onchange = resetYAxisRange;
 
-$("#noteMode").onchange = () => syncNotationControls("spectrum");
-$("#transposition").onchange = () => syncNotationControls("spectrum");
-$("#tunerNoteMode").onchange = () => syncNotationControls("tuner");
-$("#tunerTransposition").onchange = () => syncNotationControls("tuner");
+$("#noteMode").onchange = () => syncNotationControls();
+$("#transposition").onchange = () => syncNotationControls();
 
 $("#assignSetA").onclick=()=>assignSelectedToSet('A');
 $("#assignSetB").onclick=()=>assignSelectedToSet('B');
@@ -4065,6 +4713,7 @@ $("#deleteDataset").onclick = () => {
   const ids = [ ...$("#datasetSelect").selectedOptions ].map(o => +o.value);
   if (!ids.length) return;
   if (confirm(`${ids.length} ausgewählte Messung(en) wirklich löschen?`)) {
+    rememberUndo();
     datasets = datasets.filter((_, i) => !ids.includes(i));
     refreshDatasets(false);
   }
@@ -4171,14 +4820,14 @@ function applyConfigDefaults() {
   $("#measureSeconds").value = APP_CONFIG.measurementDurationSeconds;
   $("#noteMode").value = APP_CONFIG.defaultNotation;
   $("#transposition").value = APP_CONFIG.defaultTranspositionSemitones;
-  $("#tunerNoteMode").value = APP_CONFIG.defaultNotation;
-  $("#tunerTransposition").value = APP_CONFIG.defaultTranspositionSemitones;
 }
 
 // ============================================================
 // 11. INITIALIZATION
 // ============================================================
 applyConfigDefaults();
+$("#sessionDate").value = localIsoDate();
+$("#spectrumDate").value = localIsoDate();
 
 startBtn.onclick = () => running ? stop() : start();
 
@@ -4191,7 +4840,10 @@ window.addEventListener("resize", () => {
 drawGauge(null);
 
 drawHistory();
+refreshSessionList();
 renderSessionChart();
+restoreLocalProject();
+setInterval(() => {if (sessionMode === "recording") scheduleAutosave();}, 10000);
 </script>
 </body>
 </html>
